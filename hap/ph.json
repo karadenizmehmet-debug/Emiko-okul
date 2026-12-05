@@ -1,19 +1,130 @@
-{"ders":"ph","ad":"Peygamberimizin Hayatı","temalar":[
-{"id":"t1","no":"1. Ünite","ad":"Gençlik Yıllarında Peygamberimiz","ikon":"hira",
- "hap":[
-  "**571, Mekke.** Annesi **Âmine** 6 yaşında vefat etti. Sırayla dedesi **Abdülmuttalib**, amcası **Ebu Talib** baktı.",
-  "**Cahiliye** = adaletin ve Allah'ın birliğinin unutulduğu dönem. Okuma yazma bilmemek **değil**.",
-  "**el-Emin** = güvenilir. Yalan söylemedi, emanete sadık kaldı, putlara tapmadı.",
-  "**Hilfülfudul** (~20 yaş) = **Erdemliler Birliği.** Kim olursa olsun haksızlığa uğrayanı savunur. **İslam'dan önce** kuruldu.",
-  "**Hz. Hatice:** kervan, Şam, **Meysere.** **25 yaşında** evlendiler. İlk inanan o oldu.",
-  "**Kâbe hakemliği** (35 yaş): **Hacerülesved** örtüye kondu, **reisler birlikte** taşıdı.",
-  "**Hira Mağarası (Nur Dağı):** tefekkür = derin düşünme.",
-  "**İlk vahiy:** **610, Kadir Gecesi, 40 yaş,** Cebrail, **Alak 1-5.** İlk teselli eden Hz. Hatice.",
-  "**Mekke 610-622, Medine 622-632.** İlk Müslümanlar: Hatice, Ebu Bekir, Ali, Zeyd.",
-  "**Hicret 622:** Ebu Bekir ile, **Sevr'de 3 gün,** Kuba'da ilk mescit."],
- "zincir":{"b":"Hayat çizgisi (yaş)","m":["20 Hilfülfudul","25 Evlilik","35 Kâbe hakemliği","40 İlk vahiy"]},
- "tablo":{"b":"Medine dönemi","h":["Yıl","Olay"],"s":[["622","Muâhât (kardeşlik)"],["624","Bedir Savaşı"],["625","Uhud Savaşı"],["627","Hendek Savaşı"],["628","Hudeybiye Antlaşması"],["630","Mekke'nin fethi"],["632","Veda Haccı ve vefat"]]},
- "tuzak":[["Cahiliye okuma yazma bilmemektir.","Ahlaki bozulma dönemidir."],["Hilfülfudul'u Müslümanlar kurdu.","İslam'dan önce kuruldu."],["Kur'an bir gecede indi.","23 yılda parça parça indi."]],
- "ipucu":"Gençlik ahlakı sorusu: güvenilir, dürüst, adil, tarafsız.",
- "ezber":"**20 · 25 · 35 · 40.** Savaşlar: **Bedir → Uhud → Hendek.**"}
-]}
+{
+ "ders": "ph",
+ "ad": "Peygamberimizin Hayatı",
+ "temalar": [
+  {
+   "id": "t1",
+   "no": "1. Ünite",
+   "ad": "Gençlik Yıllarında Peygamberimiz",
+   "ikon": "hira",
+   "hap": [
+    "**571, Mekke.** Annesi **Âmine** 6 yaşında vefat etti. Sırayla dedesi **Abdülmuttalib**, amcası **Ebu Talib** baktı.",
+    "**Cahiliye** = adaletin ve Allah'ın birliğinin unutulduğu dönem. Okuma yazma bilmemek **değil**.",
+    "**el-Emin** = güvenilir. Yalan söylemedi, emanete sadık kaldı, putlara tapmadı.",
+    "**Hilfülfudul** (~20 yaş) = **Erdemliler Birliği.** Kim olursa olsun haksızlığa uğrayanı savunur. **İslam'dan önce** kuruldu.",
+    "**Hz. Hatice:** kervan, Şam, **Meysere.** **25 yaşında** evlendiler. İlk inanan o oldu.",
+    "**Kâbe hakemliği** (35 yaş): **Hacerülesved** örtüye kondu, **reisler birlikte** taşıdı.",
+    "**Hira Mağarası (Nur Dağı):** tefekkür = derin düşünme.",
+    "**İlk vahiy:** **610, Kadir Gecesi, 40 yaş,** Cebrail, **Alak 1-5.** İlk teselli eden Hz. Hatice.",
+    "**Mekke 610-622, Medine 622-632.** İlk Müslümanlar: Hatice, Ebu Bekir, Ali, Zeyd.",
+    "**Hicret 622:** Ebu Bekir ile, **Sevr'de 3 gün,** Kuba'da ilk mescit."
+   ],
+   "zincir": {
+    "b": "Hayat çizgisi (yaş)",
+    "m": [
+     "20 Hilfülfudul",
+     "25 Evlilik",
+     "35 Kâbe hakemliği",
+     "40 İlk vahiy"
+    ]
+   },
+   "tablo": {
+    "b": "Medine dönemi",
+    "h": [
+     "Yıl",
+     "Olay"
+    ],
+    "s": [
+     [
+      "622",
+      "Muâhât (kardeşlik)"
+     ],
+     [
+      "624",
+      "Bedir Savaşı"
+     ],
+     [
+      "625",
+      "Uhud Savaşı"
+     ],
+     [
+      "627",
+      "Hendek Savaşı"
+     ],
+     [
+      "628",
+      "Hudeybiye Antlaşması"
+     ],
+     [
+      "630",
+      "Mekke'nin fethi"
+     ],
+     [
+      "632",
+      "Veda Haccı ve vefat"
+     ]
+    ]
+   },
+   "tuzak": [
+    [
+     "Cahiliye okuma yazma bilmemektir.",
+     "Ahlaki bozulma dönemidir."
+    ],
+    [
+     "Hilfülfudul'u Müslümanlar kurdu.",
+     "İslam'dan önce kuruldu."
+    ],
+    [
+     "Kur'an bir gecede indi.",
+     "23 yılda parça parça indi."
+    ]
+   ],
+   "ipucu": "Gençlik ahlakı sorusu: güvenilir, dürüst, adil, tarafsız.",
+   "ezber": "**20 · 25 · 35 · 40.** Savaşlar: **Bedir → Uhud → Hendek.**"
+  },
+  {
+   "id": "t2",
+   "no": "2. Ünite",
+   "ad": "Peygamberimizin Çevresindeki Gençler",
+   "ikon": "grup",
+   "hap": [
+    "Peygamberimiz gençleri dinledi, **istişare** etti, **sorumluluk** verdi, yeteneklerini destekledi.",
+    "**Üsame bin Zeyd** genç komutan · **Muaz bin Cebel** Yemen'e · **Zeyd bin Sabit** vahiy kâtibi.",
+    "Sevginin unsurları: **sevgi, saygı, örnek alma, fedakârlık**. Hicret gecesi **Hz. Ali** yatağa yattı.",
+    "**Hz. Zeyneb**: en büyük kızı, gerdanlık, vefa.",
+    "**Cafer bin Ebu Talib**: Necaşi'ye konuştu, **Mûte**'de şehit.",
+    "**Mus'ab bin Umeyr**: Medine'nin ilk öğretmeni, **Uhud**'da sancaktar, şehit.",
+    "**Abdullah bin Ömer**: Peygamberimizi her davranışında örnek aldı."
+   ],
+   "tablo": {
+    "b": "Kavramlar",
+    "h": [
+     "İstişare",
+     "Tebliğ",
+     "Cihat",
+     "Şehadet"
+    ],
+    "s": [
+     [
+      "danışma",
+      "duyurma",
+      "Allah yolunda çaba",
+      "can vermek"
+     ]
+    ]
+   },
+   "tuzak": [
+    [
+     "Cihat yalnızca savaştır.",
+     "Allah yolunda her türlü çabadır."
+    ],
+    [
+     "Mus'ab Bedir'de şehit oldu.",
+     "Uhud'da."
+    ]
+   ],
+   "ipucu": "Genç sahabi sorusunda **olay + değer** ikilisini birlikte yaz.",
+   "ezber": "**Zeyneb vefa, Cafer cesaret, Mus'ab fedakârlık, İbn Ömer örnek alma.**"
+  }
+ ]
+}

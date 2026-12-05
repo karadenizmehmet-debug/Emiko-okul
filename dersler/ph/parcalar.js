@@ -127,3 +127,33 @@ W.kronoloji=el=>{
   }
   $("#kP",el).onclick=()=>{cur=Math.max(0,cur-1);draw()};$("#kN",el).onclick=()=>{cur=Math.min(E.length-1,cur+1);draw()};draw();
 };
+
+/* Sevgi mi, saygı mı, örnek alma mı? (PH.6.2.2) */
+W.phSevgi=el=>{
+  const S=[["Abdullah bin Ömer, Peygamberimizin yürüdüğü yolda yürümeye, oturduğu yerde oturmaya çalışırdı.",2,"Örnek alma: davranışlarını kendi hayatına taşıma."],
+    ["Hz. Ali hicret gecesi tehlikeyi göze alıp onun yatağına yattı.",3,"Fedakârlık ve sadakat."],
+    ["Gençler onun yanında sesini yükseltmez, sözünü dikkatle dinlerdi.",1,"Saygı."],
+    ["Mus'ab bin Umeyr onun için zengin hayatını bırakıp Medine'ye öğretmen oldu.",3,"Fedakârlık."],
+    ["Sahabeler onu görünce sevinir, uzun süre görmeyince özlerdi.",0,"Sevgi."],
+    ["Zeyd bin Sabit onun isteğiyle kısa sürede yeni bir dil öğrendi.",2,"Örnek alma ve verilen görevi benimseme."]];
+  const O=["Sevgi","Saygı","Örnek alma","Fedakârlık"];
+  let i=0,p=0,cev=false;const sira=[...S.keys()].sort(()=>Math.random()-.5);
+  el.innerHTML=`<p class="say" id="psQ"></p><div class="ctrls"><span class="seg">${O.map((o,k)=>`<button data-k="${k}">${o}</button>`).join("")}</span></div><div class="ctrls" style="margin-top:8px"><button class="btn ghost" id="psN">Sonraki</button><span class="pill accp" id="psP">Puan: 0</span></div><div class="say" id="psX"></div>`;
+  const show=()=>{cev=false;$("#psQ",el).innerHTML=`<b>${i+1}/${S.length}.</b> ${S[sira[i]][0]}`;$("#psX",el).textContent="Bu davranış sevginin hangi unsurunu en iyi gösterir?";$$(".seg button",el).forEach(b=>b.setAttribute("aria-pressed","false"))};
+  $$(".seg button",el).forEach(b=>b.onclick=()=>{if(cev||i<0)return;cev=true;const s=S[sira[i]],ok=+b.dataset.k===s[1];if(ok)p++;b.setAttribute("aria-pressed","true");$("#psP",el).textContent="Puan: "+p;$("#psX",el).innerHTML=`${ok?"✓ Doğru.":"✗ Yanlış."} ${s[2]}`});
+  $("#psN",el).onclick=()=>{if(i<S.length-1){i++;show()}else{$("#psQ",el).innerHTML=`<b>Bitti!</b> ${S.length} durumdan ${p} doğru.`;i=-1;p=0;cev=true;$("#psP",el).textContent="Puan: 0"}};
+  show();
+};
+
+/* Örnek gençler kartları (PH.6.2.3) */
+W.phGencler=el=>{
+  const G=[
+    ["Hz. Zeyneb","Peygamberimizin en büyük kızı","Annesi Hz. Hatice'den çok şey öğrendi. Eşi Ebu'l-As Bedir'de esir düşünce fidye olarak annesinin hediyesi olan gerdanlığı gönderdi; Peygamberimiz gerdanlığı görünce çok duygulandı. Zor şartlarda Mekke'den Medine'ye hicret etti.","Vefa, sabır, aile sevgisi"],
+    ["Cafer bin Ebu Talib","Hz. Ali'nin ağabeyi","Habeşistan'a hicret eden Müslümanların sözcüsü oldu. Necaşi'nin huzurunda İslam'ın getirdiği güzellikleri ve Hz. Meryem ile ilgili ayetleri okuyarak kralın gönlünü kazandı. Mûte Savaşı'nda sancağı taşırken şehit oldu.","Cesaret, güzel konuşma, sadakat"],
+    ["Mus'ab bin Umeyr","Mekke'nin en bakımlı, zengin gençlerinden","Müslüman olunca ailesinin baskısına ve yoksulluğa katlandı. Peygamberimiz onu Medine'ye ilk öğretmen olarak gönderdi; onun sayesinde birçok Medineli Müslüman oldu. Uhud'da sancaktar olarak şehit düştü.","Fedakârlık, tebliğ, kararlılık"],
+    ["Abdullah bin Ömer","Hz. Ömer'in oğlu","Çocuk yaşta Müslüman oldu. Bedir ve Uhud'a yaşı küçük olduğu için katılamadı, Hendek'e katıldı. Peygamberimizin davranışlarını en ince ayrıntısına kadar örnek almaya çalıştı; ondan pek çok hadis rivayet etti.","Sünnete bağlılık, ilim, titizlik"]];
+  let k=0;
+  el.innerHTML=`<div class="seg" id="pgS">${G.map((g,i)=>`<button data-k="${i}">${g[0]}</button>`).join("")}</div><div class="tlcard" id="pgC" style="margin-top:10px"></div>`;
+  function draw(){const g=G[k];$("#pgC",el).innerHTML=`<span class="pill accp">${g[1]}</span><h3>${g[0]}</h3><p>${g[2]}</p><p><b>Bize öğrettiği:</b> ${g[3]}</p>`;$$("#pgS button",el).forEach(b=>b.setAttribute("aria-pressed",+b.dataset.k===k))}
+  $$("#pgS button",el).forEach(b=>b.onclick=()=>{k=+b.dataset.k;draw()});draw();
+};
