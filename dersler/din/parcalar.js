@@ -97,3 +97,68 @@ W.dinFelak=el=>{
   $("#dfN",el).onclick=()=>{cur=Math.min(A.length-1,cur+1);acik=false;draw()};
   draw();
 };
+
+/* Satır satır dua kartı (iftar ve kunut duaları için ortak) */
+function dinSatir(el,A,etiket){
+  let cur=0,acik=false;
+  el.innerHTML=`<div class="tlcard" id="dsC"></div><div class="ctrls"><button class="btn ghost" id="dsP">← Önceki</button><button class="btn" id="dsA">Anlamını aç</button><button class="btn" id="dsN">Sonraki →</button></div>`;
+  function draw(){const a=A[cur];
+    $("#dsC",el).innerHTML=`<span class="pill accp">${a[3]||etiket} · ${cur+1}/${A.length}</span><h3>${a[0]}</h3>${acik?`<p><b>Anlamı:</b> ${a[1]}</p><p><b>Bize ne öğretir?</b> ${a[2]}</p>`:`<p style="color:var(--muted)">Önce sesli oku, anlamını tahmin et, sonra “Anlamını aç” düğmesine bas.</p>`}`;
+    $("#dsA",el).textContent=acik?"Anlamını gizle":"Anlamını aç";$("#dsP",el).disabled=cur===0;$("#dsN",el).disabled=cur===A.length-1}
+  $("#dsA",el).onclick=()=>{acik=!acik;draw()};$("#dsP",el).onclick=()=>{cur=Math.max(0,cur-1);acik=false;draw()};$("#dsN",el).onclick=()=>{cur=Math.min(A.length-1,cur+1);acik=false;draw()};
+  draw();
+}
+W.dinIftar=el=>dinSatir(el,[
+  ["Allâhümme leke sumtü","Allah'ım! Senin için oruç tuttum,","Orucu insanlar görsün diye değil, Allah rızası için tutarız."],
+  ["ve bike âmentü","sana inandım,","İbadetin temeli imandır."],
+  ["ve aleyke tevekkeltü","sana güvendim (tevekkül ettim),","Elimizden geleni yapıp sonucu Allah'a bırakırız."],
+  ["ve alâ rızkıke eftartü.","ve senin verdiğin rızıkla orucumu açtım.","Sofradaki her nimet Allah'ın ikramıdır; şükreder, israf etmeyiz."]],"İftar duası");
+W.dinKunut=el=>dinSatir(el,[
+  ["Allâhümme innâ nesteînüke ve nestağfirüke ve nestehdîk.","Allah'ım! Senden yardım isteriz, bağışlanma dileriz, bizi doğru yola iletmeni isteriz.","Her işte Allah'tan yardım isteriz; hata yapınca bağışlanma dileriz.","1. Kunut"],
+  ["Ve nü'minü bike ve netûbü ileyke ve netevekkelü aleyk.","Sana inanırız, sana tövbe ederiz, sana güveniriz.","İman, tövbe ve tevekkül bir arada olmalıdır.","1. Kunut"],
+  ["Ve nüsnî aleykel-hayra küllehû neşkürüke ve lâ nekfürük.","Seni bütün iyiliklerle överiz; sana şükrederiz, nankörlük etmeyiz.","Sahip olduklarımız için şükretmeyi öğretir.","1. Kunut"],
+  ["Ve nahleu ve netrükü men yefcürük.","Sana karşı geleni bırakır, ondan uzaklaşırız.","Kötülükten ve kötülüğe çağıranlardan uzak dururuz.","1. Kunut"],
+  ["Allâhümme iyyâke na'büdü ve leke nusallî ve nescüdü.","Allah'ım! Yalnız sana kulluk ederiz; senin için namaz kılar, secde ederiz.","Kulluğu yalnız Allah'a yaparız.","2. Kunut"],
+  ["Ve ileyke nes'â ve nahfidü nercû rahmeteke ve nahşâ azâbek.","Sana yönelir, sana koşarız. Rahmetini umar, azabından korkarız.","Ümit ile korku arasında dengeli olmayı öğretir.","2. Kunut"],
+  ["İnne azâbeke bil-küffâri mülhık.","Şüphesiz senin azabın inkâr edenlere ulaşır.","Yaptıklarımızın bir karşılığı olduğunu hatırlatır.","2. Kunut"]],"Kunut");
+
+/* Ramazan kavram kartları */
+W.dinRamazan=el=>{
+  const K=[["Sahur","İmsaktan önce yenen yemek. Davulcular sahura kaldırır."],["İmsak","Yeme içmenin kesildiği, orucun başladığı vakit."],["İftar","Akşam ezanıyla orucu açmak. İftar duası okunur."],["Teravih","Ramazan gecelerinde yatsıdan sonra kılınan namaz."],["Mukabele","Bir kişinin okuduğu Kur'an'ı diğerlerinin takip etmesi; Ramazan boyunca hatim."],["Fitre","Bayramdan önce ihtiyaç sahiplerine verilen yardım (fıtır sadakası)."],["Kadir Gecesi","Kur'an'ın indirilmeye başladığı, bin aydan hayırlı gece."]];
+  let k=0;
+  el.innerHTML=`<div class="seg" id="drS">${K.map((x,i)=>`<button data-k="${i}">${x[0]}</button>`).join("")}</div><div class="tlcard" id="drC" style="margin-top:10px"></div>`;
+  function draw(){$("#drC",el).innerHTML=`<h3>${K[k][0]}</h3><p>${K[k][1]}</p>`;$$("#drS button",el).forEach(b=>b.setAttribute("aria-pressed",+b.dataset.k===k))}
+  $$("#drS button",el).forEach(b=>b.onclick=()=>{k=+b.dataset.k;draw()});draw();
+};
+
+/* Seçmeli mini oyun yardımcısı */
+function dinSec(el,S,sec){
+  let i=0,p=0,cev=false;const sira=[...S.keys()].sort(()=>Math.random()-.5);
+  el.innerHTML=`<p class="say" id="dsQ"></p><div class="ctrls"><span class="seg">${sec.map((s,k)=>`<button data-k="${k}">${s}</button>`).join("")}</span></div><div class="ctrls" style="margin-top:8px"><button class="btn ghost" id="dsNx">Sonraki</button><span class="pill accp" id="dsPu">Puan: 0</span></div><div class="say" id="dsX"></div>`;
+  const show=()=>{cev=false;$("#dsQ",el).innerHTML=`<b>${i+1}/${S.length}.</b> ${S[sira[i]][0]}`;$("#dsX",el).textContent="";$$(".seg button",el).forEach(b=>b.setAttribute("aria-pressed","false"))};
+  $$(".seg button",el).forEach(b=>b.onclick=()=>{if(cev||i<0)return;cev=true;const s=S[sira[i]],ok=+b.dataset.k===s[1];if(ok)p++;b.setAttribute("aria-pressed","true");$("#dsPu",el).textContent="Puan: "+p;$("#dsX",el).innerHTML=`${ok?"✓ Doğru.":"✗ Yanlış."} ${s[2]}`});
+  $("#dsNx",el).onclick=()=>{if(i<S.length-1){i++;show()}else{$("#dsQ",el).innerHTML=`<b>Bitti!</b> ${S.length} sorudan ${p} doğru.`;i=-1;p=0;cev=true;$("#dsPu",el).textContent="Puan: 0"}};
+  show();
+}
+W.dinOrucBozar=el=>dinSec(el,[
+  ["Oruçlu olduğunu unutarak su içmek",1,"Unutarak yiyip içmek orucu bozmaz; hatırlayınca bırakılır."],
+  ["Bilerek yemek yemek",0,"Bilerek yemek orucu bozar."],
+  ["Yıkanmak, duş almak",1,"Bozmaz."],
+  ["Diş fırçalarken suyu yutmamak",1,"Bozmaz; ama su yutmamaya dikkat edilir."],
+  ["Bilerek su içmek",0,"Bozar."],
+  ["Güzel bir yemeğin kokusunu almak",1,"Bozmaz."]],["Bozar","Bozmaz"]);
+W.dinAhlak=el=>dinSec(el,[
+  ["Kantinde fazla verilen para üstünü iade etmek",0,"Doğru sözlülük ve dürüstlük."],
+  ["Soğukta sokak kedisine kulübe yapmak",1,"Merhamet."],
+  ["Sınıfa yeni gelen arkadaşı oyuna çağırmak",1,"Merhamet ve şefkat."],
+  ["Hata yapınca “Ben yaptım, özür dilerim.” demek",0,"Doğru sözlülük."],
+  ["Teneffüste yaşlı görevliye yük taşımada yardım etmek",1,"Merhamet ve yardımseverlik."],
+  ["Satarken malın kusurunu söylemek",0,"Dürüstlük (Hz. Şuayb'ın öğüdü)."]],["Doğru sözlülük","Merhamet"]);
+W.dinAdap=el=>dinSec(el,[
+  ["Karşılaşınca selam vermek",0,"Selamlaşma."],
+  ["Konuşan kişinin sözünü kesmemek",1,"İletişim ve konuşma."],
+  ["Yemeğe besmeleyle başlamak",2,"Sofra adabı."],
+  ["Selamı daha güzeliyle almak",0,"Selamlaşma (Nisâ 86)."],
+  ["“Teşekkür ederim” demek",1,"İletişim."],
+  ["Tabağa yiyebileceği kadar almak",2,"Sofra adabı, israf etmemek."],
+  ["Arkadaşının fotoğrafını izinsiz paylaşmamak",3,"Dijital nezaket ve mahremiyet."]],["Selamlaşma","İletişim","Sofra","Dijital"]);

@@ -1,17 +1,155 @@
-{"ders":"din","ad":"Din Kültürü ve Ahlak Bilgisi","temalar":[
-{"id":"t1","no":"1. Ünite","ad":"Peygamber ve İlahi Kitap İnancı","ikon":"kitap",
- "hap":[
-  "**Vahiy** = Allah'ın dilediği bilgileri **peygamberlerine** özel bir yolla bildirmesi. Sözlükte: gizlice ve hızlıca bildirmek.",
-  "Vahiy **yalnızca peygambere** gelir, kesindir. **İlham** herkese olabilir, yanılabilir.",
-  "**3 geliş yolu:** sadık rüya (Hz. İbrahim) · melek aracılığıyla (**Cebrail**, Kur'an'ın tamamı) · perde arkasından (**Hz. Musa, Tur**).",
-  "**Amaç:** Allah'ı tanıtmak (tevhid) · doğru yolu göstermek · güzel ahlak · **adalet** · dünya ve ahiret mutluluğu · gayb bilgisi.",
-  "Ayetler: **Nahl 36** tevhid · **Nisa 165** müjde-uyarı, bahane kalmaz · **Hadid 25** adalet.",
-  "**Suhuf** = sayfalar: Âdem 10, Şit 50, İdris 30, İbrahim 10. Her peygambere kitap verilmedi.",
-  "Ortak mesaj: **Allah'ın birliği, ahiret, ibadet, güzel ahlak.** Kur'an **korunmuş** (Hicr 9), son ve evrensel; 23 yıl, 114 sure, 30 cüz.",
-  "**Felak** = sabah aydınlığı. **113. sure, 5 ayet.** Felak + Nas = **Muavvizeteyn.** Kötülüklere karşı **Allah'a sığınma**; tedbir + dua."],
- "tablo":{"b":"İlahi kitaplar","h":["Kitap","Peygamber","Dil"],"s":[["Tevrat","Hz. Musa","İbranice"],["Zebur","Hz. Davud","İbranice"],["İncil","Hz. İsa","Aramice"],["Kur'an","Hz. Muhammed","Arapça"]]},
- "zincir":{"b":"Felak'ta sığınılan kötülükler","m":["Yaratılanlar","Karanlık gece","Düğümlere üfleyenler","Hasetçi"]},
- "tuzak":[["Arıya vahiy = peygamberlik vahyi.","Sözlük anlamı: içgüdü."],["Kur'an bir gecede indi.","Kadir Gecesi başladı, 23 yılda indi."],["Haset = gıpta.","Haset nimetin yok olmasını ister; gıpta imrenmektir."]],
- "ipucu":"Ayet sorusunda anahtar kelimeyi yakala: **kulluk** → tevhid, **adalet** → adalet, **bahane** → sorumluluk.",
- "ezber":"**Musa-Tevrat, Davud-Zebur, İsa-İncil, Muhammed-Kur'an.** Ebu Bekir topladı, Osman çoğalttı."}
-]}
+{
+ "ders": "din",
+ "ad": "Din Kültürü ve Ahlak Bilgisi",
+ "temalar": [
+  {
+   "id": "t1",
+   "no": "1. Ünite",
+   "ad": "Peygamber ve İlahi Kitap İnancı",
+   "ikon": "kitap",
+   "hap": [
+    "**Vahiy** = Allah'ın dilediği bilgileri **peygamberlerine** özel bir yolla bildirmesi. Sözlükte: gizlice ve hızlıca bildirmek.",
+    "Vahiy **yalnızca peygambere** gelir, kesindir. **İlham** herkese olabilir, yanılabilir.",
+    "**3 geliş yolu:** sadık rüya (Hz. İbrahim) · melek aracılığıyla (**Cebrail**, Kur'an'ın tamamı) · perde arkasından (**Hz. Musa, Tur**).",
+    "**Amaç:** Allah'ı tanıtmak (tevhid) · doğru yolu göstermek · güzel ahlak · **adalet** · dünya ve ahiret mutluluğu · gayb bilgisi.",
+    "Ayetler: **Nahl 36** tevhid · **Nisa 165** müjde-uyarı, bahane kalmaz · **Hadid 25** adalet.",
+    "**Suhuf** = sayfalar: Âdem 10, Şit 50, İdris 30, İbrahim 10. Her peygambere kitap verilmedi.",
+    "Ortak mesaj: **Allah'ın birliği, ahiret, ibadet, güzel ahlak.** Kur'an **korunmuş** (Hicr 9), son ve evrensel; 23 yıl, 114 sure, 30 cüz.",
+    "**Felak** = sabah aydınlığı. **113. sure, 5 ayet.** Felak + Nas = **Muavvizeteyn.** Kötülüklere karşı **Allah'a sığınma**; tedbir + dua."
+   ],
+   "tablo": {
+    "b": "İlahi kitaplar",
+    "h": [
+     "Kitap",
+     "Peygamber",
+     "Dil"
+    ],
+    "s": [
+     [
+      "Tevrat",
+      "Hz. Musa",
+      "İbranice"
+     ],
+     [
+      "Zebur",
+      "Hz. Davud",
+      "İbranice"
+     ],
+     [
+      "İncil",
+      "Hz. İsa",
+      "Aramice"
+     ],
+     [
+      "Kur'an",
+      "Hz. Muhammed",
+      "Arapça"
+     ]
+    ]
+   },
+   "zincir": {
+    "b": "Felak'ta sığınılan kötülükler",
+    "m": [
+     "Yaratılanlar",
+     "Karanlık gece",
+     "Düğümlere üfleyenler",
+     "Hasetçi"
+    ]
+   },
+   "tuzak": [
+    [
+     "Arıya vahiy = peygamberlik vahyi.",
+     "Sözlük anlamı: içgüdü."
+    ],
+    [
+     "Kur'an bir gecede indi.",
+     "Kadir Gecesi başladı, 23 yılda indi."
+    ],
+    [
+     "Haset = gıpta.",
+     "Haset nimetin yok olmasını ister; gıpta imrenmektir."
+    ]
+   ],
+   "ipucu": "Ayet sorusunda anahtar kelimeyi yakala: **kulluk** → tevhid, **adalet** → adalet, **bahane** → sorumluluk.",
+   "ezber": "**Musa-Tevrat, Davud-Zebur, İsa-İncil, Muhammed-Kur'an.** Ebu Bekir topladı, Osman çoğalttı."
+  },
+  {
+   "id": "t2",
+   "no": "2. Ünite",
+   "ad": "Ramazan ve Oruç",
+   "ikon": "hilal",
+   "hap": [
+    "Ramazan = **oruç ayı** + **Kur'an ayı** (Kur'an bu ayda indirilmeye başlandı). **Kadir Gecesi** bin aydan hayırlı.",
+    "Sahur → **imsak** (başlangıç) → oruç → **iftar** (akşam açma).",
+    "Farz: Müslüman, akıllı, **ergen**, sağlıklı, yolcu olmayan. Hasta/yolcu **kaza**, çok yaşlı **fidye**.",
+    "Farz: Ramazan · **vacip**: adak · **nafile**: Muharrem, Şevval, pazartesi-perşembe.",
+    "**Unutarak** yiyip içmek orucu bozmaz; **bilerek** bozar.",
+    "**Teravih** gece namazı · **mukabele** Kur'an takibi · **fitre** bayramdan önce yardım.",
+    "Kazandırdıkları: **sabır, empati, paylaşma, istikrar, şükür**."
+   ],
+   "zincir": {
+    "b": "İftar duası",
+    "m": [
+     "Senin için oruç tuttum",
+     "sana inandım",
+     "sana güvendim",
+     "rızkınla orucumu açtım"
+    ]
+   },
+   "tuzak": [
+    [
+     "İmsak orucu açma vaktidir.",
+     "İmsak başlar, iftar açılır."
+    ],
+    [
+     "Zenginlik orucun şartıdır.",
+     "Zekâtın şartıdır."
+    ]
+   ],
+   "ipucu": "Bozan/bozmayan sorusunda anahtar kelime: **bilerek** mi, **unutarak** mı?",
+   "ezber": "**Ramazan = oruç + Kur'an + paylaşma.**"
+  },
+  {
+   "id": "t3",
+   "no": "3. Ünite",
+   "ad": "Ahlaki Davranışlar",
+   "ikon": "kalp",
+   "hap": [
+    "**Doğru sözlülük**: söz ve davranış bir. “Doğru söz söyleyin.” (Ahzâb 70) · Peygamberimiz **el-Emin**.",
+    "**Hz. Şuayb**: Medyen halkına ölçü ve tartıda dürüst olun dedi.",
+    "**Merhamet**: acıyı hissedip yardım etmek; Allah **Rahman ve Rahim**; insan, hayvan, doğa.",
+    "Adap: **selamlaşma** (Nisâ 86), **iletişim**, **sofra**, **dijital** nezaket ve mahremiyet.",
+    "**Şehit** hayatını kaybeden, **gazi** sağ dönen; bayrak bağımsızlık sembolü.",
+    "Vatan sevgisi: çalış, koru, saygı göster, üret. Çanakkale, İstiklal Savaşı, 15 Temmuz.",
+    "**Kunut duaları** vitirin 3. rekâtında: yardım, bağışlanma, hidayet, şükür, kulluk."
+   ],
+   "tablo": {
+    "b": "Adap grupları",
+    "h": [
+     "Selam",
+     "İletişim",
+     "Sofra"
+    ],
+    "s": [
+     [
+      "daha güzeliyle al",
+      "sözü kesme",
+      "besmele, israf yok"
+     ]
+    ]
+   },
+   "tuzak": [
+    [
+     "Gazi şehit olan kişidir.",
+     "Gazi sağ döner."
+    ],
+    [
+     "Kunut sabah namazında.",
+     "Vitir namazında."
+    ]
+   ],
+   "ipucu": "Örnek olay sorusunda önce **değeri adlandır**, sonra **neden** öyle olduğunu yaz.",
+   "ezber": "**Doğruluk güven, merhamet huzur getirir.**"
+  }
+ ]
+}
