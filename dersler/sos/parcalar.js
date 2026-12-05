@@ -133,3 +133,63 @@ W.turkDunya=el=>{
   function draw(){const x=T[k];$("#tC",el).innerHTML=`<span class="pill accp">${x[1]}</span><h3>${x[0]}</h3><p>${x[2]}</p>`;$$("#tS button",el).forEach(b=>b.setAttribute("aria-pressed",+b.dataset.k===k))}
   $$("#tS button",el).forEach(b=>b.onclick=()=>{k=+b.dataset.k;draw()});draw();
 };
+
+/* İlk Türk devletleri (SB.6.3.1) */
+W.ilkDevlet=el=>{
+  const D=[
+    ["Asya Hun Devleti","Bilinen ilk Türk devleti · en parlak dönemi Mete Han (MÖ 209'dan itibaren)",[["Askerî","Onlu sistem: 10, 100, 1000, 10 000 kişilik birlikler; atlı okçular"],["Yönetim","Kurultay; ülkenin doğu-batı diye ikiye ayrılması"],["Ekonomi","İpek Yolu'nun denetimi, hayvancılık"],["Not","Çinliler Seddi, Hun akınlarına karşı genişletti"]]],
+    ["Göktürk Devleti","552 · Bumin Kağan · “Türk” adını devlet adı olarak kullanan ilk devlet",[["Yazı","Göktürk alfabesi; Orhun Yazıtları (Bilge Kağan, Kül Tigin, Tonyukuk)"],["Yönetim","Kut anlayışı, töre, kurultay; ikili teşkilat"],["Kültür","Ergenekon Destanı; balbal ve kurganlar"],["Not","Orhun Yazıtları Türk adının geçtiği ilk Türkçe yazılı belgelerdir"]]],
+    ["Uygur Devleti","744 · yerleşik hayata geçen Türk devleti",[["Yaşam","Tarım, şehirler, tapınak ve saraylar; yerleşik hayat"],["Yazı","Uygur alfabesi; kâğıt ve tahta kalıplarla baskı"],["Sanat","Duvar resimleri (fresk), minyatür, kitap süsleme"],["Not","Yerleşik hayat, konargöçer yaşamdan farklı bir kültür doğurdu"]]]];
+  let k=0;
+  el.innerHTML=`<div class="seg" id="idS">${D.map((d,i)=>`<button data-k="${i}">${d[0]}</button>`).join("")}</div><div class="tlcard" id="idC" style="margin-top:10px"></div>`;
+  function draw(){const d=D[k];$("#idC",el).innerHTML=`<span class="pill accp">${d[1]}</span><h3>${d[0]}</h3>${d[2].map(x=>`<p><b>${x[0]}:</b> ${x[1]}</p>`).join("")}`;$$("#idS button",el).forEach(b=>b.setAttribute("aria-pressed",+b.dataset.k===k))}
+  $$("#idS button",el).forEach(b=>b.onclick=()=>{k=+b.dataset.k;draw()});draw();
+};
+
+/* Miras haritası: altı alan (SB.6.3.2) */
+W.mirasAlan=el=>{
+  const A=[
+    ["Eğitim","Suffa (ilk eğitim yeri), Beytülhikme, Nizamiye Medreseleri. Bilgi herkese açık hâle geldi."],
+    ["Bilim","Harezmi: cebir, algoritma · İbn Sina: tıp ansiklopedisi · Biruni: Dünya'nın çapını hesapladı. Rasathaneler kuruldu."],
+    ["Hukuk","Medine Sözleşmesi ile farklı toplulukların hakları yazıya geçti; adalet ve kayıt düzeni (divan) kuruldu."],
+    ["Kültür","Hicri takvim, kâğıt atölyeleri, büyük kütüphaneler; çeviri hareketiyle eski bilgiler korundu."],
+    ["Sanat","Hat (güzel yazı), tezhip, çini; geometrik süslemeler."],
+    ["Mimari","Kubbetü's-Sahra, Emevi Camii; medrese, hastane ve kervansaray gibi kamu yapıları."]];
+  let k=0;
+  el.innerHTML=`<div class="seg" id="maS">${A.map((a,i)=>`<button data-k="${i}">${a[0]}</button>`).join("")}</div><div class="tlcard" id="maC" style="margin-top:10px"></div>`;
+  function draw(){$("#maC",el).innerHTML=`<h3>${A[k][0]}</h3><p>${A[k][1]}</p>`;$$("#maS button",el).forEach(b=>b.setAttribute("aria-pressed",+b.dataset.k===k))}
+  $$("#maS button",el).forEach(b=>b.onclick=()=>{k=+b.dataset.k;draw()});draw();
+};
+
+/* İslamiyet öncesi / sonrası (SB.6.3.3) */
+W.onceSonra=el=>{
+  const R=[["İnanç","Gök Tengri; tek ve yüce Tanrı, ahiret inancı","İslamiyet; Allah inancı, namaz, oruç"],
+    ["Defin","Kurgan mezarlar, balbal, yuğ töreni","İslami usulle defin; kümbet ve türbeler"],
+    ["Yazı","Göktürk ve Uygur alfabeleri","Arap alfabesi; Türkçe eserler bu alfabeyle yazıldı"],
+    ["Mimari","Çadır, otağ; Uygurlarda tapınak","Cami, medrese, kervansaray, kümbet"],
+    ["Eğitim","Usta-çırak, sözlü kültür","Medreseler; Nizamiye"],
+    ["Edebiyat","Sözlü destanlar (Oğuz Kağan, Ergenekon)","Kutadgu Bilig, Divanü Lügati't-Türk, Divan-ı Hikmet"],
+    ["Devam eden","Töre, misafirperverlik, at sevgisi, kahramanlık","Bu değerler İslamiyet'le birlikte yaşamaya devam etti"]];
+  let k=0,sonra=false;
+  el.innerHTML=`<div class="ctrls"><span class="seg" id="osA">${R.map((r,i)=>`<button data-k="${i}">${r[0]}</button>`).join("")}</span></div>
+  <div class="ctrls" style="margin-top:8px"><span class="seg" id="osB"><button data-s="0">İslamiyet öncesi</button><button data-s="1">İslamiyet sonrası</button></span></div><div class="tlcard" id="osC" style="margin-top:10px"></div>`;
+  function draw(){const r=R[k];$("#osC",el).innerHTML=`<span class="pill ${sonra?"okp":"accp"}">${sonra?"Sonra":"Önce"}</span><h3>${r[0]}</h3><p>${sonra?r[2]:r[1]}</p>`;
+    $$("#osA button",el).forEach(b=>b.setAttribute("aria-pressed",+b.dataset.k===k));$$("#osB button",el).forEach(b=>b.setAttribute("aria-pressed",!!+b.dataset.s===sonra))}
+  $$("#osA button",el).forEach(b=>b.onclick=()=>{k=+b.dataset.k;draw()});$$("#osB button",el).forEach(b=>b.onclick=()=>{sonra=!!+b.dataset.s;draw()});draw();
+};
+
+/* Tarih şeridi: kronolojik sıralama (SB.6.3.4) */
+W.tarihSerit=el=>{
+  const O=[[552,"Göktürk Devleti kuruldu"],[751,"Talas Savaşı"],[1040,"Dandanakan Savaşı"],[1071,"Malazgirt Savaşı"],[1075,"Türkiye Selçuklu Devleti"],[1096,"I. Haçlı Seferi başladı"],[1176,"Miryokefalon Savaşı"]];
+  let karisik,secilen;
+  el.innerHTML=`<p class="say">Olaylara <b>en eskiden başlayarak</b> sırayla dokun.</p><div class="ctrls" id="tsB"></div><div class="readout" id="tsR" style="margin-top:10px"></div><div class="say" id="tsX"></div><button class="btn ghost" id="tsN" style="margin-top:8px">Karıştır, yeniden dene</button>`;
+  function yeni(){karisik=[...O].sort(()=>Math.random()-.5);secilen=[];draw()}
+  function draw(){
+    $("#tsB",el).innerHTML=karisik.map((o,i)=>`<button class="btn ${secilen.includes(i)?"":"ghost"}" data-i="${i}" ${secilen.includes(i)?"disabled":""}>${o[1]}</button>`).join("");
+    $("#tsR",el).innerHTML=secilen.map(i=>`<span class="pill okp">${karisik[i][0]} · ${karisik[i][1]}</span>`).join("");
+    $$("#tsB button",el).forEach(b=>b.onclick=()=>{const i=+b.dataset.i,bek=O[secilen.length];
+      if(karisik[i][0]===bek[0]){secilen.push(i);$("#tsX",el).textContent=secilen.length===O.length?"Harika! Tarih şeridi tamam.":"Doğru, devam et.";draw()}
+      else $("#tsX",el).innerHTML=`Bu olay daha <b>${karisik[i][0]>bek[0]?"yeni":"eski"}</b>. Sıradaki olayı düşün.`});
+  }
+  $("#tsN",el).onclick=yeni;yeni();
+};

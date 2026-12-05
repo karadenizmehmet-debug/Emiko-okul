@@ -1,28 +1,138 @@
-{"ders":"sos","ad":"Sosyal Bilgiler","temalar":[
-{"id":"t1","no":"1. Tema","ad":"Birlikte Yaşamak","ikon":"grup",
- "hap":[
-  "**Grup** = ortak amaçla toplanan insanlar. **Rol** = grubun beklediği davranış.",
-  "Herkesin **çok rolü** var. Roller **hak + sorumluluk** getirir. Çakışma = **rol çatışması**.",
-  "Roller değişir: **yaş, aile, taşınma ve göç, ilgi.**",
-  "**Kültürel bağlar:** dil, inanç ve bayram, gelenek, tarih ve sanat.",
-  "**İmece** karşılıksız ortak iş. **Vakıf** gelir hayra. **Ahilik** esnaf ahlakı. **Askıda ekmek** bugünün sadaka taşı.",
-  "**Millî değerler:** vatan, bayrak, **İstiklal Marşı** (12 Mart 1921), Türkçe, bağımsızlık.",
-  "**Müzakere:** Tanımla → Araştır → Dinle → Öner → Uzlaş → Uygula."],
- "tablo":{"b":"Millî bayramlar","h":["Tarih","Bayram"],"s":[["23 Nisan","Ulusal Egemenlik ve Çocuk"],["19 Mayıs","Atatürk'ü Anma, Gençlik ve Spor"],["15 Temmuz","Demokrasi ve Millî Birlik"],["30 Ağustos","Zafer"],["29 Ekim","Cumhuriyet"]]},
- "tuzak":[["Herkesin tek rolü olur.","Aynı anda çok rolü vardır."],["Sorunları sadece devlet çözer.","Çözüm bireyden başlar."]],
- "ipucu":"Müzakerede amaç kazanmak değil, birlikte çözmektir.",
- "ezber":"**Grup = kimler? Rol = ne yapar?**"},
-{"id":"t2","no":"2. Tema","ad":"Evimiz Dünya","ikon":"dunya",
- "hap":[
-  "**Paralel:** doğu-batı, kutuplara küçülür. **Meridyen:** kuzey-güney, hepsi eşit boyda.",
-  "**Enlem** = Ekvator'a uzaklık. **Boylam** = Greenwich'e uzaklık. İkisi bir yerin **adresi**.",
-  "Türkiye **36°-42° K, 26°-45° D.** Koordinat = **mutlak konum** (değişmez).",
-  "**Göreceli konum:** Asya-Avrupa köprüsü, 3 yanı deniz, **8 kara komşusu**.",
-  "**19 meridyen × 4 dk = 76 dk** yerel saat farkı.",
-  "**Doğal çevre** insan eli değmeden. **Beşerî çevre** insan yapımı. Karşılıklı etki (GAP).",
-  "**Türk dünyası:** ortak dil, **Nevruz (21 Mart)**, Dede Korkut, Manas, Nasreddin Hoca."],
- "zincir":{"b":"7 kıta, büyükten küçüğe","m":["Asya","Afrika","K. Amerika","G. Amerika","Antarktika","Avrupa","Okyanusya"]},
- "tuzak":[["Mutlak ve göreceli konum aynıdır.","Mutlak koordinatla, göreceli çevreye göre."],["Meridyenler kutuplara küçülür.","Küçülen paraleldir."]],
- "ipucu":"5 okyanus: Büyük, Atlas, Hint, Güney, Kuzey Buz. En küçüğü Kuzey Buz.",
- "ezber":"**Paralel yatay, meridyen dikey.**"}
-]}
+{
+ "ders": "sos",
+ "ad": "Sosyal Bilgiler",
+ "temalar": [
+  {
+   "id": "t1",
+   "no": "1. Tema",
+   "ad": "Birlikte Yaşamak",
+   "ikon": "grup",
+   "hap": [
+    "**Grup** = ortak amaçla toplanan insanlar. **Rol** = grubun beklediği davranış.",
+    "Herkesin **çok rolü** var. Roller **hak + sorumluluk** getirir. Çakışma = **rol çatışması**.",
+    "Roller değişir: **yaş, aile, taşınma ve göç, ilgi.**",
+    "**Kültürel bağlar:** dil, inanç ve bayram, gelenek, tarih ve sanat.",
+    "**İmece** karşılıksız ortak iş. **Vakıf** gelir hayra. **Ahilik** esnaf ahlakı. **Askıda ekmek** bugünün sadaka taşı.",
+    "**Millî değerler:** vatan, bayrak, **İstiklal Marşı** (12 Mart 1921), Türkçe, bağımsızlık.",
+    "**Müzakere:** Tanımla → Araştır → Dinle → Öner → Uzlaş → Uygula."
+   ],
+   "tablo": {
+    "b": "Millî bayramlar",
+    "h": [
+     "Tarih",
+     "Bayram"
+    ],
+    "s": [
+     [
+      "23 Nisan",
+      "Ulusal Egemenlik ve Çocuk"
+     ],
+     [
+      "19 Mayıs",
+      "Atatürk'ü Anma, Gençlik ve Spor"
+     ],
+     [
+      "15 Temmuz",
+      "Demokrasi ve Millî Birlik"
+     ],
+     [
+      "30 Ağustos",
+      "Zafer"
+     ],
+     [
+      "29 Ekim",
+      "Cumhuriyet"
+     ]
+    ]
+   },
+   "tuzak": [
+    [
+     "Herkesin tek rolü olur.",
+     "Aynı anda çok rolü vardır."
+    ],
+    [
+     "Sorunları sadece devlet çözer.",
+     "Çözüm bireyden başlar."
+    ]
+   ],
+   "ipucu": "Müzakerede amaç kazanmak değil, birlikte çözmektir.",
+   "ezber": "**Grup = kimler? Rol = ne yapar?**"
+  },
+  {
+   "id": "t2",
+   "no": "2. Tema",
+   "ad": "Evimiz Dünya",
+   "ikon": "dunya",
+   "hap": [
+    "**Paralel:** doğu-batı, kutuplara küçülür. **Meridyen:** kuzey-güney, hepsi eşit boyda.",
+    "**Enlem** = Ekvator'a uzaklık. **Boylam** = Greenwich'e uzaklık. İkisi bir yerin **adresi**.",
+    "Türkiye **36°-42° K, 26°-45° D.** Koordinat = **mutlak konum** (değişmez).",
+    "**Göreceli konum:** Asya-Avrupa köprüsü, 3 yanı deniz, **8 kara komşusu**.",
+    "**19 meridyen × 4 dk = 76 dk** yerel saat farkı.",
+    "**Doğal çevre** insan eli değmeden. **Beşerî çevre** insan yapımı. Karşılıklı etki (GAP).",
+    "**Türk dünyası:** ortak dil, **Nevruz (21 Mart)**, Dede Korkut, Manas, Nasreddin Hoca."
+   ],
+   "zincir": {
+    "b": "7 kıta, büyükten küçüğe",
+    "m": [
+     "Asya",
+     "Afrika",
+     "K. Amerika",
+     "G. Amerika",
+     "Antarktika",
+     "Avrupa",
+     "Okyanusya"
+    ]
+   },
+   "tuzak": [
+    [
+     "Mutlak ve göreceli konum aynıdır.",
+     "Mutlak koordinatla, göreceli çevreye göre."
+    ],
+    [
+     "Meridyenler kutuplara küçülür.",
+     "Küçülen paraleldir."
+    ]
+   ],
+   "ipucu": "5 okyanus: Büyük, Atlas, Hint, Güney, Kuzey Buz. En küçüğü Kuzey Buz.",
+   "ezber": "**Paralel yatay, meridyen dikey.**"
+  },
+  {
+   "id": "t3",
+   "no": "3. Tema",
+   "ad": "Ortak Mirasımız",
+   "ikon": "kubbe",
+   "hap": [
+    "Türkistan: bozkır + karasal iklim → **hayvancılık** ve **konargöçer** hayat.",
+    "**Töre** yazısız hukuk, **kurultay** meclis, **kut** yönetme yetkisi, **balbal** mezar taşı.",
+    "**Asya Hun:** onlu sistem · **Göktürk:** Türk adı, Orhun Yazıtları · **Uygur:** yerleşik hayat, kâğıt-baskı.",
+    "İslam medeniyeti: **Suffa**, hicri takvim, **Beytülhikme**, Harezmi (algoritma), kâğıt (**Talas 751**).",
+    "İslamiyet'i kabul: tek Tanrı benzerliği, Talas, ticaret, **Ahmet Yesevi**. İlk Müslüman Türk devleti **Karahanlılar**.",
+    "**Malazgirt 1071** kapıyı açtı · **Miryokefalon 1176** Anadolu'yu kesin Türk yurdu yaptı.",
+    "İmar-iskân: **kervansaray, medrese, darüşşifa, vakıf, Ahilik**."
+   ],
+   "zincir": {
+    "b": "Tarih şeridi",
+    "m": [
+     "552 Göktürk",
+     "751 Talas",
+     "1040 Dandanakan",
+     "1071 Malazgirt",
+     "1176 Miryokefalon"
+    ]
+   },
+   "tuzak": [
+    [
+     "Onlu sistem Göktürklerin.",
+     "Asya Hun, Mete Han."
+    ],
+    [
+     "İlk Müslüman Türk devleti Gazneliler.",
+     "Karahanlılar."
+    ]
+   ],
+   "ipucu": "Katkı sorularında **alan + örnek** yaz: “Uygurlar · yazı alanında · kâğıt ve baskı.”",
+   "ezber": "**Malazgirt kapıyı açar, Miryokefalon kilitler.**"
+  }
+ ]
+}
