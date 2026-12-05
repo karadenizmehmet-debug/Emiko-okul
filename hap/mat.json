@@ -1,28 +1,218 @@
-{"ders":"mat","ad":"Matematik","temalar":[
-{"id":"t1","no":"1. Tema","ad":"Sayılar ve Nicelikler","ikon":"carpan",
- "hap":[
-  "**Çarpanlar sonlu** (en küçük 1, en büyük kendisi), **katlar sonsuz**.",
-  "**2, 5, 10:** son basamak. **4:** son iki basamak. **3, 9:** rakamlar toplamı. **6:** hem 2 hem 3.",
-  "**Asal:** tam 2 böleni var. **2** tek çift asal, **1 asal değil.**",
-  "**Asal çarpanlara ayır:** bölen merdiveni, 1'e kadar. 84 = 2 · 2 · 3 · 7.",
-  "**EKOK:** ortak katların en küçüğü. “**yeniden birlikte, en az kaç**”",
-  "**OBEB:** ortak bölenlerin en büyüğü. “**en büyük eşit parça, artmadan**”",
-  "İki sayıda **EKOK · OBEB = sayıların çarpımı.**"],
- "tablo":{"b":"EKOK mu, OBEB mi? (12 ve 18)","h":["","EKOK","OBEB"],"s":[
-  ["Merdiven","En az birini bölenler","Hepsini birden bölenler"],["Sınır","En büyükten küçük olamaz","En küçükten büyük olamaz"],["Sonuç","36","6"]]},
- "tuzak":[["4 için son basamağa bakılır.","Son iki basamağa bakılır."],["Sonu 1, 3, 7, 9 olan asaldır.","21, 27, 51 bileşiktir."],["EKOK iki sayının çarpımıdır.","EKOK(4, 6) = 12."]],
- "ipucu":"Eşit paylaşma, parçalama → OBEB. Tekrar, buluşma → EKOK.",
- "ezber":"**EKOK buluşur, OBEB bölüşür.**"},
-{"id":"t2","no":"6. Tema","ad":"Veriden Olasılığa","ikon":"zar",
- "hap":[
-  "Olasılık hep **0 ile 1** arası (%0-%100).",
-  "**0 = imkânsız.** **1/2 = eşit şans.** **1 = kesin.**",
-  "**Deneysel olasılık = istenen sonuç ÷ toplam deneme.**",
-  "Tüm sonuçların olasılıkları toplamı **1**.",
-  "**Deneme arttıkça** tahmin güvenilir olur.",
-  "**Beklenen = toplam × olasılık.** 250 × 2/5 = 100."],
- "tablo":{"b":"Üç gösterim, aynı olasılık","h":["Kesir","Ondalık","Yüzde"],"s":[["1/2","0,5","%50"],["3/5","0,6","%60"],["3/4","0,75","%75"]]},
- "tuzak":[["5 kez yazı geldi, şimdi tura gelir.","Paranın hafızası yok."],["Payda öbür sonucun sayısıdır.","Payda toplam denemedir."],["%90 olay kesin olur.","Kesin olan %100'dür."]],
- "ipucu":"Bir sonucun olasılığını biliyorsan diğeri 1'den çıkarılarak bulunur.",
- "ezber":"**Olasılık = istenen ÷ toplam deneme.**"}
-]}
+{
+ "ders": "mat",
+ "ad": "Matematik",
+ "temalar": [
+  {
+   "id": "t1",
+   "no": "1. Tema",
+   "ad": "Sayılar ve Nicelikler",
+   "ikon": "carpan",
+   "hap": [
+    "**Çarpanlar sonlu** (en küçük 1, en büyük kendisi), **katlar sonsuz**.",
+    "**2, 5, 10:** son basamak. **4:** son iki basamak. **3, 9:** rakamlar toplamı. **6:** hem 2 hem 3.",
+    "**Asal:** tam 2 böleni var. **2** tek çift asal, **1 asal değil.**",
+    "**Asal çarpanlara ayır:** bölen merdiveni, 1'e kadar. 84 = 2 · 2 · 3 · 7.",
+    "**EKOK:** ortak katların en küçüğü. “**yeniden birlikte, en az kaç**”",
+    "**OBEB:** ortak bölenlerin en büyüğü. “**en büyük eşit parça, artmadan**”",
+    "İki sayıda **EKOK · OBEB = sayıların çarpımı.**"
+   ],
+   "tablo": {
+    "b": "EKOK mu, OBEB mi? (12 ve 18)",
+    "h": [
+     "",
+     "EKOK",
+     "OBEB"
+    ],
+    "s": [
+     [
+      "Merdiven",
+      "En az birini bölenler",
+      "Hepsini birden bölenler"
+     ],
+     [
+      "Sınır",
+      "En büyükten küçük olamaz",
+      "En küçükten büyük olamaz"
+     ],
+     [
+      "Sonuç",
+      "36",
+      "6"
+     ]
+    ]
+   },
+   "tuzak": [
+    [
+     "4 için son basamağa bakılır.",
+     "Son iki basamağa bakılır."
+    ],
+    [
+     "Sonu 1, 3, 7, 9 olan asaldır.",
+     "21, 27, 51 bileşiktir."
+    ],
+    [
+     "EKOK iki sayının çarpımıdır.",
+     "EKOK(4, 6) = 12."
+    ]
+   ],
+   "ipucu": "Eşit paylaşma, parçalama → OBEB. Tekrar, buluşma → EKOK.",
+   "ezber": "**EKOK buluşur, OBEB bölüşür.**"
+  },
+  {
+   "id": "t3",
+   "no": "5. Tema",
+   "ad": "İstatistiksel Araştırma Süreci",
+   "ikon": "grafik",
+   "hap": [
+    "İstatistik sorusu: cevabı **kişiden kişiye değişir**. Betimleme ya da karşılaştırma sorusu olur.",
+    "Veri: **kategorik** (sevilen renk) · **nicel kesikli** (kardeş sayısı). Forma no etikettir.",
+    "Grup sorudaki grubu **temsil** etmeli; soru **yönlendirmemeli**.",
+    "**Kök-yaprak:** kök = onlar, yaprak = birler, yapraklar sıralı (3 | 2 = 32).",
+    "**Ortalama** topla-böl · **ortanca** sırala-orta · **tepe** en sık · **açıklık** büyük − küçük.",
+    "Uç değer varsa **ortanca**; kategorik veride **tepe değer**.",
+    "İddia çürütme: **yanlı grup, az veri, yönlendirici soru, kesik eksen**."
+   ],
+   "tablo": {
+    "b": "Örnek: 12, 30, 18, 12, 28",
+    "h": [
+     "Ortalama",
+     "Ortanca",
+     "Tepe",
+     "Açıklık"
+    ],
+    "s": [
+     [
+      "20",
+      "18",
+      "12",
+      "18"
+     ]
+    ]
+   },
+   "tuzak": [
+    [
+     "4 | 7 = 74",
+     "4 | 7 = 47"
+    ],
+    [
+     "Ortalama aynıysa dağılım aynı.",
+     "Açıklık farklı olabilir."
+    ]
+   ],
+   "ipucu": "Ortancadan önce **mutlaka sırala**; çift veri varsa ortadaki ikisinin ortalamasını al.",
+   "ezber": "**Soru → Veri → Analiz → Yorum**: istatistik döngüsü."
+  },
+  {
+   "id": "t4",
+   "no": "1. Tema (2)",
+   "ad": "Sayılar ve Nicelikler (2)",
+   "ikon": "pasta",
+   "hap": [
+    "Virgülden sonra **onda – yüzde – binde** birler: 4,325 = 4 + 3/10 + 2/100 + 5/1000.",
+    "Karşılaştırırken sağa 0 ekle: **0,70 > 0,65**.",
+    "**Kesir = bölme:** 3/4 = 3 ÷ 4 = 0,75.",
+    "Sade kesrin paydasında **yalnız 2 ve 5** → sonlu; başka asal → **devirli** (1/3 = 0,3̅).",
+    "Toplama-çıkarma: **payda eşitle** · çarpma: pay×pay · bölme: **ters çevir, çarp**.",
+    "Yüzde: **%1'i bul** (÷100), sonra çarp. %25 = 1/4 = 0,25.",
+    "Uzunluk: büyükten küçüğe **çarp**, küçükten büyüğe **böl**. 1 km = 1000 m, 1 m = 100 cm = 1000 mm."
+   ],
+   "tablo": {
+    "b": "Aynı sayı, üç biçim",
+    "h": [
+     "Kesir",
+     "Ondalık",
+     "Yüzde"
+    ],
+    "s": [
+     [
+      "1/2",
+      "0,5",
+      "%50"
+     ],
+     [
+      "1/4",
+      "0,25",
+      "%25"
+     ],
+     [
+      "3/4",
+      "0,75",
+      "%75"
+     ],
+     [
+      "1/5",
+      "0,2",
+      "%20"
+     ]
+    ]
+   },
+   "tuzak": [
+    [
+     "6/15 devirlidir (paydada 3).",
+     "Sadeleştir: 2/5 = 0,4 sonlu."
+    ],
+    [
+     "%10 zam + %10 indirim = aynı fiyat.",
+     "100 → 110 → 99."
+    ]
+   ],
+   "ipucu": "Ondalık çarpmada **virgülsüz çarp**, sonra toplam ondalık basamak kadar virgül koy.",
+   "ezber": "**Kesir, ondalık, yüzde: aynı sayının üç kıyafeti.**"
+  },
+  {
+   "id": "t2",
+   "no": "6. Tema",
+   "ad": "Veriden Olasılığa",
+   "ikon": "zar",
+   "hap": [
+    "Olasılık hep **0 ile 1** arası (%0-%100).",
+    "**0 = imkânsız.** **1/2 = eşit şans.** **1 = kesin.**",
+    "**Deneysel olasılık = istenen sonuç ÷ toplam deneme.**",
+    "Tüm sonuçların olasılıkları toplamı **1**.",
+    "**Deneme arttıkça** tahmin güvenilir olur.",
+    "**Beklenen = toplam × olasılık.** 250 × 2/5 = 100."
+   ],
+   "tablo": {
+    "b": "Üç gösterim, aynı olasılık",
+    "h": [
+     "Kesir",
+     "Ondalık",
+     "Yüzde"
+    ],
+    "s": [
+     [
+      "1/2",
+      "0,5",
+      "%50"
+     ],
+     [
+      "3/5",
+      "0,6",
+      "%60"
+     ],
+     [
+      "3/4",
+      "0,75",
+      "%75"
+     ]
+    ]
+   },
+   "tuzak": [
+    [
+     "5 kez yazı geldi, şimdi tura gelir.",
+     "Paranın hafızası yok."
+    ],
+    [
+     "Payda öbür sonucun sayısıdır.",
+     "Payda toplam denemedir."
+    ],
+    [
+     "%90 olay kesin olur.",
+     "Kesin olan %100'dür."
+    ]
+   ],
+   "ipucu": "Bir sonucun olasılığını biliyorsan diğeri 1'den çıkarılarak bulunur.",
+   "ezber": "**Olasılık = istenen ÷ toplam deneme.**"
+  }
+ ]
+}

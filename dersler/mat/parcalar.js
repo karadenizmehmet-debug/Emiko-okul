@@ -240,3 +240,123 @@ W.torba=el=>{
   $$("[data-n]",el).forEach(b=>b.onclick=()=>{let l;for(let i=0;i<+b.dataset.n;i++){let r=Math.floor(Math.random()*10);l=r<bag[0]?0:r<bag[0]+bag[1]?1:2;cnt[l]++}draw(l)});
   $("#tbK",el).onclick=()=>{shown=true;draw()};$("#tbY",el).onclick=newBag;newBag();
 };
+
+/* Bu bir istatistik sorusu mu? (MAT.6.5.1) */
+const IST_SORU=[
+{q:"Sınıfımızdaki öğrenciler günde kaç saat uyuyor?",e:1,x:"Cevap kişiden kişiye değişir; birçok veri toplanır."},
+{q:"Okulumuzun bahçesinde kaç ağaç var?",e:0,x:"Tek bir sayıyla cevaplanır; değişkenlik yok."},
+{q:"6/A ile 6/B'nin sevdiği spor türleri nasıl farklılaşıyor?",e:1,x:"Karşılaştırma sorusu; iki grubun verisi gerekir."},
+{q:"Türkiye'nin en yüksek dağı hangisidir?",e:0,x:"Tek ve kesin cevabı var."},
+{q:"Arkadaşlarım okula nasıl geliyor?",e:1,x:"Kategorik veri: yürüyerek, servis, araba… cevaplar değişir."},
+{q:"Öğretmenimiz kaç yaşında?",e:0,x:"Tek bir kişi, tek bir cevap."},
+{q:"6. sınıf öğrencileri hafta sonu kaç kitap sayfası okuyor?",e:1,x:"Nicel veri; öğrenciden öğrenciye değişir."}
+];
+W.istSoru=el=>{
+  let i=0,p=0,cev=false;
+  el.innerHTML=`<p class="say" id="isQ"></p><div class="ctrls"><span class="seg"><button data-e="1">İstatistik sorusu</button><button data-e="0">Değil</button></span><button class="btn ghost" id="isN">Sonraki</button></div><div class="readout" id="isR"></div><div class="say" id="isX"></div>`;
+  const show=()=>{cev=false;$("#isQ",el).innerHTML=`<b>${i+1}/${IST_SORU.length}.</b> “${IST_SORU[i].q}”`;$("#isR",el).innerHTML=`<span class="pill accp">Puan: ${p}</span>`;$("#isX",el).textContent="Cevabı kişiden kişiye değişiyor mu?";$$(".seg button",el).forEach(b=>b.setAttribute("aria-pressed","false"))};
+  $$(".seg button",el).forEach(b=>b.onclick=()=>{if(cev)return;cev=true;const s=IST_SORU[i],ok=+b.dataset.e===s.e;if(ok)p++;b.setAttribute("aria-pressed","true");
+    $("#isR",el).innerHTML=`<span class="pill ${ok?"okp":"badp"}">${ok?"Doğru":"Yanlış"}</span><span class="pill accp">Puan: ${p}</span>`;$("#isX",el).textContent=s.x});
+  $("#isN",el).onclick=()=>{if(i<IST_SORU.length-1){i++;show()}else{$("#isQ",el).innerHTML=`<b>Bitti!</b> ${IST_SORU.length} sorudan ${p} doğru.`;$("#isX",el).textContent="Yeniden başlamak için Sonraki'ye bas.";i=-1;p=0}};
+  show();
+};
+
+/* Veri laboratuvarı: nokta grafiği + kök-yaprak + özet değerler (MAT.6.5.1) */
+W.veriLab=el=>{
+  el.innerHTML=`<div class="ctrls"><label style="flex:1;min-width:240px">Veriler <input id="vlI" type="text" value="23, 25, 28, 30, 32, 32, 37, 41, 46" style="flex:1;min-width:200px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit"></label>
+  <span class="seg"><button data-o="a">Kitap sayfası</button><button data-o="b">Kardeş sayısı</button><button data-o="c">Uç değerli</button></span></div>
+  <div class="svgbox" style="margin-top:10px"><svg id="vlS" viewBox="0 0 380 170" role="img" aria-label="Nokta grafiği"></svg></div>
+  <div class="tbl" id="vlK" style="margin-top:10px"></div><div class="readout" id="vlO" style="margin-top:8px"></div><div class="say" id="vlX"></div>`;
+  const OR={a:"23, 25, 28, 30, 32, 32, 37, 41, 46",b:"0, 1, 1, 2, 1, 3, 2, 1, 0, 1",c:"20, 25, 25, 30, 95"};
+  const yuv=x=>Math.round(x*100)/100,tr=x=>String(yuv(x)).replace(".",",");
+  function draw(){
+    const v=$("#vlI",el).value.split(/[,;\s]+/).map(Number).filter(x=>Number.isInteger(x)&&x>=0&&x<1000);
+    if(!v.length){$("#vlX",el).textContent="0 ile 999 arasında tam sayılar yaz, virgülle ayır.";return}
+    const s=[...v].sort((a,b)=>a-b),n=s.length,top=s.reduce((a,b)=>a+b,0),ort=top/n,ortn=n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2;
+    const say={};s.forEach(x=>say[x]=(say[x]||0)+1);const mx=Math.max(...Object.values(say)),tepe=mx>1?Object.keys(say).filter(k=>say[k]===mx).join(" ve "):"yok (hepsi 1 kez)";
+    const lo=s[0],hi=s[n-1],span=Math.max(hi-lo,1),X=x=>30+(x-lo)/span*320;
+    let g=gridBg(380,170)+`<line x1="20" y1="140" x2="360" y2="140" stroke="var(--ink)" stroke-width="1.5"/>`;
+    const adim=span<=12?1:span<=30?5:10;for(let t=Math.ceil(lo/adim)*adim;t<=hi;t+=adim)g+=`<line x1="${X(t)}" y1="140" x2="${X(t)}" y2="145" stroke="var(--ink)"/><text x="${X(t)}" y="158" text-anchor="middle" font-size="10" fill="var(--ink)" ${FT}>${t}</text>`;
+    Object.keys(say).forEach(k=>{for(let j=0;j<say[k];j++)g+=`<circle cx="${X(+k)}" cy="${130-j*13}" r="5.5" fill="var(--teal)"/>`});
+    g+=`<line x1="${X(ort)}" y1="20" x2="${X(ort)}" y2="140" stroke="var(--amber)" stroke-width="2" stroke-dasharray="4 3"/><text x="${X(ort)+4}" y="18" font-size="10" fill="var(--amber)" ${FT}>ortalama</text>`;
+    $("#vlS",el).innerHTML=g;
+    const kok={};for(let k=Math.floor(lo/10);k<=Math.floor(hi/10);k++)kok[k]=[];s.forEach(x=>kok[Math.floor(x/10)].push(x%10));
+    $("#vlK",el).innerHTML=`<table><tr><th>Kök</th><th>Yaprak</th></tr>${Object.keys(kok).map(k=>`<tr><td><b>${k}</b></td><td>${kok[k].join(" ")||"&nbsp;"}</td></tr>`).join("")}</table><p class="partnote">Anahtar: ${Math.floor(s[0]/10)} | ${s[0]%10} = ${s[0]}</p>`;
+    $("#vlO",el).innerHTML=`<span class="pill accp">Ortalama: ${top} ÷ ${n} = ${tr(ort)}</span><span class="pill okp">Ortanca: ${tr(ortn)}</span><span class="pill">Tepe değer: ${tepe}</span><span class="pill">Açıklık: ${hi} − ${lo} = ${hi-lo}</span>`;
+    $("#vlX",el).innerHTML=`Sıralı veri: ${s.join(", ")}. ${Math.abs(ort-ortn)>span*0.15?"<b>Ortalama ile ortanca birbirinden uzak:</b> veride uç değer olabilir, ortanca daha iyi temsil eder.":"Ortalama ile ortanca birbirine yakın; veri dengeli dağılmış."}`;
+  }
+  $("#vlI",el).oninput=draw;
+  $$(".seg button",el).forEach(b=>b.onclick=()=>{$("#vlI",el).value=OR[b.dataset.o];$$(".seg button",el).forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
+  draw();
+};
+
+/* İddia avcısı (MAT.6.5.2) */
+const IDDIA=[
+{i:"“Okulumuzun en sevdiği yemek pizza!” Anket: pizza kulübünün 20 üyesi.",e:0,x:"Yanlı grup: pizza kulübü bütün okulu temsil etmez."},
+{i:"“6. sınıfların ortanca uyku süresi 8 saat.” Anket: 4 şubenin tamamı, 110 öğrenci.",e:1,x:"Doğru grup, yeterli veri, uygun özet değer: kabul edilebilir."},
+{i:"“Ürünümüz rakipten iki kat iyi!” Grafikte puanlar 81 ve 80, eksen 79'dan başlıyor.",e:0,x:"Kesik eksen 1 puanlık farkı iki kat gibi gösteriyor."},
+{i:"“Mahallemizde ortalama aile geliri çok yüksek.” Bir ailenin geliri diğerlerinin 30 katı.",e:0,x:"Uç değer ortalamayı şişirir; ortanca kullanılmalıydı."},
+{i:"“Sınıfımızda en çok tutulan renk mavi.” 28 öğrencinin 11'i mavi seçmiş, tepe değer mavi.",e:1,x:"Kategorik veride tepe değer doğru araçtır; bütün sınıf sorulmuş."}
+];
+W.iddiaAvi=el=>{
+  let i=0,p=0,cev=false;
+  el.innerHTML=`<p class="say" id="iaQ"></p><div class="ctrls"><span class="seg"><button data-e="1">Kabul</button><button data-e="0">Çürüt</button></span><button class="btn ghost" id="iaN">Sonraki</button></div><div class="readout" id="iaR"></div><div class="say" id="iaX"></div>`;
+  const show=()=>{cev=false;$("#iaQ",el).innerHTML=`<b>${i+1}/${IDDIA.length}.</b> ${IDDIA[i].i}`;$("#iaR",el).innerHTML=`<span class="pill accp">Puan: ${p}</span>`;$("#iaX",el).textContent="Grup, veri sayısı, soru, grafik ve özet değeri kontrol et.";$$(".seg button",el).forEach(b=>b.setAttribute("aria-pressed","false"))};
+  $$(".seg button",el).forEach(b=>b.onclick=()=>{if(cev)return;cev=true;const s=IDDIA[i],ok=+b.dataset.e===s.e;if(ok)p++;b.setAttribute("aria-pressed","true");
+    $("#iaR",el).innerHTML=`<span class="pill ${ok?"okp":"badp"}">${ok?"Doğru":"Yanlış"}</span><span class="pill accp">Puan: ${p}</span>`;$("#iaX",el).textContent=s.x});
+  $("#iaN",el).onclick=()=>{if(i<IDDIA.length-1){i++;show()}else{$("#iaQ",el).innerHTML=`<b>Bitti!</b> ${IDDIA.length} iddiadan ${p} doğru karar.`;i=-1;p=0}};
+  show();
+};
+
+/* Basamak tablosu (MAT.6.1.5) */
+W.basamakTab=el=>{
+  el.innerHTML=`<div class="ctrls"><label>Sayı <input id="btI" type="text" value="4,325" inputmode="decimal" style="width:130px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit"></label><span class="seg"><button data-v="27,45">27,45 TL</button><button data-v="1,075">1,075 m</button><button data-v="0,6">0,6</button></span></div><div class="tbl" id="btT" style="margin-top:10px"></div><div class="say" id="btX"></div>`;
+  const AD=["binler","yüzler","onlar","birler"],OA=["onda birler","yüzde birler","binde birler"],PY=[10,100,1000];
+  function draw(){
+    const v=$("#btI",el).value.trim().replace(".",",");
+    if(!/^\d{1,4}(,\d{1,3})?$/.test(v)){$("#btX",el).textContent="En çok 4 basamaklı tam kısım ve virgülden sonra en çok 3 basamak yaz (ör. 12,05).";$("#btT",el).innerHTML="";return}
+    const [t,o=""]=v.split(","),tp=t.padStart(4," ").split(""),od=o.split("");
+    $("#btT",el).innerHTML=`<table><tr>${AD.map(a=>`<th>${a}</th>`).join("")}<th>,</th>${OA.map(a=>`<th>${a}</th>`).join("")}</tr><tr>${tp.map(c=>`<td style="text-align:center;font-weight:700">${c.trim()}</td>`).join("")}<td style="text-align:center;font-weight:800">,</td>${OA.map((_,i)=>`<td style="text-align:center;font-weight:700;color:var(--acc)">${od[i]??""}</td>`).join("")}</tr></table>`;
+    const parca=[String(+t)].concat(od.map((d,i)=>`${d}/${PY[i]}`));
+    const oku=o?`${+t} tam ${["onda","yüzde","binde"][o.length-1]} ${+o}`:`${+t}`;
+    $("#btX",el).innerHTML=`<b>Çözümleme:</b> ${v} = ${parca.join(" + ")}<br><b>Okunuşu:</b> ${oku}${o?`<br><b>Kesir hâli:</b> ${v} = ${+(t+o)}/${PY[o.length-1]}`:""}`;
+  }
+  $("#btI",el).oninput=draw;$$(".seg button",el).forEach(b=>b.onclick=()=>{$("#btI",el).value=b.dataset.v;draw()});
+  draw();
+};
+
+/* Kesri böl, ondalığa bak (MAT.6.1.6) */
+W.kesirBolme=el=>{
+  let p=3,q=4;
+  el.innerHTML=`<div class="ctrls"><label>Pay <input type="range" min="1" max="20" value="3" id="kbP"> <b id="kbPv">3</b></label><label>Payda <input type="range" min="2" max="25" value="4" id="kbQ"> <b id="kbQv">4</b></label></div>
+  <div class="readout" id="kbO" style="margin-top:10px"></div><div class="say" id="kbX"></div>`;
+  const ebob=(a,b)=>b?ebob(b,a%b):a,asal=n=>{const r=[];for(let d=2;n>1;d++)while(n%d===0){r.push(d);n/=d}return r};
+  function draw(){
+    const g=ebob(p,q),sp=p/g,sq=q/g,tam=Math.floor(sp/sq);let k=sp%sq,dig="",seen={},bas=-1;
+    while(k&&dig.length<30){if(seen[k]!==undefined){bas=seen[k];break}seen[k]=dig.length;k*=10;dig+=Math.floor(k/sq);k%=sq}
+    const devir=bas>=0,yaz=devir?`${tam},${dig.slice(0,bas)}${dig.slice(bas).split("").map(c=>c+"̅").join("")}`:dig?`${tam},${dig}`:`${tam}`;
+    const c=asal(sq),baska=c.filter(x=>x!==2&&x!==5);
+    $("#kbO",el).innerHTML=`<span class="pill accp">${p}/${q} = ${p} ÷ ${q}</span>${g>1?`<span class="pill">Sade: ${sp}/${sq}</span>`:""}<span class="pill ${devir?"badp":"okp"}">${yaz} · ${devir?"devirli":"sonlu"}</span>`;
+    $("#kbX",el).innerHTML=sq===1?"Payda 1 oldu: sonuç bir doğal sayı.":`Sade kesrin paydası ${sq} = ${c.join(" · ")}. ${baska.length?`Çarpanlarda <b>${[...new Set(baska)].join(", ")}</b> var → ondalık gösterim <b>devirli</b>.`:"Çarpanlar yalnız 2 ve 5 → ondalık gösterim <b>sonlu</b>."}`;
+  }
+  $("#kbP",el).oninput=e=>{p=+e.target.value;$("#kbPv",el).textContent=p;draw()};
+  $("#kbQ",el).oninput=e=>{q=+e.target.value;$("#kbQv",el).textContent=q;draw()};
+  draw();
+};
+
+/* Yüzde ızgarası (MAT.6.1.7) */
+W.yuzdeIzgara=el=>{
+  let y=25,b=240;
+  el.innerHTML=`<div class="ctrls"><label>Yüzde <input type="range" min="0" max="100" value="25" id="yzR"> <b id="yzV">%25</b></label><label>Bütün <input id="yzB" type="number" value="240" min="1" max="100000" style="width:110px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit"></label></div>
+  <div class="svgbox" style="margin-top:10px;max-width:300px"><svg id="yzS" viewBox="0 0 210 210" role="img" aria-label="100 karelik ızgara"></svg></div><div class="readout" id="yzO" style="margin-top:8px"></div><div class="say" id="yzX"></div>`;
+  const tr=x=>String(Math.round(x*100)/100).replace(".",",");
+  function draw(){
+    let s="";for(let i=0;i<100;i++){const r=Math.floor(i/10),c=i%10;s+=`<rect x="${5+c*20}" y="${5+r*20}" width="18" height="18" rx="3" fill="${i<y?"var(--amber)":"var(--surface2,#eef)"}" stroke="var(--line)"/>`}
+    $("#yzS",el).innerHTML=s;const bir=b/100;
+    $("#yzO",el).innerHTML=`<span class="pill accp">%${y} = ${y}/100 = ${tr(y/100)}</span><span class="pill">%1 = ${tr(b)} ÷ 100 = ${tr(bir)}</span><span class="pill okp">%${y} = ${tr(bir)} × ${y} = ${tr(bir*y)}</span>`;
+    $("#yzX",el).innerHTML=`${tr(b)}'in %${y}'i <b>${tr(bir*y)}</b>. Kalan %${100-y} = ${tr(b-bir*y)}. (İndirimde ödenecek tutar budur.)`;
+  }
+  $("#yzR",el).oninput=e=>{y=+e.target.value;$("#yzV",el).textContent="%"+y;draw()};
+  $("#yzB",el).oninput=e=>{const v=+e.target.value;if(v>0){b=v;draw()}};
+  draw();
+};
