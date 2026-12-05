@@ -7,7 +7,7 @@ konu:[
 <div class="eyebrow">Bölüm 1 · İstatistiksel araştırma süreci (MAT.6.5.1)</div>
 <h2>Merak et, sor, veriyle cevapla</h2>
 <p>“Sınıfımızda en çok hangi spor seviliyor?”, “6/A mı 6/B mi daha çok kitap okuyor?” Bu sorulara tahminle değil <b>veriyle</b> cevap vermek için <span class="hl">istatistiksel araştırma</span> yaparız. Araştırma dört adımda ilerler:</p>
-<div class="chain"><span>1. Soru oluştur</span><span>2. Veri topla</span><span>3. Analiz et</span><span>4. Yorumla</span></div>
+<div class="chain"><div class="st"><b>1. Soru oluştur</b></div><span class="ar">→</span><div class="st"><b>2. Veri topla</b></div><span class="ar">→</span><div class="st"><b>3. Analiz et</b></div><span class="ar">→</span><div class="st"><b>4. Yorumla</b></div></div>
 <div class="box know"><span class="bt">Her soru istatistik sorusu değildir</span><p>“Emir'in boyu kaç cm?” sorusunun <b>tek</b> cevabı vardır; veri toplamaya gerek yok. “Sınıfımızdaki öğrencilerin boyları nasıl dağılıyor?” sorusunun cevabı kişiden kişiye <b>değişir</b>; birçok veri toplamak gerekir. İstatistiksel soru, cevabı <b>değişkenlik gösteren</b> sorudur.</p></div>
 <h2>İki tür araştırma sorusu</h2>
 <div class="cards4">

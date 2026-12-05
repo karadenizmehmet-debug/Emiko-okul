@@ -124,7 +124,8 @@ GORSEL = {
                     27: bayram_gunu(), 28: zarf("Hi Tom!")},
 }
 BASLIK = {("ing", "t1"): ("İngilizce 6", "1. Tema · School Life", "1. Dönem 1. Yazılıya Hazırlık"),
-          ("din", "t1"): ("Din Kültürü 6", "1. Ünite · Peygamber ve İlahi Kitap İnancı · Senaryo 2", "1. Dönem 1. Yazılıya Hazırlık")}
+          ("din", "t1"): ("Din Kültürü 6", "1. Ünite · Peygamber ve İlahi Kitap İnancı · Senaryo 2", "1. Dönem 1. Yazılıya Hazırlık"),
+          ("tr", "t2"): ("Türkçe 6", "2-3. Tema · Bağımsızlık Yolu · Farklı Dünyalar", "1. Dönem 2. Yazılıya Hazırlık")}
 
 # ------------------------------------------------------------------ CEVAP YERİ
 def satir_sayisi(it):

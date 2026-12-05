@@ -8,7 +8,7 @@ konu:[
 <h2>Işık bir yüzeye çarpınca ne olur?</h2>
 <p>Karanlık bir odada el fenerini duvara tuttuğunu düşün. Duvarın aydınlık bölgesi odanın geri kalanını da biraz aydınlatır. Çünkü duvara çarpan ışığın bir kısmı <b>geri döner</b>. Işığın bir yüzeye çarparak geldiği ortama geri dönmesine <span class="hl">yansıma</span> denir.</p>
 <p>Bir cismi görebilmemiz için ışık kaynağından çıkan ışığın o cisme çarpması, sonra <b>cisimden yansıyıp gözümüze gelmesi</b> gerekir. Yani Ay'ı, kitabını, arkadaşını hep yansıyan ışık sayesinde görürsün.</p>
-<div class="chain"><span>Işık kaynağı</span><span>Cisim (yansıma)</span><span>Göz</span><span>Görme</span></div>
+<div class="chain"><div class="st"><b>Işık kaynağı</b></div><span class="ar">→</span><div class="st"><b>Cisim (yansıma)</b></div><span class="ar">→</span><div class="st"><b>Göz</b></div><span class="ar">→</span><div class="st"><b>Görme</b></div></div>
 <div class="box myth"><span class="bt">Yanlış bilinen</span><p><b>“Gözümüzden ışık çıkar, o yüzden görürüz.”</b> Hayır! Göz ışık üretmez, ışığı <b>alır</b>. Tamamen karanlık bir odada gözün açık olsa bile hiçbir şey göremezsin.</p></div>
 <div class="box know"><span class="bt">Biliyor muydun?</span><p>Ay bir ışık kaynağı değildir. Geceleri gördüğümüz Ay ışığı, Güneş'ten gelip Ay yüzeyinden <b>yansıyan</b> ışıktır.</p></div>
 <!--PAGE--><h2>Düzgün yansıma ve dağınık yansıma</h2>
