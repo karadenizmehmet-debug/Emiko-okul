@@ -57,6 +57,8 @@ b,strong{font-weight:600}
 .modes{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;margin-bottom:20px}
 .modes button{border:0;background:transparent;border-radius:999px;padding:8px 18px;font-weight:500}
 .modes button[aria-pressed="true"]{background:var(--acc);color:var(--paper)}
+.modes{flex-wrap:wrap;max-width:100%}
+@media (max-width:560px){.modes{display:grid;grid-template-columns:repeat(3,1fr);width:100%;border-radius:16px}.modes button{padding:8px 6px;font-size:.84rem;line-height:1.15;border-radius:12px}}
 
 /* Konu */
 .konu{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start}

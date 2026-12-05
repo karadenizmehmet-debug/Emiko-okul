@@ -6,6 +6,7 @@
 - `index.html` — kabuk. Dokunmaya gerek yok.
 - `css/style.css` — tüm tasarım (kareli defter zemini, açık/koyu tema).
 - `js/core.js` — motor: ders seçimi, konu sayfalama, 7 istasyon, PDF indirme, yükleyici. Yeni tema eklerken DOKUNMA.
+- Sekmeler: Konu Anlatımı · Pekiştirme İstasyonu · **PDF Notları**. Temanın tüm indirme düğmeleri (ders notu, hap, örnek yazılı, yazılı PDF, Express) yalnızca PDF Notları sekmesinde çıkar; konu sayfalarında PDF çubuğu yok.
 - `dersler/dersler.js` — ders listesi + `SURUM`. Yeni tema eklemenin tek kayıt noktası.
 - `dersler/<ders>/parcalar.js` — o derse ait etkileşimli parçalar (`W.ad = el => {...}`).
 - `dersler/<ders>/<tema>.js` — tek temanın tüm içeriği: `tema("<ders>", {...})`.

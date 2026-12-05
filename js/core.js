@@ -95,7 +95,7 @@ function render(){
   $$(".tema-btn").forEach(b=>b.onclick=()=>{state.t=b.dataset.t;state.st=null;render();window.scrollTo({top:0})});
   $$(".modes button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===state.m));
   store.t=state.t;store.m=state.m;save();
-  if(state.m==="konu")renderKonu();else if(state.st)renderStation(state.st);else renderStations();
+  if(state.m==="konu")renderKonu();else if(state.m==="pdf")renderPdfs();else if(state.st)renderStation(state.st);else renderStations();
 }
 $$(".modes button").forEach(b=>b.onclick=()=>{state.m=b.dataset.m;state.st=null;render()});
 $("#homeBtn").onclick=()=>{state.d=null;state.st=null;render();window.scrollTo({top:0})};
@@ -136,6 +136,15 @@ function wireDl(url,name,bid,mid){const b=$("#"+bid),m=$("#"+mid);if(!b)return;
       await dl.save({filename:name,data:blob});m.textContent="İndirme başladı.";}
     catch(e){const c=e&&e.code;m.textContent=c==="declined"?"İndirme iptal edildi.":c==="rate_limited"?"Bir indirme penceresi zaten açık, biraz sonra tekrar dene.":c==="fetch"?"PDF dosyası yüklenemedi, sayfayı yenileyip tekrar dene.":"İndirme şu an yapılamadı."}
     b.textContent=old;b.disabled=false}}
+/* PDF Notları sekmesi: temanın bütün indirilebilir PDF'leri tek yerde */
+function pdfSay(T){const d=curD();return (T&&T.pdf?1:0)+(d&&d.hap?1:0)+(T&&T.ornek?1:0)+(T&&T.yaziliPdf?1:0)+(exOf()?1:0)}
+function renderPdfs(){
+  stopAnims();
+  const T=curD().temas.find(t=>t.id===state.t),n=pdfSay(T);
+  view.innerHTML=`<div class="ist-head"><h2>PDF Notları</h2><p>${T.ad} · bu temanın indirilebilir notları. Yazdırıp çalışabilir, telefona kaydedebilirsin.</p></div>
+  ${n?`${T.pdf?pdfBar(T):""}${curD().hap?hapBar(curD().hap):""}${T.ornek?ornekBar(T.ornek):""}${T.yaziliPdf?yaziliBar(T.yaziliPdf):""}${exOf()?expressBar(exOf()):""}`:`<p class="partnote" style="padding:16px 0">Bu tema için henüz PDF notu yok.</p>`}`;
+  wirePdf(T);
+}
 /* Konu anlatımı sayfa sayfa: her bölüm bir sayfa, uzun bölümler <!--PAGE--> ile bölünür */
 function konuPages(){
   const out=[];
@@ -151,7 +160,7 @@ function renderKonu(){
   const p=P[i],last=i===P.length-1;
   const firstOf=si=>P.findIndex(x=>x.sec===si);
   const T=curD().temas.find(t=>t.id===state.t);
-  view.innerHTML=`${exOf()?expressBar(exOf()):""}${T.pdf?pdfBar(T):""}${curD().hap?hapBar(curD().hap):""}${T.ornek?ornekBar(T.ornek):""}${T.yaziliPdf?yaziliBar(T.yaziliPdf):""}<div class="konu"><nav class="toc" aria-label="İçindekiler"><span class="lbl">İçindekiler</span>${secs.map((s,si)=>`<button class="tocb ${si===p.sec?"on":""} ${si<p.sec?"seen":""}" data-s="${si}"><span class="tn">${si<p.sec?"✓":si+1}</span><span>${s.nav}</span></button>`).join("")}</nav>
+  view.innerHTML=`<div class="konu"><nav class="toc" aria-label="İçindekiler"><span class="lbl">İçindekiler</span>${secs.map((s,si)=>`<button class="tocb ${si===p.sec?"on":""} ${si<p.sec?"seen":""}" data-s="${si}"><span class="tn">${si<p.sec?"✓":si+1}</span><span>${s.nav}</span></button>`).join("")}</nav>
   <div class="pagecol">
    <section class="sec">${p.html}${p.parts>1?`<p class="partnote">${p.nav}: sayfa ${p.part+1} / ${p.parts}</p>`:""}</section>
    ${last?`<div class="sec" style="align-items:flex-start"><div class="eyebrow">Sıra sende</div><h2>Öğrendiklerini pekiştir</h2><p>${sN(STATIONS[0])}, Test, Eşleştirme ve diğer istasyonlarda kendini dene.</p><button class="btn" id="goIst">Pekiştirme istasyonuna git</button></div>`:""}
@@ -162,7 +171,6 @@ function renderKonu(){
   const go=n=>{store.k[pageKey()]=n;save();renderKonu();view.scrollIntoView({behavior:"auto",block:"start"})};
   $("#pPrev").onclick=()=>i>0&&go(i-1);$("#pNext").onclick=()=>!last&&go(i+1);
   $$(".tocb").forEach(b=>b.onclick=()=>go(firstOf(+b.dataset.s)));
-  wirePdf(T);
   const gi=$("#goIst");if(gi)gi.onclick=()=>{state.m="ist";render();window.scrollTo({top:0})};
   $$("[data-w]",view).forEach(el=>W[el.dataset.w]&&W[el.dataset.w](el));
   const on=$(".tocb.on");if(on&&on.parentElement.scrollWidth>on.parentElement.clientWidth)on.parentElement.scrollLeft=on.offsetLeft-16;
@@ -176,13 +184,13 @@ document.addEventListener("keydown",e=>{
 function stationCount(id){const d=curD().q[state.t];if(id==="yazili")return d.yazili.length;if(id==="visual")return d.visual.length;if(id==="match")return d.match.reduce((a,s)=>a+s.p.length,0);if(id==="fill")return d.fill.items.length;if(id==="sira")return d.sira.length;return d[id].length}
 function renderStations(){
   const stations=stationsFor(curD(),state.t);const total=stations.reduce((a,s)=>{const b=getBest(state.t,s.id);return a+(b?starsFor(b.s/b.n):0)},0);
-  view.innerHTML=`${exOf()?expressBar(exOf()):""}<div class="ist-head"><h2>Pekiştirme İstasyonu</h2><p>${curD().temas.find(t=>t.id===state.t).ozet} üzerine ${stations.length} farklı istasyon. Her istasyonda en iyi sonucun yıldız olarak kaydedilir.</p></div>
+  view.innerHTML=`<div class="ist-head"><h2>Pekiştirme İstasyonu</h2><p>${curD().temas.find(t=>t.id===state.t).ozet} üzerine ${stations.length} farklı istasyon. Her istasyonda en iyi sonucun yıldız olarak kaydedilir.</p></div>
   <div class="score-strip"><span class="pill accp">Toplam yıldız: ${total} / ${stations.length*3}</span></div>
   <div class="stations">${stations.map((s,i)=>{const b=getBest(state.t,s.id);const n=stationCount(s.id);
     const meta=`<div class="meta"><span>${n} ${s.id==="match"?"eşleşme":s.id==="sira"?"görev":s.id==="det"?"vaka":s.id==="visual"?"görsel soru":s.id==="yazili"?"soru":"soru"}</span><span class="stars">${starStr(b?starsFor(b.s/b.n):0)}</span></div>`;
     return i===0?`<button class="scard feat" data-s="${s.id}"><span class="ic">${s.ic}</span><span class="tx"><h3>${sN(s)}</h3><p>${s.desc}</p>${meta}</span></button>`
     :`<button class="scard" data-s="${s.id}"><span class="ic">${s.ic}</span><h3>${sN(s)}</h3><p>${s.desc}</p>${meta}</button>`}).join("")}</div>`;
-  $$(".scard").forEach(c=>c.onclick=()=>{state.st=c.dataset.s;render();window.scrollTo({top:0})});wireExpress();
+  $$(".scard").forEach(c=>c.onclick=()=>{state.st=c.dataset.s;render();window.scrollTo({top:0})});
 }
 function renderStation(id){
   const s=STATIONS.find(x=>x.id===id);
