@@ -113,3 +113,92 @@ W.ingCumle=el=>{
     $$("[data-f]",el).forEach(b=>b.onclick=()=>{f=+b.dataset.f;ciz()});
   };ciz();
 };
+
+/* Basit eşleştirme/seçim oyunu yardımcısı (2. ve 3. tema) */
+function ingSecOyun(el,sorular,secenekler,ipucu){
+  let i=0,p=0,cev=false;const sira=[...sorular.keys()].sort(()=>Math.random()-.5);
+  el.innerHTML=`<p class="say" id="soQ"></p><div class="ctrls"><span class="seg">${secenekler.map((s,k)=>`<button data-k="${k}">${s}</button>`).join("")}</span></div><div class="ctrls" style="margin-top:8px"><button class="btn ghost" id="soN">Next</button><span class="pill accp" id="soP">Score: 0</span></div><div class="say" id="soX">${ipucu||""}</div>`;
+  const show=()=>{cev=false;$("#soQ",el).innerHTML=`<b>${i+1}/${sorular.length}.</b> ${sorular[sira[i]][0]}`;$("#soX",el).innerHTML=ipucu||"";$$(".seg button",el).forEach(b=>b.setAttribute("aria-pressed","false"))};
+  $$(".seg button",el).forEach(b=>b.onclick=()=>{if(cev||i<0)return;cev=true;const s=sorular[sira[i]],ok=+b.dataset.k===s[1];if(ok)p++;b.setAttribute("aria-pressed","true");$("#soP",el).textContent="Score: "+p;$("#soX",el).innerHTML=`${ok?"✓ Correct!":"✗ Not quite."} ${s[2]}`});
+  $("#soN",el).onclick=()=>{if(i<sorular.length-1){i++;show()}else{$("#soQ",el).innerHTML=`<b>Finished!</b> ${p} / ${sorular.length}`;i=-1;cev=true;p=0;$("#soP",el).textContent="Score: 0"}};
+  show();
+}
+
+/* Activity matcher (Classroom Life V1) */
+W.ingEtkinlik=el=>ingSecOyun(el,[
+  ["“Two students sit together and do the task.”",0,"work in pairs = ikili çalışmak"],
+  ["“Five students work on one poster together.”",1,"work in groups = grup çalışması"],
+  ["“Read the text in your head, without a sound.”",2,"read silently = sessiz okumak"],
+  ["“Read the poem so that everybody hears you.”",3,"read aloud = sesli okumak"],
+  ["“Tell your ideas to your friends.”",4,"share = paylaşmak"],
+  ["“The teacher checks the answers and gives points.”",5,"mark = puanlamak, işaretlemek"]],
+  ["work in pairs","work in groups","read silently","read aloud","share","mark"]);
+
+/* Number lab: 100-500 ve 1-50 sıra sayıları */
+W.ingSayi=el=>{
+  const B=["","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"],O=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+  const iki=n=>n<20?B[n]:O[Math.floor(n/10)]+(n%10?"-"+B[n%10]:"");
+  const yaz=n=>{const h=Math.floor(n/100),r=n%100;return (h?B[h]+" hundred":"")+(h&&r?" and ":"")+(r?iki(r):"")};
+  const SR={one:"first",two:"second",three:"third",five:"fifth",eight:"eighth",nine:"ninth",twelve:"twelfth"};
+  const sira=n=>{const w=iki(n),p=w.split("-"),son=p.pop();let s=SR[son]||(son.endsWith("y")?son.slice(0,-1)+"ieth":son+"th");return [...p,s].join("-")};
+  const ek=n=>(n%100>=11&&n%100<=13)?"th":({1:"st",2:"nd",3:"rd"}[n%10]||"th");
+  el.innerHTML=`<div class="ctrls"><label>Cardinal <input type="range" min="100" max="500" value="342" id="nsC"> <b id="nsCv">342</b></label></div><div class="say" id="nsCx"></div>
+  <div class="ctrls" style="margin-top:10px"><label>Ordinal <input type="range" min="1" max="50" value="21" id="nsO"> <b id="nsOv">21st</b></label></div><div class="say" id="nsOx"></div>`;
+  const dc=()=>{const n=+$("#nsC",el).value;$("#nsCv",el).textContent=n;$("#nsCx",el).innerHTML=`<b>${n}</b> = ${yaz(n)}`};
+  const dor=()=>{const n=+$("#nsO",el).value;$("#nsOv",el).textContent=n+ek(n);$("#nsOx",el).innerHTML=`<b>${n}${ek(n)}</b> = ${sira(n)}${[1,2,3,5,8,9,11,12,13].includes(n%100>20?n%10:n)?" <span class='pill accp'>dikkat: özel yazım</span>":""}`};
+  $("#nsC",el).oninput=dc;$("#nsO",el).oninput=dor;dc();dor();
+};
+
+/* Now or every day? (present continuous vs simple present) */
+W.ingZaman=el=>ingSecOyun(el,[
+  ["Look! Ali ___ the board.",1,"Look! → şu an: is cleaning."],
+  ["My mum ___ the tests every Friday.",0,"every Friday → rutin: marks."],
+  ["We ___ in pairs right now.",3,"right now → are working."],
+  ["They usually ___ in the library.",2,"usually → study."],
+  ["Listen! She ___ the poem aloud.",5,"Listen! → is reading."],
+  ["He normally ___ his notes before a test.",4,"normally → reviews."]],
+  ["marks","is cleaning","study","are working","reviews","is reading"],"İpucu kelimeye bak: now / Look! / Listen! mi, every / usually / normally mi?");
+
+/* Dress the avatar (Personal Life V1) */
+W.ingGiysi=el=>{
+  const G=[["swimsuit","mayo","#2f9fd6"],["trainers","spor ayakkabı","#e8e8e8"],["necklace","kolye","#e6b422"],["bracelet","bilezik","#c0c0c0"],["football kit","futbol forması","#d23b3b"],["tights","külotlu çorap","#7a4cc2"]];
+  let on=new Set([1]);
+  el.innerHTML=`<div class="ctrls"><span class="seg" id="gyS">${G.map((g,i)=>`<button data-i="${i}">${g[0]}</button>`).join("")}</span></div><div class="svgbox" style="margin-top:10px;max-width:280px"><svg id="gyV" viewBox="0 0 200 230" role="img" aria-label="Avatar"></svg></div><div class="say" id="gyX"></div>`;
+  function draw(){
+    const has=n=>on.has(G.findIndex(g=>g[0]===n));
+    let s=`<circle cx="100" cy="36" r="22" fill="#f1c9a5"/><rect x="72" y="62" width="56" height="74" rx="14" fill="${has("football kit")?"#d23b3b":has("swimsuit")?"#2f9fd6":"#9aa8b8"}"/>`;
+    if(has("football kit"))s+=`<text x="100" y="106" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">10</text>`;
+    s+=`<rect x="54" y="66" width="16" height="58" rx="8" fill="#f1c9a5"/><rect x="130" y="66" width="16" height="58" rx="8" fill="#f1c9a5"/>`;
+    s+=`<rect x="78" y="136" width="18" height="70" rx="8" fill="${has("tights")?"#7a4cc2":"#f1c9a5"}"/><rect x="104" y="136" width="18" height="70" rx="8" fill="${has("tights")?"#7a4cc2":"#f1c9a5"}"/>`;
+    if(has("trainers"))s+=`<rect x="70" y="204" width="30" height="14" rx="6" fill="#fff" stroke="#555"/><rect x="100" y="204" width="30" height="14" rx="6" fill="#fff" stroke="#555"/>`;
+    if(has("necklace"))s+=`<path d="M84 62q16 18 32 0" fill="none" stroke="#e6b422" stroke-width="4"/>`;
+    if(has("bracelet"))s+=`<rect x="52" y="112" width="20" height="6" rx="3" fill="#c0c0c0"/>`;
+    $("#gyV",el).innerHTML=s;
+    const w=[...on].map(i=>G[i][0]);
+    $("#gyX",el).innerHTML=w.length?`She <b>is wearing</b> ${w.map(x=>(x.endsWith("s")?"":"a ")+x).join(", ").replace(/, ([^,]*)$/," and $1")}. · She <b>has got</b> ${w.length} item${w.length>1?"s":""}.<br>${w.map(x=>`${x} = ${G.find(g=>g[0]===x)[1]}`).join(" · ")}`:"Bir kıyafet seç.";
+    $$("#gyS button",el).forEach(b=>b.setAttribute("aria-pressed",on.has(+b.dataset.i)));
+  }
+  $$("#gyS button",el).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;on.has(i)?on.delete(i):on.add(i);if(G[i][0]==="swimsuit")on.delete(4);if(G[i][0]==="football kit")on.delete(0);draw()});
+  draw();
+};
+
+/* Lost and found: whose */
+W.ingKimin=el=>ingSecOyun(el,[
+  ["Whose <b>wallet</b> is this? (It belongs to Ali.)",0,"It's Ali's. / It's his."],
+  ["Whose <b>trainers</b> are these? (They belong to Ece.)",1,"They're Ece's. / They're hers."],
+  ["Whose <b>necklace</b> is this? (It belongs to me.)",2,"It's mine."],
+  ["Whose <b>bags</b> are these? (They belong to the twins.)",3,"They're theirs."],
+  ["Whose <b>purse</b> is this? (It belongs to you.)",4,"It's yours."]],
+  ["It's his.","They're hers.","It's mine.","They're theirs.","It's yours."],"is this → It's · are these → They're");
+
+/* Comparison builder */
+W.ingKarsi=el=>{
+  const K=[["Ali","tall",150,"cm"],["Can","tall",155,"cm"],["Efe","tall",160,"cm"]],S=[["tall","taller","the tallest"],["short","shorter","the shortest"],["patient","more patient","the most patient"],["good","better","the best"],["lazy","lazier","the laziest"],["big","bigger","the biggest"]];
+  let k=0;
+  el.innerHTML=`<div class="ctrls"><span class="seg" id="ksS">${S.map((s,i)=>`<button data-i="${i}">${s[0]}</button>`).join("")}</span></div><div class="readout" id="ksR" style="margin-top:10px"></div><div class="say" id="ksX"></div>
+  <div class="tbl" style="margin-top:10px"><table><tr><th>Name</th><th>Height</th></tr>${K.map(x=>`<tr><td>${x[0]}</td><td>${x[2]} ${x[3]}</td></tr>`).join("")}</table></div><div class="say">Ali 150 cm · Can 155 cm · Efe 160 cm → <b>Efe is the tallest.</b> <b>Can is taller than Ali.</b> <b>Ali is the shortest.</b></div>`;
+  function draw(){const s=S[k];$("#ksR",el).innerHTML=`<span class="pill">${s[0]}</span><span class="pill accp">${s[1]} than</span><span class="pill okp">${s[2]}</span>`;
+    const kural=k===2?"Uzun sıfat → more / the most":k===3?"Düzensiz! good → better → the best":k===4?"-y → -ier / -iest":k===5?"Ünsüz-ünlü-ünsüz → harf ikizlenir":"Kısa sıfat → -er / -est";
+    $("#ksX",el).innerHTML=`Kural: <b>${kural}</b>`;$$("#ksS button",el).forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===k))}
+  $$("#ksS button",el).forEach(b=>b.onclick=()=>{k=+b.dataset.i;draw()});draw();
+};

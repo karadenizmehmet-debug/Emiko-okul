@@ -1,16 +1,181 @@
-{"ders":"ing","ad":"İngilizce","temalar":[
-{"id":"t1","no":"1. Tema","ad":"School Life","ikon":"grup",
- "hap":[
-  "**Roles:** principal (müdür) · counsellor (rehber öğr.) · librarian · caretaker · school nurse · **class president** · student on duty.",
-  "Görev kalıbı: I am **responsible for** the class library. · She **takes care of** the plants.",
-  "**Routines:** wake up, catch the school bus, line up, **flag ceremony**, sing the **national anthem**, have lunch.",
-  "**Present simple:** He / She / It + fiil**-s** (goes, watches, studies, **has**). Olumsuz/soru: **doesn't / Does** + yalın fiil.",
-  "**Sıklık:** always 100 · usually · often · sometimes · rarely · never 0. Fiilden **önce**, am/is/are'dan **sonra**.",
-  "**Object pronouns:** me, you, **him**, **her**, it, **us**, **them**.",
-  "**Okuma:** Skimming = hızlı bak, konu ve amaç (R2) · Careful reading = ayrıntı, Who/When/Where/How often (R3)."],
- "tablo":{"b":"National days","h":["Tarih","English"],"s":[["29 Oct","**Republic** Day"],["10 Nov","Atatürk **Commemoration** Day"],["24 Nov","Teachers' Day"],["23 Apr","National Sovereignty and **Children's** Day"],["19 May","Youth and Sports Day"],["30 Aug","**Victory** Day"]]},
- "zincir":{"b":"Paragraf yazarken (W4)","m":["Giriş: kendini tanıt","Gelişme: saat + sıklık zarfı + görev","Sonuç: I love… **because**…"]},
- "tuzak":[["She doesn't goes. · Does he plays?","She doesn't **go**. · Does he **play**?"],["He always is late. · studys","He **is always** on time. · **studies**"],["We celebrate 10th November.","We **commemorate** Atatürk on 10th November."]],
- "ipucu":"Saat → **at**, gün ve tarih → **on**, sabah / ay → **in**. Yazma sorusunda verilen her ipucunu kullan.",
- "ezber":"**He, she, it** → fiile **-s** kat; **doesn't** gelince **-s**'i ona bırak!"}
-]}
+{
+ "ders": "ing",
+ "ad": "İngilizce",
+ "temalar": [
+  {
+   "id": "t1",
+   "no": "1. Tema",
+   "ad": "School Life",
+   "ikon": "grup",
+   "hap": [
+    "**Roles:** principal (müdür) · counsellor (rehber öğr.) · librarian · caretaker · school nurse · **class president** · student on duty.",
+    "Görev kalıbı: I am **responsible for** the class library. · She **takes care of** the plants.",
+    "**Routines:** wake up, catch the school bus, line up, **flag ceremony**, sing the **national anthem**, have lunch.",
+    "**Present simple:** He / She / It + fiil**-s** (goes, watches, studies, **has**). Olumsuz/soru: **doesn't / Does** + yalın fiil.",
+    "**Sıklık:** always 100 · usually · often · sometimes · rarely · never 0. Fiilden **önce**, am/is/are'dan **sonra**.",
+    "**Object pronouns:** me, you, **him**, **her**, it, **us**, **them**.",
+    "**Okuma:** Skimming = hızlı bak, konu ve amaç (R2) · Careful reading = ayrıntı, Who/When/Where/How often (R3)."
+   ],
+   "tablo": {
+    "b": "National days",
+    "h": [
+     "Tarih",
+     "English"
+    ],
+    "s": [
+     [
+      "29 Oct",
+      "**Republic** Day"
+     ],
+     [
+      "10 Nov",
+      "Atatürk **Commemoration** Day"
+     ],
+     [
+      "24 Nov",
+      "Teachers' Day"
+     ],
+     [
+      "23 Apr",
+      "National Sovereignty and **Children's** Day"
+     ],
+     [
+      "19 May",
+      "Youth and Sports Day"
+     ],
+     [
+      "30 Aug",
+      "**Victory** Day"
+     ]
+    ]
+   },
+   "zincir": {
+    "b": "Paragraf yazarken (W4)",
+    "m": [
+     "Giriş: kendini tanıt",
+     "Gelişme: saat + sıklık zarfı + görev",
+     "Sonuç: I love… **because**…"
+    ]
+   },
+   "tuzak": [
+    [
+     "She doesn't goes. · Does he plays?",
+     "She doesn't **go**. · Does he **play**?"
+    ],
+    [
+     "He always is late. · studys",
+     "He **is always** on time. · **studies**"
+    ],
+    [
+     "We celebrate 10th November.",
+     "We **commemorate** Atatürk on 10th November."
+    ]
+   ],
+   "ipucu": "Saat → **at**, gün ve tarih → **on**, sabah / ay → **in**. Yazma sorusunda verilen her ipucunu kullan.",
+   "ezber": "**He, she, it** → fiile **-s** kat; **doesn't** gelince **-s**'i ona bırak!"
+  },
+  {
+   "id": "t2",
+   "no": "2. Tema",
+   "ad": "Classroom Life",
+   "ikon": "sinif",
+   "hap": [
+    "Study: **review** notes, **revise**, **practise**, **focus**, **repeat**, **habit**, firstly, normally.",
+    "Class: work in **pairs / groups**, read **aloud / silently**, **share**, **mark**, **in turns**.",
+    "100-500: two hundred **and** fifty (hundred çoğul olmaz).",
+    "Ordinal: **first, second, third**, fifth, ninth, **twelfth**, twentieth, twenty-first.",
+    "**am / is / are + -ing** → now, today, Look!, Listen!",
+    "Rutin → simple present: I **brush** every day, but today I **am brushing**.",
+    "Tag: She **is** marking, **isn't she?** · They study, **don't they?**"
+   ],
+   "tablo": {
+    "b": "Possessives",
+    "h": [
+     "I",
+     "he",
+     "she",
+     "we",
+     "they"
+    ],
+    "s": [
+     [
+      "my",
+      "his",
+      "her",
+      "our",
+      "their"
+     ]
+    ]
+   },
+   "tuzak": [
+    [
+     "I am review my notes.",
+     "I am reviewing my notes."
+    ],
+    [
+     "eleventst / twelveth",
+     "eleventh / twelfth"
+    ]
+   ],
+   "ipucu": "Önce **zaman ifadesini** bul: every/usually → simple present; now/today → continuous.",
+   "ezber": "**Olumlu cümle → olumsuz tag.**"
+  },
+  {
+   "id": "t3",
+   "no": "3. Tema",
+   "ad": "Personal Life",
+   "ikon": "kisi",
+   "hap": [
+    "Body: **knee** diz, **ankle** ayak bileği, **stomach** mide, **back** sırt, **heart** kalp.",
+    "Clothes: **swimsuit**, **trainers**, **tights**, **kit** · **necklace**, **bracelet**, **wallet / purse**.",
+    "Personality: **patient, polite, caring, helpful, organised** ↔ **lazy, rude**.",
+    "**What is she like?** kişilik · **What does she look like?** görünüş.",
+    "He/she → **has got** · I/you/we/they → **have got**. Kısa cevap: Yes, I **have**.",
+    "**Whose** wallet is this? — It's **Ali's** / **his**.",
+    "**taller than** · **the tallest** · **more patient** · good → **better → the best**."
+   ],
+   "tablo": {
+    "b": "Sıfat dereceleri",
+    "h": [
+     "",
+     "than",
+     "the"
+    ],
+    "s": [
+     [
+      "tall",
+      "taller",
+      "tallest"
+     ],
+     [
+      "big",
+      "bigger",
+      "biggest"
+     ],
+     [
+      "lazy",
+      "lazier",
+      "laziest"
+     ],
+     [
+      "good",
+      "better",
+      "best"
+     ]
+    ]
+   },
+   "tuzak": [
+    [
+     "She have got curly hair.",
+     "She has got curly hair."
+    ],
+    [
+     "more taller",
+     "taller"
+    ]
+   ],
+   "ipucu": "Saç tarifinde sıra: **uzunluk → şekil → renk** (long curly black hair).",
+   "ezber": "**Whose = kimin, who's = who is.**"
+  }
+ ]
+}
