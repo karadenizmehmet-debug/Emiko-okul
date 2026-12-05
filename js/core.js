@@ -57,7 +57,7 @@ document.addEventListener("click",e=>{
 
 let store={};try{store=JSON.parse(localStorage.getItem("fenrota6")||"{}")}catch(e){store={}}
 const save=()=>{try{localStorage.setItem("fenrota6",JSON.stringify(store))}catch(e){}};
-const state={d:store.d||null,t:store.t||"t1",m:store.m||"konu",st:null};
+const state={d:store.d||null,t:store.t||null,m:store.m||"konu",st:null};
 function starsFor(p){return p>=.9?3:p>=.6?2:p>=.3?1:0}
 function starStr(n){return "★".repeat(n)+"☆".repeat(3-n)}
 function setBest(t,st,s,n){t=state.d+":"+t;store.sc=store.sc||{};store.sc[t]=store.sc[t]||{};const o=store.sc[t][st];if(!o||s/n>o.s/o.n)store.sc[t][st]={s,n};save()}
@@ -83,22 +83,48 @@ const stationsFor=(d,t)=>STATIONS.filter(s=>(s.id!=="visual"||!!(d&&d.q&&d.q[t]&
 const sN=s=>(s.id==="det"&&curD()&&curD().detAd)||s.name;
 
 function render(){
-  stopAnims();
+  stopAnims();fsKapat();
   const d=curD();
   store.d=state.d;save();
-  $("#homeBtn").hidden=!d;$("#dersUI").hidden=!d;
-  $("#crumb").textContent=d?`6. Sınıf ${d.ad}`:"6. Sınıf · Konu Anlatımı ve Pekiştirme İstasyonu";
-  if(!d){$("#app").dataset.tema="t1";renderHome();return}
-  if(!d.temas.some(t=>t.id===state.t))state.t=d.temas[0].id;
-  $("#app").dataset.tema=state.t;
-  $("#temas").innerHTML=d.temas.map(t=>`<button class="tema-btn" data-t="${t.id}" aria-pressed="${t.id===state.t}">${t.ic}<span><span class="k">${t.no}</span><br><span class="n">${t.ad}</span></span></button>`).join("");
-  $$(".tema-btn").forEach(b=>b.onclick=()=>{state.t=b.dataset.t;state.st=null;render();window.scrollTo({top:0})});
+  $("#homeBtn").hidden=!d;
+  if(!d){$("#dersUI").hidden=true;$("#crumb").textContent="6. Sınıf · Konu Anlatımı ve Pekiştirme İstasyonu";$("#app").dataset.tema="t1";renderHome();return}
+  if(state.t&&!d.temas.some(t=>t.id===state.t))state.t=null;
+  store.t=state.t;save();
+  if(!state.t){$("#dersUI").hidden=true;$("#crumb").textContent=`6. Sınıf ${d.ad}`;$("#app").dataset.tema="t1";renderTemaListe();return}
+  const T=d.temas.find(t=>t.id===state.t);
+  $("#dersUI").hidden=false;$("#app").dataset.tema=state.t;
+  $("#crumb").textContent=`${d.ad} · ${T.no.split(" · ")[0]}`;
+  $("#temas").innerHTML=`<button class="btn ghost" id="temaGeri" type="button">← Temalar</button><div class="tbar-ad">${T.ic}<span><span class="k">${T.no}</span><span class="n">${T.ad}</span></span></div>`;
+  $("#temaGeri").onclick=()=>{state.t=null;state.st=null;render();window.scrollTo({top:0})};
   $$(".modes button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===state.m));
-  store.t=state.t;store.m=state.m;save();
+  store.m=state.m;save();
   if(state.m==="konu")renderKonu();else if(state.m==="pdf")renderPdfs();else if(state.st)renderStation(state.st);else renderStations();
 }
+/* Tema seçimi: dersin içindekiler sayfası */
+function temaYildiz(d,t){let y=0;stationsFor(d,t.id).forEach(s=>{const b=store.sc&&store.sc[d.id+":"+t.id]&&store.sc[d.id+":"+t.id][s.id];if(b)y+=starsFor(b.s/b.n)});return [y,stationsFor(d,t.id).length*3]}
+function renderTemaListe(){
+  const d=curD();
+  view.innerHTML=`<div class="home-head"><h2>${d.ad} · İçindekiler</h2><p>Bir tema seç. Sonra o temanın konu anlatımı, pekiştirme istasyonu ve PDF notları açılır.</p></div>
+  <ol class="tliste">${d.temas.map((t,i)=>{const [y,m]=temaYildiz(d,t);const sayfa=(store.k&&store.k[d.id+":"+t.id])||0;
+    return `<li><button class="tl-kart" data-t="${t.id}"><span class="tl-no">${i+1}</span>${t.ic}<span class="tl-ic"><span class="k">${t.no}</span><span class="n">${t.ad}</span><span class="o">${t.ozet||""}</span><span class="tl-alt"><span class="pill">${m?`★ ${y} / ${m}`:"—"}</span>${sayfa?`<span class="pill accp">Kaldığın yer: ${sayfa+1}. sayfa</span>`:""}</span></span><span class="tl-ok" aria-hidden="true">→</span></button>
+    <div class="tl-hizli"><button data-t="${t.id}" data-m="konu">Konu</button><button data-t="${t.id}" data-m="ist">İstasyon</button><button data-t="${t.id}" data-m="pdf">PDF</button></div></li>`}).join("")}</ol>`;
+  const ac=(t,m)=>{state.t=t;state.m=m;state.st=null;render();window.scrollTo({top:0})};
+  $$(".tl-kart",view).forEach(b=>b.onclick=()=>ac(b.dataset.t,"konu"));
+  $$(".tl-hizli button",view).forEach(b=>b.onclick=()=>ac(b.dataset.t,b.dataset.m));
+}
+/* Simülasyonlar için tam ekran */
+let fsAcik=null;
+function fsKapat(){if(!fsAcik)return;const w=fsAcik;fsAcik=null;w.classList.remove("fs");document.documentElement.classList.remove("fs-kilit");const b=w.querySelector(".fsBtn");if(b){b.textContent="⛶ Tam ekran";b.setAttribute("aria-label","Tam ekran")}
+  if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}
+function fsAc(w){fsKapat();fsAcik=w;w.classList.add("fs");document.documentElement.classList.add("fs-kilit");const b=w.querySelector(".fsBtn");if(b){b.textContent="✕ Küçült";b.setAttribute("aria-label","Tam ekrandan çık")}
+  if(w.requestFullscreen)w.requestFullscreen({navigationUI:"hide"}).catch(()=>{})}
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&fsAcik){const w=fsAcik;fsAcik=null;w.classList.remove("fs");document.documentElement.classList.remove("fs-kilit");const b=w.querySelector(".fsBtn");if(b)b.textContent="⛶ Tam ekran"}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")fsKapat()});
+function fsDugmeleri(kok){$$(".widget",kok).forEach(w=>{const h=w.querySelector(".wh");if(!h||h.querySelector(".fsBtn"))return;
+  const b=document.createElement("button");b.type="button";b.className="fsBtn";b.textContent="⛶ Tam ekran";b.setAttribute("aria-label","Tam ekran");
+  b.onclick=()=>fsAcik===w?fsKapat():fsAc(w);h.appendChild(b)})}
 $$(".modes button").forEach(b=>b.onclick=()=>{state.m=b.dataset.m;state.st=null;render()});
-$("#homeBtn").onclick=()=>{state.d=null;state.st=null;render();window.scrollTo({top:0})};
+$("#homeBtn").onclick=()=>{state.d=null;state.t=null;state.st=null;render();window.scrollTo({top:0})};
 
 function renderHome(){
   view.innerHTML=`<div class="home-head"><h2>Bugün hangi dersi çalışıyoruz?</h2><p>Bir ders seç, ardından temayı seçip konu anlatımına ya da pekiştirme istasyonuna geç.</p></div>
@@ -106,7 +132,7 @@ function renderHome(){
     let st="Yakında";
     if(d.hazir){const n=d.temas.length;let y=0;d.temas.forEach(t=>stationsFor(d,t.id).forEach(s=>{const b=store.sc&&store.sc[d.id+":"+t.id]&&store.sc[d.id+":"+t.id][s.id];if(b)y+=starsFor(b.s/b.n)}));const max=d.temas.reduce((a,t)=>a+stationsFor(d,t.id).length,0)*3;st=`${n} tema hazır · ${y} / ${max} yıldız`}
     return `<button class="dcard ${d.hazir?"live":""}" data-d="${d.id}" style="--dc:${d.renk}" ${d.hazir?"":"disabled"}><span class="dic">${d.kisa}</span><h3>${d.ad}</h3><p>${d.acik}</p><span class="st">${st}</span></button>`}).join("")}</div>`;
-  $$(".dcard.live").forEach(b=>b.onclick=()=>{state.d=b.dataset.d;state.st=null;render();window.scrollTo({top:0})});
+  $$(".dcard.live").forEach(b=>b.onclick=()=>{state.d=b.dataset.d;state.t=null;state.st=null;render();window.scrollTo({top:0})});
 }
 
 /* Kara tahta PDF indirme (downloads yeteneği) */
@@ -173,6 +199,7 @@ function renderKonu(){
   $$(".tocb").forEach(b=>b.onclick=()=>go(firstOf(+b.dataset.s)));
   const gi=$("#goIst");if(gi)gi.onclick=()=>{state.m="ist";render();window.scrollTo({top:0})};
   $$("[data-w]",view).forEach(el=>W[el.dataset.w]&&W[el.dataset.w](el));
+  fsDugmeleri(view);
   const on=$(".tocb.on");if(on&&on.parentElement.scrollWidth>on.parentElement.clientWidth)on.parentElement.scrollLeft=on.offsetLeft-16;
 }
 document.addEventListener("keydown",e=>{
