@@ -173,6 +173,58 @@
    ],
    "ipucu": "Deneyde değiştirdiğin bağımsız, gözlediğin bağımlı, sabit tuttuğun kontrol edilen değişkendir.",
    "ezber": "**Zigot → Embriyo → Fetüs = ZEF**; pupa varsa tam başkalaşım."
+  },
+  {
+   "id": "t4",
+   "no": "4. Tema",
+   "ad": "Işığın Yansıması ve Renkler",
+   "ikon": "isik",
+   "hap": [
+    "**Yansıma:** ışık yüzeye çarpıp geri döner. Cismi görmek = cisimden **yansıyan ışık** göze gelir.",
+    "**Pürüzsüz** yüzey → düzgün yansıma → **görüntü var**. **Pürüzlü** → dağınık → görüntü yok. İkisi de kanuna uyar.",
+    "**Gelme açısı = yansıma açısı.** Açılar **normalden** ölçülür (yüzeyle 30° → gelme 60°).",
+    "**Çukur ayna** ışığı toplar (far, diş hekimi, güneş ocağı). **Tümsek** dağıtır, küçük gösterir, geniş görür (yan ayna, kavşak).",
+    "**Düz ayna:** aynı boy, düz, aynı uzaklık, **sağ-sol ters** (AMBULANS).",
+    "**Koyu renk** çok **soğurur**, çok ısınır; açık renk çok yansıtır.",
+    "Işığın ana renkleri **kırmızı, yeşil, mavi** → üçü beyaz. Cisim **yansıttığı** rengi gösterir; ışık gelmezse **siyah**."
+   ],
+   "tablo": {
+    "b": "Üç ayna",
+    "h": [
+     "",
+     "Işınlar",
+     "Görüntü"
+    ],
+    "s": [
+     [
+      "Düz",
+      "paralel",
+      "aynı boy, sağ-sol ters"
+     ],
+     [
+      "Çukur",
+      "toplanır",
+      "yakında büyük"
+     ],
+     [
+      "Tümsek",
+      "dağılır",
+      "küçük, geniş alan"
+     ]
+    ]
+   },
+   "tuzak": [
+    [
+     "Işığın ana renkleri kırmızı-sarı-mavi.",
+     "O boya! Işıkta kırmızı-yeşil-mavi."
+    ],
+    [
+     "Dağınık yansımada kanun geçersiz.",
+     "Her ışın kanuna uyar."
+    ]
+   ],
+   "ipucu": "Açı sorusunda önce **normali çiz**, yüzeyle verilen açıyı 90'dan çıkar.",
+   "ezber": "**Çukur toplar, tümsek dağıtır; siyah soğurur, beyaz yansıtır.**"
   }
  ]
 }

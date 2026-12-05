@@ -18,7 +18,7 @@
 2. `dersler/<ders>/<tN>.js` dosyasını yaz.
 3. `dersler/dersler.js` içinde o dersin `temalar` listesine `"tN"` ekle, `SURUM`'u değiştir.
 4. Yeni etkileşimli parça gerekiyorsa `dersler/<ders>/parcalar.js` sonuna `W.yeniParca=el=>{...}` ekle ve konuda `<div class="widget"><div class="wh">Etkileşimli · Başlık</div><div class="wb" data-w="yeniParca"></div></div>` ile çağır. `W` adları tüm derslerde benzersiz olmalı.
-5. Kara tahta PDF'ini (ders notu) `pdf/<ders>-temaN.pdf` olarak koy. Örnek üretici: `araclar/tr_tema_pdf.py`, `araclar/ar_tema_pdf.py`, `araclar/ing_tema_pdf.py`.
+5. Kara tahta PDF'ini (ders notu) `pdf/<ders>-temaN.pdf` olarak koy. **Yeni temalarda genel üreticiyi kullan:** içerik `araclar/tema_icerik/<ders>_tN.py` (CIKTI, UST, AYAK, BASLIK, KONU, SAYFALAR; yardımcılar `kart, TBL, ul, tuzak, sert, satir`), üretim `cd araclar && python3 kara_tahta.py <ders>_tN`. Örnek: `tema_icerik/fen_t4.py`. Eski üreticiler: `tr_tema_pdf.py`, `ar_tema_pdf.py`, `ing_tema_pdf.py`.
 5b. `q.yazili` varsa yazılıya hazırlık PDF'ini üret: `cd araclar && python3 yazili_pdf.py <ders> tN` → `pdf/<ders>-tN-yazili.pdf` (görseller betikteki `GORSEL` sözlüğünde, soru numarasına göre). Tema dosyasına `yaziliPdf` ekle; indirme düğmesi konu başında ve Yazılıya Hazırlık istasyonunda çıkar.
 6. **Hap notları güncelle:** `hap/<ders>.json` içindeki `temalar` listesine yeni temayı ekle (şablon aşağıda), sonra `python3 araclar/hap_pdf.py <ders>` çalıştır. PDF yeniden üretilir; ders ilk kez hap alıyorsa `dersler/dersler.js` içinde o derse `hap:{pdf:"pdf/<ders>-hap.pdf",ad:"...pdf"}` ekle. `SURUM`'u değiştir.
 

@@ -375,3 +375,91 @@ W.bez=el=>{
   }
   $$("#bzB button",el).forEach(b=>b.onclick=()=>{cur=b.dataset.k;draw()});draw();
 };
+
+/* Yansıma laboratuvarı (FB.6.4.1 · FB.6.4.2) */
+W.yansima=el=>{
+  let mod="tek",aci=40;
+  el.innerHTML=`<div class="ctrls"><span class="seg"><button data-m="tek" aria-pressed="true">Tek ışın</button><button data-m="duz">Düzgün yansıma</button><button data-m="dag">Dağınık yansıma</button></span>
+  <label id="yaL">Gelme açısı <input type="range" min="0" max="80" value="40" id="yaR"> <b id="yaV">40°</b></label></div>
+  <div class="svgbox"><svg viewBox="0 0 360 220" id="yaS" role="img" aria-label="Yansıma çizimi"></svg></div><div class="readout" id="yaO"></div><div class="say" id="yaX"></div>`;
+  const S=$("#yaS",el),ok=(x1,y1,x2,y2,c,d)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="3" ${d?'stroke-dasharray="6 4"':""} marker-end="url(#yaA${c==="var(--amber)"?"1":"2"})"/>`;
+  const defs=`<defs><marker id="yaA1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--amber)"/></marker><marker id="yaA2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--teal)"/></marker></defs>`;
+  function draw(){
+    let s=defs+gridBg(360,220);const r=Math.PI/180;
+    if(mod==="tek"){
+      const L=150,sx=180-L*Math.sin(aci*r),sy=190-L*Math.cos(aci*r),ex=180+L*Math.sin(aci*r),ey=sy;
+      s+=`<rect x="20" y="190" width="320" height="10" fill="var(--teal-soft)" stroke="var(--teal)"/><line x1="180" y1="190" x2="180" y2="25" stroke="var(--ink)" stroke-dasharray="5 4"/><text x="184" y="34" font-size="11" fill="var(--ink)">normal</text>`;
+      s+=`<line x1="${sx}" y1="${sy}" x2="180" y2="190" stroke="var(--amber)" stroke-width="3"/>${ok(sx,sy,(sx+180)/2,(sy+190)/2,"var(--amber)")}`;
+      s+=aci===0?`<line x1="186" y1="190" x2="186" y2="45" stroke="var(--teal)" stroke-width="3" stroke-dasharray="6 4"/>`:`${ok(180,190,ex,ey,"var(--teal)")}`;
+      if(aci>0){const R=46;s+=`<path d="M${180-R*Math.sin(aci*r)} ${190-R*Math.cos(aci*r)}A${R} ${R} 0 0 1 180 ${190-R}" fill="none" stroke="var(--amber)" stroke-width="2"/><path d="M180 ${190-R-6}A${R+6} ${R+6} 0 0 1 ${180+(R+6)*Math.sin(aci*r)} ${190-(R+6)*Math.cos(aci*r)}" fill="none" stroke="var(--teal)" stroke-width="2"/>`;
+        s+=`<text x="${150-20*Math.sin(aci*r)}" y="${130}" font-size="12" fill="var(--amber)" font-weight="700">${aci}°</text><text x="${196+20*Math.sin(aci*r)}" y="130" font-size="12" fill="var(--teal)" font-weight="700">${aci}°</text>`}
+      $("#yaO",el).innerHTML=`<span class="pill accp">Gelme açısı: ${aci}°</span><span class="pill okp">Yansıma açısı: ${aci}°</span><span class="pill">Işın-yüzey açısı: ${90-aci}°</span><span class="pill">İki ışın arası: ${2*aci}°</span>`;
+      $("#yaX",el).innerHTML=aci===0?"Işın yüzeye <b>dik</b> geldi: gelme açısı 0°, ışın <b>kendi üzerinden</b> geri döner.":"Açılar <b>normalden</b> ölçülür. Hangi açıyı seçersen seç: <b>gelme açısı = yansıma açısı</b>.";
+    }else{
+      const duz=mod==="duz";
+      s+=duz?`<rect x="20" y="190" width="320" height="10" fill="var(--teal-soft)" stroke="var(--teal)"/>`:`<path d="M20 200L20 190${[...Array(16)].map((_,k)=>`L${30+k*20} ${k%2?182:196}`).join("")}L340 190L340 200z" fill="var(--teal-soft)" stroke="var(--teal)"/>`;
+      const dag=[-55,8,62],x0=[110,180,250];
+      x0.forEach((x,k)=>{s+=`<line x1="${x-90}" y1="40" x2="${x}" y2="190" stroke="var(--amber)" stroke-width="2.6"/>`;
+        const t=dag[k]*r;s+=duz?ok(x,190,x+90,40,"var(--teal)"):ok(x,190,x+130*Math.sin(t),190-130*Math.cos(t),"var(--teal)")});
+      $("#yaO",el).innerHTML=duz?`<span class="pill okp">Yansıyan ışınlar paralel</span><span class="pill accp">Görüntü oluşur</span>`:`<span class="pill badp">Yansıyan ışınlar dağınık</span><span class="pill accp">Görüntü oluşmaz</span>`;
+      $("#yaX",el).innerHTML=duz?"Pürüzsüz yüzey: paralel gelen ışınlar <b>paralel</b> yansır. Ayna, durgun su.":"Pürüzlü yüzey: her ışın çarptığı küçük yüzey parçasında kanuna uyar ama parçalar farklı yöne baktığı için ışınlar <b>dağılır</b>. Kâğıt, duvar.";
+    }
+    S.innerHTML=s;$("#yaL",el).style.display=mod==="tek"?"":"none";
+  }
+  $$(".seg button",el).forEach(b=>b.onclick=()=>{mod=b.dataset.m;$$(".seg button",el).forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
+  $("#yaR",el).oninput=e=>{aci=+e.target.value;$("#yaV",el).textContent=aci+"°";draw()};
+  draw();
+};
+
+/* Ayna seçici (FB.6.4.3) */
+const AYN={
+ duz:{n:"Düz ayna",g:"Cisimle aynı boyda, düz, aynaya aynı uzaklıkta; sağ-sol ters.",k:"Banyo aynası, iç dikiz aynası, periskop, kuaför ve dans salonu aynası.",i:"Paralel gelen ışınlar paralel yansır."},
+ cuk:{n:"Çukur ayna",g:"Yakındaki cisim büyük ve düz, uzaktaki cisim ters görünür.",k:"Araba farı, el feneri, diş hekimi ve makyaj aynası, güneş ocağı, teleskop.",i:"Paralel gelen ışınlar bir noktada toplanır."},
+ tum:{n:"Tümsek ayna",g:"Görüntü her zaman küçük ve düz; görüş alanı geniş.",k:"Araç yan aynası, kavşak ve otopark aynası, market güvenlik aynası.",i:"Paralel gelen ışınlar dağılır."}
+};
+W.aynaSec=el=>{
+  let cur="cuk";
+  el.innerHTML=`<div class="ctrls"><span class="seg">${Object.keys(AYN).map(k=>`<button data-k="${k}">${AYN[k].n}</button>`).join("")}</span></div>
+  <div class="svgbox"><svg viewBox="0 0 360 220" id="aySv" role="img" aria-label="Aynada ışınlar"></svg></div><div class="readout" id="ayO"></div><div class="say" id="ayX"></div>`;
+  const ys=[60,90,130,160];
+  function draw(){
+    let s=`<defs><marker id="ayM" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--teal)"/></marker></defs>`+gridBg(360,220);
+    const X=y=>cur==="duz"?260:cur==="cuk"?260-((y-110)**2)/90:240+((y-110)**2)/90;
+    let p="";for(let y=20;y<=200;y+=4)p+=(y===20?"M":"L")+X(y).toFixed(1)+" "+y;
+    s+=`<path d="${p}" fill="none" stroke="var(--teal)" stroke-width="5"/><path d="${p}" transform="translate(6,0)" fill="none" stroke="var(--muted)" stroke-width="3" stroke-dasharray="2 4"/>`;
+    ys.forEach(y=>{
+      if(cur==="duz"){const yi=y-24;s+=`<line x1="20" y1="${yi-40}" x2="260" y2="${y}" stroke="var(--amber)" stroke-width="2.4"/><line x1="260" y1="${y}" x2="40" y2="${y+37}" stroke="var(--teal)" stroke-width="2.4" marker-end="url(#ayM)"/>`;return}
+      const x=X(y);s+=`<line x1="20" y1="${y}" x2="${x}" y2="${y}" stroke="var(--amber)" stroke-width="2.4"/>`;
+      if(cur==="cuk"){const fx=170,fy=110,dx=fx-x,dy=fy-y,t=1.5;s+=`<line x1="${x}" y1="${y}" x2="${x+dx*t}" y2="${y+dy*t}" stroke="var(--teal)" stroke-width="2.4" marker-end="url(#ayM)"/>`}
+      else{const fx=330,fy=110,dx=x-fx,dy=y-fy,n=Math.hypot(dx,dy);s+=`<line x1="${x}" y1="${y}" x2="${x+dx/n*150}" y2="${y+dy/n*150}" stroke="var(--teal)" stroke-width="2.4" marker-end="url(#ayM)"/><line x1="${x}" y1="${y}" x2="${fx}" y2="${fy}" stroke="var(--teal)" stroke-width="1.2" stroke-dasharray="4 4"/>`}
+    });
+    if(cur==="cuk")s+=`<circle cx="170" cy="110" r="5" fill="var(--bad)"/><text x="120" y="208" font-size="11" fill="var(--ink)">kırmızı nokta: ışınların toplandığı yer</text>`;
+    $("#aySv",el).innerHTML=s;const a=AYN[cur];
+    $("#ayO",el).innerHTML=`<span class="pill accp">${a.i}</span>`;
+    $("#ayX",el).innerHTML=`<b>Görüntü:</b> ${a.g}<br><b>Kullanım:</b> ${a.k}`;
+    $$(".seg button",el).forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===cur));
+  }
+  $$(".seg button",el).forEach(b=>b.onclick=()=>{cur=b.dataset.k;draw()});
+  draw();
+};
+
+/* Hangi renkte görünür? (FB.6.4.5 · FB.6.4.6) */
+W.renkGor=el=>{
+  const C={beyaz:["r","g","b"],siyah:[],kirmizi:["r"],yesil:["g"],mavi:["b"]},AD={beyaz:"Beyaz",siyah:"Siyah",kirmizi:"Kırmızı",yesil:"Yeşil",mavi:"Mavi"};
+  const HX={"":"#141414",r:"#e0322b",g:"#2fa84f",b:"#2f6fe0",rgb:"#ffffff"};
+  let cis="kirmizi",isik="beyaz";
+  el.innerHTML=`<div class="ctrls"><span>Cisim:</span><span class="seg" id="rgC">${Object.keys(C).map(k=>`<button data-k="${k}">${AD[k]}</button>`).join("")}</span></div>
+  <div class="ctrls" style="margin-top:8px"><span>Işık:</span><span class="seg" id="rgI">${["beyaz","kirmizi","yesil","mavi"].map(k=>`<button data-k="${k}">${AD[k]} ışık</button>`).join("")}</span></div>
+  <div class="svgbox" style="margin-top:10px"><svg viewBox="0 0 360 150" id="rgS" role="img" aria-label="Cismin görünen rengi"></svg></div><div class="say" id="rgX"></div>`;
+  function draw(){
+    const g=C[cis].filter(x=>C[isik].includes(x)),key=g.join(""),ad=key===""?"Siyah":key==="rgb"?"Beyaz":AD[{r:"kirmizi",g:"yesil",b:"mavi"}[key]];
+    const lc=isik==="beyaz"?"#fff6c8":HX[C[isik][0]];
+    $("#rgS",el).innerHTML=`<rect width="360" height="150" fill="#1b1b22"/><path d="M20 10L150 60L150 100L20 140z" fill="${lc}" opacity=".28"/><circle cx="30" cy="75" r="14" fill="${lc}"/><circle cx="200" cy="80" r="42" fill="${HX[key]}" stroke="#888" stroke-width="2"/><text x="270" y="74" font-size="13" fill="#eee">Görünen:</text><text x="270" y="94" font-size="16" font-weight="700" fill="#fff">${ad}</text>`;
+    const yans=C[cis].length===3?"bütün renkleri yansıtır":C[cis].length===0?"bütün renkleri soğurur":`yalnızca ${AD[cis].toLowerCase()} ışığı yansıtır`;
+    $("#rgX",el).innerHTML=`${AD[cis]} cisim ${yans}. Gelen ışık: <b>${AD[isik].toLowerCase()}</b>. ${key===""?"Göze yansıyan ışık yok → <b>siyah</b> görünür.":`Göze ${ad.toLowerCase()} ışık yansır → <b>${ad.toLowerCase()}</b> görünür.`}`;
+    $$("#rgC button",el).forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===cis));$$("#rgI button",el).forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===isik));
+  }
+  $$("#rgC button",el).forEach(b=>b.onclick=()=>{cis=b.dataset.k;draw()});
+  $$("#rgI button",el).forEach(b=>b.onclick=()=>{isik=b.dataset.k;draw()});
+  draw();
+};
