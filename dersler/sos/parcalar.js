@@ -193,3 +193,79 @@ W.tarihSerit=el=>{
   }
   $("#tsN",el).onclick=yeni;yeni();
 };
+
+/* ===== 2. dönem ortak: sınıflandırma oyunu ===== */
+function sosSinifla(el,kat,og){
+  let i=0,puan=0,cev=false;const sira=og.map((_,k)=>k).sort(()=>Math.random()-.5);
+  el.innerHTML=`<div class="readout"><span class="pill" id="ssN"></span><span class="pill okp" id="ssP"></span></div><div class="tlcard" id="ssQ" style="margin-top:8px"></div>
+  <div class="ctrls" style="margin-top:8px" id="ssK">${kat.map((k,j)=>`<button class="btn ghost" data-j="${j}">${k}</button>`).join("")}</div><div class="say" id="ssX" style="margin-top:8px"></div><button class="btn" id="ssS" style="margin-top:8px" hidden>Sonraki →</button>`;
+  function draw(){const o=og[sira[i]];cev=false;$("#ssN",el).textContent=`${i+1} / ${og.length}`;$("#ssP",el).textContent=`Doğru: ${puan}`;$("#ssQ",el).innerHTML=`<p style="font-size:1.05rem;margin:0">${o[0]}</p>`;$("#ssX",el).innerHTML="Hangi gruba girer?";$("#ssS",el).hidden=true}
+  $$("#ssK button",el).forEach(b=>b.onclick=()=>{if(cev||i>=og.length)return;cev=true;const o=og[sira[i]],ok=+b.dataset.j===o[1];if(ok)puan++;$("#ssP",el).textContent=`Doğru: ${puan}`;
+    $("#ssX",el).innerHTML=`${ok?'<span class="pill okp">Doğru</span>':`<span class="pill badp">Doğrusu: ${kat[o[1]]}</span>`} ${o[2]||""}`;if(i<og.length-1)$("#ssS",el).hidden=false;else $("#ssX",el).innerHTML+=` <br><b>Bitti! ${puan} / ${og.length}</b>`});
+  $("#ssS",el).onclick=()=>{i++;draw()};draw();
+}
+
+/* ===== 4. Tema · Yaşayan Demokrasimiz ===== */
+W.kararCark=el=>{
+  const U={kamu:["Kamuoyu","Toplumun çoğunluğunun bir konudaki ortak düşüncesi. Yöneticiler kamuoyunu dikkate alır."],medya:["Medya","Gazete, televizyon, internet. Sorunları duyurur, kamuoyu oluşturur."],stk:["STK","Sivil toplum kuruluşları (dernek, vakıf, sendika). Sorunlara dikkat çeker, öneri ve kampanya hazırlar."],parti:["Siyasi partiler","Seçimlerle yönetime gelmek isteyen kuruluşlar; programlarıyla kararları etkiler, muhalefetle denetler."],hukuk:["Hukuk","Anayasa ve kanunlar. Alınan kararlar hukuka uygun olmak zorundadır."],birey:["Vatandaş","Oy kullanır, dilekçe verir, CİMER'e başvurur, görüş bildirir."]};
+  const S=[["Mahalledeki boş arsaya park yapılması",["birey","stk","medya","kamu","hukuk"]],["Okul önüne yaya geçidi konması",["birey","kamu","medya","hukuk"]],["Yeni bir trafik kanunu çıkarılması",["parti","hukuk","kamu","medya"]],["Sokak hayvanları için barınak açılması",["stk","medya","kamu","birey","hukuk"]]];
+  let s=0,u="kamu";
+  el.innerHTML=`<div class="ctrls"><span class="seg" id="kcS">${S.map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join("")}</span></div>
+  <div class="svgbox" style="margin-top:10px"><svg viewBox="0 0 360 230" id="kcG" role="img" aria-label="Karar almayı etkileyen unsurlar"></svg></div><div class="tlcard" id="kcX" style="margin-top:8px"></div>`;
+  function draw(){
+    const ak=S[s][1],ks=Object.keys(U);let g="";
+    ks.forEach((k,i)=>{const a=i/ks.length*2*Math.PI-Math.PI/2,x=180+130*Math.cos(a),y=115+88*Math.sin(a),on=ak.includes(k);
+      g+=`<line x1="180" y1="115" x2="${x}" y2="${y}" stroke="${on?"var(--acc)":"var(--line)"}" stroke-width="${on?3:1.5}"/><g data-k="${k}" style="cursor:pointer"><rect x="${x-52}" y="${y-15}" width="104" height="30" rx="15" fill="${k===u?"var(--acc)":on?"var(--acc-soft)":"var(--surface2)"}" stroke="${on?"var(--acc)":"var(--line)"}"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="12" fill="${k===u?"#fff":"var(--ink)"}">${U[k][0]}</text></g>`});
+    g+=`<circle cx="180" cy="115" r="34" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/><text x="180" y="112" text-anchor="middle" font-size="11" fill="var(--ink)">Yönetimin</text><text x="180" y="126" text-anchor="middle" font-size="11" fill="var(--ink)">kararı</text>`;
+    $("#kcG",el).innerHTML=g;$$("#kcG g",el).forEach(n=>n.onclick=()=>{u=n.dataset.k;draw()});
+    $("#kcX",el).innerHTML=`<h3>${U[u][0]}</h3><p>${U[u][1]}</p><p><b>Bu karar için öne çıkanlar:</b> ${ak.map(k=>U[k][0]).join(", ")}. Unsurlar birbirini etkiler: medya duyurur → kamuoyu oluşur → STK ve vatandaş talep eder → yönetim hukuka uygun karar alır.</p>`;
+    $$("#kcS button",el).forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===s));
+  }
+  $$("#kcS button",el).forEach(b=>b.onclick=()=>{s=+b.dataset.i;draw()});draw();
+};
+W.hakAyir=el=>sosSinifla(el,["Temel hak","Siyasi hak","Sorumluluk / ödev"],[
+ ["Eğitim ve öğrenim görmek","0","Anayasa'da temel haklar arasındadır."],["Seçimlerde oy kullanmak (seçme)","1","Seçme ve seçilme siyasi haklardır."],["Vergi vermek","2","Kamu giderleri için herkesin ödevidir."],
+ ["Düşünceyi açıklama özgürlüğü","0",""],["Siyasi parti kurmak ya da üye olmak","1",""],["Vatan hizmeti (askerlik)","2","Anayasa'da vatandaşlık ödevi olarak yer alır."],
+ ["Yaşama hakkı","0","En temel haktır."],["Dilekçe ile yetkili makamlara başvurmak","1","Dilekçe hakkı Anayasa'da siyasi haklar bölümündedir."],["Başkalarının haklarına saygı göstermek","2","Hakkımızı kullanırken başkasının hakkını çiğneyemeyiz."],
+ ["Konut dokunulmazlığı","0",""],["Kamu malını korumak","2",""],["Seçimlerde aday olmak (seçilme)","1",""]].map(x=>[x[0],+x[1],x[2]]));
+W.dijitalVatandas=el=>sosSinifla(el,["Güvenli ✓","Riskli ✗"],[
+ ["Şifremi en yakın arkadaşımla paylaşırım.",1,"Şifre kişiseldir, kimseyle paylaşılmaz."],["Sınıf grubunda bir arkadaşla dalga geçen paylaşımı yaymam ve öğretmene bildiririm.",0,"Siber zorbalığa ortak olmamak ve bildirmek doğru davranıştır."],
+ ["Ev adresimi oyun sohbetinde yazarım.",1,"Kişisel veriler yabancılarla paylaşılmaz."],["Haberin kaynağını başka sitelerden de kontrol ederim.",0,"Bilgiyi doğrulamak dijital okuryazarlıktır."],
+ ["Gece saatlerce telefonla oynarım.",1,"Teknoloji bağımlılığı sağlığı ve dersleri etkiler."],["e-Okul'dan notlarımı ailemle birlikte takip ederim.",0,"Dijital kamu hizmetini doğru kullanmak."],
+ ["Bilmediğim kişiden gelen bağlantıya tıklarım.",1,"Dolandırıcılık ve virüs riski."],["Başkasının fotoğrafını izni olmadan paylaşmam.",0,"Mahremiyete saygı."]]);
+
+/* ===== 5. Tema · Hayatımızdaki Ekonomi ===== */
+W.kaynakFaaliyet=el=>{
+  const K=[["Verimli toprak + bol güneş","Çukurova (Adana)","Tarım: pamuk, mısır, narenciye","çiftçi, ziraat mühendisi, tekstil işçisi"],
+   ["Bol yağış + eğimli arazi","Doğu Karadeniz (Rize)","Tarım: çay; Ordu-Giresun'da fındık","çay üreticisi, gıda teknikeri"],
+   ["Geniş düzlükler + yarı kurak iklim","Konya ve İç Anadolu","Tarım: buğday, arpa (tahıl)","çiftçi, değirmenci, gıda mühendisi"],
+   ["Yaylalar + gür çayırlar","Erzurum-Kars","Büyükbaş hayvancılık, peynir","veteriner hekim, besici"],
+   ["Deniz + akıntılar","Karadeniz kıyıları","Balıkçılık (hamsi)","balıkçı, su ürünleri mühendisi"],
+   ["Taş kömürü yatakları","Zonguldak","Madencilik","maden mühendisi, maden işçisi"],
+   ["Bor ve mermer","Eskişehir, Balıkesir, Kütahya · Afyonkarahisar","Madencilik ve sanayi","jeoloji mühendisi, kimyager"],
+   ["Deniz, güneş, tarihî yerler","Antalya, Muğla","Turizm","rehber, aşçı, otel çalışanı"],
+   ["Ormanlar","Batı Karadeniz, Akdeniz","Ormancılık, mobilyacılık","orman mühendisi, marangoz"]];
+  let k=0;
+  el.innerHTML=`<div class="ctrls" style="flex-wrap:wrap">${K.map((x,i)=>`<button class="btn ghost" data-i="${i}">${x[0]}</button>`).join("")}</div><div class="chain" id="kfC" style="margin-top:10px"></div>`;
+  function draw(){const x=K[k];$("#kfC",el).innerHTML=`<div class="st"><b>Kaynak</b><span>${x[0]}</span></div><span class="ar">→</span><div class="st"><b>Nerede?</b><span>${x[1]}</span></div><span class="ar">→</span><div class="st"><b>Ekonomik faaliyet</b><span>${x[2]}</span></div><span class="ar">→</span><div class="st"><b>Meslekler</b><span>${x[3]}</span></div>`;
+    $$("[data-i]",el).forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===k))}
+  $$("[data-i]",el).forEach(b=>b.onclick=()=>{k=+b.dataset.i;draw()});draw();
+};
+W.gzft=el=>sosSinifla(el,["Güçlü yön","Zayıf yön","Fırsat","Tehdit"],[
+ ["Ürünümüz geri dönüştürülmüş plastikten yapılıyor ve çevre dostu.",0,"Ürünün kendi iç özelliği ve avantajı → güçlü yön."],["Üretim için yeterli paramız yok.",1,"İç eksiklik → zayıf yön."],
+ ["Okullarda çevre bilinci kampanyası başladı.",2,"Dışarıdaki uygun koşul → fırsat."],["Benzer ürünü daha ucuza satan büyük bir firma var.",3,"Dışarıdan gelen risk → tehdit."],
+ ["Ekibimizde çizimde çok iyi olan arkadaşlar var.",0,""],["Ürünü tanıtacak bir web sitemiz yok.",1,""],
+ ["Belediye genç girişimcilere ücretsiz stant veriyor.",2,""],["Hammadde fiyatları hızla artıyor.",3,""]]);
+
+/* ===== 6. Tema · Teknoloji ve Sosyal Bilimler ===== */
+W.iletisimHiz=el=>{
+  const D=[["Ulak ve atlı posta","haftalar","Haberi atlılar menzilden menzile taşırdı. İpek Yolu'nda kervanlar mal ile birlikte kültürü de taşırdı."],["Matbaa (15. yy)","aylar","Kitaplar çoğaldı; bilgi ve fikirler daha çok insana ulaştı."],["Buharlı gemi ve tren (19. yy)","günler","Yolculuk kısaldı; ticaret ve göç arttı, kültürler daha çok karşılaştı."],["Telgraf ve telefon (19. yy)","dakikalar","Mesaj kablolarla anında iletildi."],["Radyo ve televizyon (20. yy)","anında, milyonlara","Müzik, haber, dizi; ortak bir kültür dünyası oluştu."],["Uçak (20. yy)","saatler","Kıtalar arası yolculuk saatlere indi; turizm gelişti."],["İnternet ve akıllı telefon","saniyeler, herkese","Görüntülü konuşma, sosyal medya; yemekler, müzikler, kelimeler dünyaya hızla yayılıyor."]];
+  el.innerHTML=`<div class="ctrls"><label for="ihT">Zaman <input type="range" id="ihT" min="0" max="${D.length-1}" value="0"></label></div><div class="tlcard" id="ihC" style="margin-top:10px"></div><div class="svgbox" style="margin-top:8px"><svg viewBox="0 0 360 60" id="ihS"></svg></div>`;
+  function draw(){const i=+$("#ihT",el).value,d=D[i];$("#ihC",el).innerHTML=`<h3>${d[0]}</h3><p><b>İstanbul'dan uzak bir şehre haber:</b> ${d[1]}</p><p>${d[2]}</p>`;
+    let s=`<line x1="20" y1="30" x2="340" y2="30" stroke="var(--line)" stroke-width="4"/>`;D.forEach((_,j)=>{const x=20+j*320/(D.length-1);s+=`<circle cx="${x}" cy="30" r="${j===i?10:6}" fill="${j<=i?"var(--acc)":"var(--surface2)"}" stroke="var(--ink)"/>`});$("#ihS",el).innerHTML=s}
+  $("#ihT",el).oninput=draw;draw();
+};
+W.fikriMulk=el=>sosSinifla(el,["Patent","Telif hakkı","Marka"],[
+ ["Yeni geliştirilen, daha az su harcayan çamaşır makinesi mekanizması",0,"Yeni bir buluş → patent."],["Bir yazarın romanı",1,"Edebiyat eseri → telif hakkı."],["Bir firmanın logosu ve adı",2,"Ürünü ayırt eden işaret → marka."],
+ ["Bir bestecinin şarkısı",1,"Müzik eseri → telif."],["Bir öğrencinin icat ettiği yeni tip güneş paneli",0,""],["Bir çikolata ambalajındaki özel isim",2,""],
+ ["Bir bilgisayar oyunu yazılımı",1,"Yazılımlar telif hakkıyla korunur."],["Bir fotoğrafçının çektiği fotoğraf",1,""]]);

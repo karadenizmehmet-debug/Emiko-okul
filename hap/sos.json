@@ -133,6 +133,133 @@
    ],
    "ipucu": "Katkı sorularında **alan + örnek** yaz: “Uygurlar · yazı alanında · kâğıt ve baskı.”",
    "ezber": "**Malazgirt kapıyı açar, Miryokefalon kilitler.**"
+  },
+  {
+   "id": "t4",
+   "no": "4. Tema",
+   "ad": "Yaşayan Demokrasimiz",
+   "ikon": "terazi",
+   "hap": [
+    "Karara etki: **kamuoyu, medya, STK, siyasi partiler, hukuk, vatandaş**.",
+    "Medya duyurur → kamuoyu oluşur → STK ve vatandaş talep eder → yönetim **hukuka uygun** karar alır.",
+    "**Anayasa** temel kanun. Temel haklar: yaşama, eğitim, düşünce özgürlüğü.",
+    "Siyasi haklar: **seçme-seçilme**, parti kurma, **dilekçe**. Ödevler: **vergi**, vatan hizmeti.",
+    "Sorumluluk yerine getirilmezse toplumsal düzen bozulur.",
+    "Dijital hizmetler: e-Devlet, e-Nabız, e-Okul, EBA, **CİMER**. Risk: siber zorbalık, veri, bağımlılık."
+   ],
+   "tablo": {
+    "b": "Hak mı, ödev mi?",
+    "h": [
+     "",
+     "Örnek"
+    ],
+    "s": [
+     [
+      "Temel hak",
+      "eğitim, yaşama"
+     ],
+     [
+      "Siyasi hak",
+      "oy, dilekçe"
+     ],
+     [
+      "Ödev",
+      "vergi, vatan hizmeti"
+     ]
+    ]
+   },
+   "tuzak": [
+    [
+     "Vergi bir haktır.",
+     "Vergi ödevdir."
+    ],
+    [
+     "Medyadaki her haber doğrudur.",
+     "Kaynağı doğrula."
+    ]
+   ],
+   "ipucu": "Dilekçe: tarih, kurum, açıklama, **Gereğini saygılarımla arz ederim**, ad-imza, adres.",
+   "ezber": "**Hak varsa sorumluluk da var.**"
+  },
+  {
+   "id": "t5",
+   "no": "5. Tema",
+   "ad": "Hayatımızdaki Ekonomi",
+   "ikon": "para",
+   "hap": [
+    "**Kaynak → faaliyet → meslek.** Doğal kaynak: toprak, su, orman, maden, iklim.",
+    "Rize **çay**, Çukurova **pamuk**, Konya **buğday**, Erzurum-Kars **büyükbaş**, Karadeniz **hamsi**.",
+    "Zonguldak **taş kömürü**, Eskişehir **bor**, Antalya-Muğla **turizm**.",
+    "Teknoloji meslekleri değiştirir: veri analisti, dron pilotu, **siber güvenlik** uzmanı.",
+    "**Yatırım:** kazanç için önceden harcama. **Pazarlama:** tanıt, fiyatla, ulaştır.",
+    "**GZFT:** güçlü-zayıf içeriden, fırsat-tehdit dışarıdan."
+   ],
+   "tablo": {
+    "b": "GZFT",
+    "h": [
+     "",
+     "Olumlu",
+     "Olumsuz"
+    ],
+    "s": [
+     [
+      "İçeriden",
+      "Güçlü",
+      "Zayıf"
+     ],
+     [
+      "Dışarıdan",
+      "Fırsat",
+      "Tehdit"
+     ]
+    ]
+   },
+   "tuzak": [
+    [
+     "Zonguldak bor ile ünlü.",
+     "Taş kömürü."
+    ],
+    [
+     "Kaynağı olan yer kendiliğinden zengin olur.",
+     "Bilgi, teknoloji, iş gücü gerekir."
+    ]
+   ],
+   "ipucu": "GZFT sorusunda önce sor: **içeriden mi, dışarıdan mı?**",
+   "ezber": "**G-Z içeride, F-T dışarıda.**"
+  },
+  {
+   "id": "t6",
+   "no": "6. Tema",
+   "ad": "Teknoloji ve Sosyal Bilimler",
+   "ikon": "cark",
+   "hap": [
+    "Ulaşım-iletişim gelişir → mesafe kısalır → **kültürel etkileşim hızlanır**.",
+    "**İpek Yolu** → matbaa → telgraf → uçak, TV → **internet**.",
+    "**Telif:** eser (kitap, şarkı, film, yazılım). **Patent:** yeni buluş. **Marka:** isim, logo.",
+    "**Tescil:** resmî kayıt. Başvuru: **Türk Patent ve Marka Kurumu**.",
+    "Bilgiyi **3 kaynakla** doğrula; kopyalamak emeğe saygısızlıktır."
+   ],
+   "zincir": {
+    "b": "Bilgi toplama",
+    "m": [
+     "Kaynağı belirle",
+     "Topla",
+     "Doğrula",
+     "Kaydet"
+    ]
+   },
+   "tuzak": [
+    [
+     "Buluş marka ile korunur.",
+     "Patent ile korunur."
+    ],
+    [
+     "Kültürel etkileşim yenidir.",
+     "İpek Yolu'ndan beri var."
+    ]
+   ],
+   "ipucu": "**Eser → telif, buluş → patent, logo → marka.**",
+   "ezber": "**Fikrin de sahibi var.**"
   }
  ]
 }
