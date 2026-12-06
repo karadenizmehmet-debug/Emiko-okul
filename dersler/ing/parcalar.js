@@ -202,3 +202,79 @@ W.ingKarsi=el=>{
     $("#ksX",el).innerHTML=`Kural: <b>${kural}</b>`;$$("#ksS button",el).forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===k))}
   $$("#ksS button",el).forEach(b=>b.onclick=()=>{k=+b.dataset.i;draw()});draw();
 };
+
+/* ===== Theme 4 · Family Life ===== */
+W.ingIsYeri=el=>ingSecOyun(el,[
+ ["A <b>pilot</b> works at/in ...",0,"Pilots fly planes from an airport."],["A <b>dentist</b> works in ...",1,"A dentist checks our teeth in a clinic / hospital."],
+ ["A <b>cook</b> works in ...",2,"Cooks prepare meals in a restaurant."],["An <b>engineer</b> works at ...",3,"Engineers design and build things in factories and on construction sites."],
+ ["A <b>journalist</b> / <b>reporter</b> works at ...",4,"They write the news for a newspaper or TV channel."],["A <b>professor</b> works at ...",5,"Professors teach at a university."],
+ ["A <b>lawyer</b> works in ...",6,"Lawyers help people in courts."],["A <b>soldier</b> works in ...",7,"Soldiers protect the country."]],
+ ["an airport","a hospital","a restaurant","a factory","a newspaper","a university","a court","the army"],"Where do they work?");
+W.ingRefleks=el=>ingSecOyun(el,[
+ ["I made this cake by ___.",0,"I → myself"],["The reporter is introducing ___ to the audience. (a woman)",2,"she → herself"],
+ ["Be careful! Don't cut ___ , Ali.",1,"you (singular) → yourself"],["My brother taught ___ to play the guitar.",3,"he → himself"],
+ ["We painted our room ___.",4,"we → ourselves"],["The children can dress ___.",5,"they → themselves"],["The cat is washing ___.",6,"it → itself"]],
+ ["myself","yourself","herself","himself","ourselves","themselves","itself"],"Choose the reflexive pronoun.");
+W.ingGelecek=el=>ingSecOyun(el,[
+ ["“We <b>are moving</b> to a new flat next week.”",0,"A personal plan/arrangement → present continuous."],
+ ["“The plane to London <b>takes off</b> at 9:15 tomorrow.”",1,"Timetable → simple present."],
+ ["“My dad <b>is starting</b> his new job on Monday.”",0,"Arranged plan."],["“The film <b>starts</b> at 8 p.m. tonight.”",1,"Fixed schedule."],
+ ["“The train <b>leaves</b> at 6:30.”",1,"Timetable."],["“I <b>am visiting</b> my grandma this weekend.”",0,"Plan."]],
+ ["Plan (present continuous)","Timetable (simple present)"],"Why is the future expressed like this?");
+
+/* ===== Theme 5 · Life in the Neighbourhood & City ===== */
+W.ingUlasimYol=el=>ingSecOyun(el,[
+ ["I go to school ___ . (walking)",0,"on foot"],["We went to İzmir ___ . (plane)",1,"by plane"],["She travels to work ___ . (underground)",2,"by tube / by underground"],
+ ["They crossed the river ___ . (ship)",3,"by ship"],["He comes ___ . (car)",4,"by car"],["We go downtown ___ . (tram)",5,"by tram"]],
+ ["on foot","by plane","by tube","by ship","by car","by tram"],"How do they travel?");
+W.ingWasWere=el=>ingSecOyun(el,[
+ ["The festival ___ amazing last night.",0,"singular → was"],["The musicians ___ very creative.",1,"plural → were"],["I ___ tired after the concert.",0,"I → was"],
+ ["You ___ at the wedding, weren't you?",1,"you → were"],["We ___ stuck in a traffic jam!",1,"we → were"],["The tram ___ crowded, wasn't it?",0,"singular → was"],
+ ["___ they at the stadium yesterday?",1,"they → Were"],["Why ___ she late? — Because the bus was late.",0,"she → was"]],["was","were"],"Choose was or were.");
+
+/* ===== Theme 6 · Life in the World & Culture ===== */
+W.ingMilliyet=el=>ingSecOyun(el,[
+ ["Germany → nationality?",0,"German (language: German)"],["Spain → nationality?",1,"Spanish (language: Spanish)"],["The Netherlands → nationality?",2,"Dutch (language: Dutch)"],
+ ["Greece → nationality?",3,"Greek (language: Greek)"],["Poland → nationality?",4,"Polish (language: Polish)"],["Sweden → nationality?",5,"Swedish (language: Swedish)"],
+ ["Austria → language?",0,"Austrian people speak German."],["Denmark → nationality?",6,"Danish (language: Danish)"],["Türkiye → nationality?",7,"Turkish (language: Turkish)"]],
+ ["German","Spanish","Dutch","Greek","Polish","Swedish","Danish","Turkish"],"Country → nationality / language");
+W.ingPastEd=el=>{
+  const V=[["visit","visited","+ed"],["cook","cooked","+ed"],["dance","danced","-e → +d"],["taste","tasted","-e → +d"],["study","studied","consonant + y → ied"],["try","tried","consonant + y → ied"],["play","played","vowel + y → +ed"],["stop","stopped","double the consonant"],["plan","planned","double the consonant"],["enjoy","enjoyed","vowel + y → +ed"]];
+  let i=0;
+  el.innerHTML=`<div class="tlcard"><h3 id="peV"></h3><p>Write the simple past form:</p><input id="peI" autocomplete="off" autocapitalize="off" style="font-size:1.1rem;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:min(220px,70vw)"></div><div class="ctrls" style="margin-top:8px"><button class="btn" id="peC">Check</button><button class="btn ghost" id="peN">Next</button></div><div class="say" id="peX" style="margin-top:8px"></div>`;
+  const show=()=>{$("#peV",el).textContent=V[i][0];$("#peI",el).value="";$("#peX",el).textContent="Regular verbs take -ed in the past."};
+  $("#peC",el).onclick=()=>{const ok=$("#peI",el).value.trim().toLowerCase()===V[i][1];$("#peX",el).innerHTML=`${ok?'<span class="pill okp">Correct!</span>':'<span class="pill badp">Answer: '+V[i][1]+'</span>'} Rule: <b>${V[i][2]}</b>`};
+  $("#peN",el).onclick=()=>{i=(i+1)%V.length;show()};show();
+};
+
+/* ===== Theme 7 · Life in Nature & Global Problems ===== */
+W.ingDuzensiz=el=>{
+  const V=[["go","went"],["see","saw"],["eat","ate"],["make","made"],["take","took"],["swim","swam"],["ride","rode"],["run","ran"],["catch","caught"],["build","built"],["throw","threw"],["buy","bought"]];
+  let i=0,p=0,sor=[];
+  el.innerHTML=`<div class="tlcard"><p>Find the simple past of:</p><h3 id="idV"></h3></div><div class="ctrls" id="idO" style="margin-top:8px"></div><div class="readout" style="margin-top:8px"><span class="pill accp" id="idP">Score: 0</span></div><div class="say" id="idX" style="margin-top:8px"></div>`;
+  function show(){const v=V[i],yan=V.filter((_,k)=>k!==i).sort(()=>Math.random()-.5).slice(0,2).map(x=>x[1]);const sec=[v[1],v[0]+"ed",...yan].sort(()=>Math.random()-.5);
+    $("#idV",el).textContent=v[0];$("#idO",el).innerHTML=sec.map(s=>`<button class="btn ghost" data-s="${s}">${s}</button>`).join("");$("#idX",el).textContent="Irregular verbs do not take -ed!";
+    $$("#idO button",el).forEach(b=>b.onclick=()=>{const ok=b.dataset.s===v[1];if(ok)p++;$("#idP",el).textContent="Score: "+p;$("#idX",el).innerHTML=`${ok?"✓ Correct":"✗ "+v[0]+" → <b>"+v[1]+"</b>"}`;i=(i+1)%V.length;setTimeout(show,900)})}
+  show();
+};
+W.ingMustTag=el=>ingSecOyun(el,[
+ ["You ___ throw rubbish into the sea. (rule: forbidden)",1,"mustn't = yasak"],["We ___ recycle plastic bottles. (necessary)",0,"must / have to = gerekli"],
+ ["She ___ wear a helmet when she cycles. (rule)",2,"he/she/it → has to"],["You ___ pick flowers in the national park.",1,"Forbidden → mustn't."],
+ ["They ___ save water in summer.",0,"Necessity."],["He ___ take his rubbish back home after camping.",2,"has to"]],
+ ["must / have to","mustn't","has to"],"Choose the correct form.");
+
+/* ===== Theme 8 · Life in the Universe & Future ===== */
+W.ingGezegen=el=>{
+  const P=[["Mercury","the closest planet to the Sun","#9c9c9c",5],["Venus","the hottest planet","#e3b55a",8],["Earth","our planet, it has water and life","#3a8ee6",8],["Mars","the red planet","#d2553a",6],["Jupiter","the largest planet","#d9a066",17],["Saturn","it has beautiful rings","#e8cf8a",15],["Uranus","it rotates on its side","#8fe0e6",11],["Neptune","the farthest planet from the Sun","#3f62e0",11]];
+  let k=2;
+  el.innerHTML=`<div class="svgbox"><svg viewBox="0 0 360 90" id="gzS" role="img" aria-label="Planets"></svg></div><div class="tlcard" id="gzC" style="margin-top:8px"></div>`;
+  function draw(){let s=`<rect width="360" height="90" fill="#0c1228"/><path d="M0 5A40 40 0 0 1 0 85z" fill="#ffd84a"/>`;P.forEach((p,i)=>{const x=34+i*41;s+=`<g data-i="${i}" style="cursor:pointer"><circle cx="${x}" cy="45" r="${p[3]}" fill="${p[2]}" stroke="${i===k?"#fff":"none"}" stroke-width="2"/>${i===5?`<ellipse cx="${x}" cy="45" rx="${p[3]+7}" ry="4" fill="none" stroke="#e8cf8a"/>`:""}</g>`});
+    $("#gzS",el).innerHTML=s;$$("#gzS g",el).forEach(g=>g.onclick=()=>{k=+g.dataset.i;draw()});
+    $("#gzC",el).innerHTML=`<h3>${P[k][0]}</h3><p>${P[k][0]} is ${P[k][1]}.</p><p class="say">${k===0?"It is <b>closer</b> to the Sun than Venus.":k===4?"It is <b>larger</b> than all the other planets.":k===7?"It is <b>farther</b> from the Sun than Uranus.":"Tap another planet and compare!"}</p>`}
+  draw();
+};
+W.ingGoingWill=el=>ingSecOyun(el,[
+ ["Look at those black clouds! It ___ rain.",0,"Evidence now → be going to."],["I think people ___ live on Mars one day.",1,"Prediction/opinion → will."],
+ ["We ___ visit the planetarium next Saturday. We have got the tickets.",0,"Plan → be going to."],["In the future, robots ___ do the housework.",1,"Prediction → will."],
+ ["It will be stormy tomorrow, ___ it?",2,"will → won't (question tag)."],["You are going to watch the meteor shower, ___ you?",3,"are going to → aren't you?"]],
+ ["be going to","will","won't","aren't"],"Choose the correct future form.");

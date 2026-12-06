@@ -1,0 +1,76 @@
+/* İngilizce 6 · 8. Tema: Life in the Universe & Future · Hazırlayan: Mehmet Karadeniz, 2026-2027 */
+tema("ing",{
+id:"t8",no:"8. Tema · 10 ders saati",ad:"Life in the Universe & Future",ozet:"Gezegenler ve bir gezegen olarak Dünya, aşırı hava olayları, gelecekte yaşam; be going to, will ile tahmin, gelecek zamanla question tags",
+pdf:"pdf/ing-tema8.pdf",pdfAd:"Ingilizce6_Tema8_Universe_Future_Ders_Notu.pdf",pdfSayfa:1,
+ic:'<svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="10" fill="var(--amber)"/><ellipse cx="24" cy="24" rx="21" ry="7" fill="none" stroke="var(--d-ing)" stroke-width="2.6" transform="rotate(-20 24 24)"/><circle cx="40" cy="8" r="2" fill="var(--ink)"/><circle cx="8" cy="40" r="2" fill="var(--ink)"/></svg>',
+konu:[
+{id:"ing8a",nav:"Planets",html:`
+<div class="eyebrow">Bölüm 1 · V1 · Planets and the Earth as a planet</div><h2>We need to take care of our green planet!</h2>
+<div class="widget"><div class="wh">Etkileşimli · The Solar System</div><div class="wb" data-w="ingGezegen"></div></div>
+<div class="cards4">
+<div class="mini"><h4>Space words</h4><p>the Sun · the Moon · orbit · atmosphere · light · land · nature</p></div>
+<div class="mini"><h4>Adjectives</h4><p>close · far · bright · large · freezing · visible · alive</p></div></div>
+<div class="box know"><span class="bt">Order</span><p><b>M</b>ercury, <b>V</b>enus, <b>E</b>arth, <b>M</b>ars, <b>J</b>upiter, <b>S</b>aturn, <b>U</b>ranus, <b>N</b>eptune. “Jupiter is <b>larger</b> than Earth.” “Neptune is the <b>farthest</b> planet from the Sun.”</p></div>`},
+{id:"ing8b",nav:"Extreme weather",html:`
+<div class="eyebrow">Bölüm 2 · Extreme weather conditions</div><h2>It's extremely stormy!</h2>
+<div class="tbl"><table><tr><th>Word</th><th>Türkçe</th><th>Word</th><th>Türkçe</th></tr>
+<tr><td>storm · thunderstorm</td><td>fırtına · gök gürültülü fırtına</td><td>thunder · lightning</td><td>gök gürültüsü · şimşek</td></tr>
+<tr><td>flood</td><td>sel</td><td>drought</td><td>kuraklık</td></tr>
+<tr><td>tornado · hurricane</td><td>hortum · kasırga</td><td>blizzard</td><td>tipi, kar fırtınası</td></tr></table></div>
+<h2>be going to · will</h2>
+<div class="tbl"><table><tr><th>Form</th><th>Use</th><th>Example</th></tr>
+<tr><td><b>be going to</b></td><td>Plan / şimdiki kanıta dayalı tahmin</td><td>Look at the clouds! It <b>is going to</b> rain.</td></tr>
+<tr><td><b>will</b></td><td>Fikir, tahmin, gelecek hakkında görüş</td><td>I think robots <b>will</b> drive cars.</td></tr></table></div>
+<div class="widget"><div class="wh">Etkileşimli · going to or will?</div><div class="wb" data-w="ingGoingWill"></div></div>`},
+{id:"ing8c",nav:"Life in the future",html:`
+<div class="eyebrow">Bölüm 3 · Life on Earth in the future</div><h2>Tomorrow's world will be different!</h2>
+<div class="cards4">
+<div class="mini"><h4>Nouns</h4><p>technology · development · population · source · possibility · knowledge · peace · goal · expert · factory</p></div>
+<div class="mini"><h4>Verbs</h4><p>invent · predict · expect · hope · suppose · exist · run out (of)</p></div></div>
+<div class="tbl"><table><tr><th>Statement</th><th>Tag</th></tr><tr><td>Robots will help us,</td><td><b>won't they?</b></td></tr><tr><td>We are going to visit Mars,</td><td><b>aren't we?</b></td></tr><tr><td>It won't rain,</td><td><b>will it?</b></td></tr></table></div>
+<div class="box life"><span class="bt">Model text</span><p>In 2050, cities <b>will</b> be greener. People <b>will</b> use flying cars and solar energy. We <b>won't</b> run out of clean water because experts <b>will</b> invent new sources. “Is there a bright future ahead with new technologies?” I hope so!</p></div>
+<div class="box myth"><span class="bt">Common mistake</span><p>✗ “It will to rain.” ✓ “It <b>will rain</b>.” · ✗ “I going to visit.” ✓ “I <b>am going to</b> visit.”</p></div>`}
+],
+q:{
+det:[
+{title:"Red neighbour",story:"This planet is next to Earth. It looks red and it is smaller than Earth.",clues:["red","next to Earth"],q:"Which planet is it?",o:["Mars","Venus","Jupiter","Neptune"],a:0,ex:"The red planet."},
+{title:"Black clouds",story:"Ece looks at the sky. There are big black clouds and lightning.",clues:["evidence now"],q:"What does Ece say?",o:["“It's going to rain.”","“It rained last week.”","“It rains every day.”","“It didn't rain.”"],a:0,ex:"Evidence → be going to."},
+{title:"No water",story:"In a hot summer, there was no rain for months. Farmers couldn't grow anything.",clues:["no rain for months"],q:"What is this extreme weather?",o:["drought","flood","blizzard","hurricane"],a:0,ex:"drought = kuraklık"},
+{title:"Future city",story:"Can: “I think people will live in eco-cities. Cars will fly.”",clues:["I think","will"],q:"What is Can doing?",o:["Making predictions","Talking about the past","Giving directions","Describing a timetable"],a:0,ex:"will → prediction"}
+],
+dy:[
+{q:"Jupiter is the largest planet.",a:0,ex:"Correct."},{q:"Mercury is the farthest planet from the Sun.",a:1,ex:"Mercury is the closest."},{q:"“Flood” means “sel”.",a:0,ex:"Correct."},
+{q:"“It will rains tomorrow.” is correct.",a:1,ex:"will + base verb: will rain"},{q:"“Blizzard” is a snowstorm.",a:0,ex:"Correct."},{q:"“Robots will help us, won't they?” is correct.",a:0,ex:"Correct tag."},
+{q:"“Run out of” means “tükenmek / bitmek”.",a:0,ex:"Correct."},{q:"Saturn has got beautiful rings.",a:0,ex:"Correct."}
+],
+test:[
+{q:"Which planet is the hottest?",o:["Venus","Mars","Neptune","Uranus"],a:0,ex:"Venus"},
+{q:"Which planet is our home?",o:["Earth","Mars","Saturn","Mercury"],a:0,ex:"Earth"},
+{q:"A very strong storm with wind and rain over the sea is a ___.",o:["hurricane","drought","blizzard","flood"],a:0,ex:"hurricane = kasırga"},
+{q:"Look! The river is too high. It ___ flood the village.",o:["is going to","will to","goes","went"],a:0,ex:"Evidence → going to"},
+{q:"I think people ___ live on the Moon one day.",o:["will","are going","went","is going to"],a:0,ex:"Opinion → will"},
+{q:"We ___ visit the observatory next week. We have got tickets.",o:["are going to","will to","going","goes to"],a:0,ex:"Plan → are going to"},
+{q:"It will be sunny, ___?",o:["won't it","will it","isn't it","doesn't it"],a:0,ex:"will → won't it?"},
+{q:"They are going to build a space station, ___?",o:["aren't they","won't they","are they","don't they"],a:0,ex:"are → aren't they?"},
+{q:"Scientists ___ new technologies.",o:["invent","exist","run out","freezing"],a:0,ex:"invent = icat etmek"},
+{q:"“We need to take care of our green planet!” is about:",o:["protecting the Earth","going to Mars","the weather today","a timetable"],a:0,ex:"Dünyamızı korumak"}
+],
+match:[
+{title:"Weather",p:[["thunder","gök gürültüsü"],["lightning","şimşek"],["tornado","hortum"],["drought","kuraklık"],["blizzard","tipi"]]},
+{title:"Planets",p:[["Mercury","closest to the Sun"],["Jupiter","the largest planet"],["Saturn","it has rings"],["Mars","the red planet"],["Neptune","farthest from the Sun"]]}
+],
+fill:{items:[
+{t:"Look at the dark clouds! It's ___ to rain.",a:"going"},{t:"In the future, robots ___ do the housework.",a:"will"},{t:"It will be cold, ___ it?",a:"won't"},
+{t:"The Earth goes around the Sun in an ___.",a:"orbit"},{t:"The red planet is ___.",a:"Mars"},{t:"There was no rain for months. It was a ___.",a:"drought"}
+],extra:["flood","Venus","will't","goes"]},
+sira:[
+{title:"Order the planets from the Sun.",i:["Mercury","Venus","Earth","Mars","Jupiter","Saturn","Uranus","Neptune"]},
+{title:"Make a prediction.",i:["I","think","people","will","live","on","Mars."]}
+],
+klasik:[
+{q:"Write 3 predictions about life in 2050 (will / won't).",s:"In 2050 people will use flying cars. Schools will be online. We won't use plastic bags.",p:[{t:"will",k:["will "]},{t:"won't",k:["won't"]},{t:"Future topic",k:["2050","robot","car","city","school","technology"]}]},
+{q:"Write your plans for next weekend with “be going to” (2 sentences).",s:"I am going to visit my grandparents. We are going to watch the stars.",p:[{t:"am/is/are",k:["am going","is going","are going"]},{t:"to + verb",k:["going to"]},{t:"Time",k:["next","weekend","tomorrow"]}]},
+{q:"Describe your favourite planet (2 sentences).",s:"My favourite planet is Saturn. It has got beautiful rings and it is far from the Sun.",p:[{t:"Planet",k:["Mercury","Venus","Earth","Mars","Jupiter","Saturn","Uranus","Neptune"]},{t:"Description",k:["large","red","rings","hot","far","close"]},{t:"Comparison/feature",k:["than","has got","is"]}]}
+]
+}
+});

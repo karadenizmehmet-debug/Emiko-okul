@@ -176,6 +176,196 @@
    ],
    "ipucu": "Saç tarifinde sıra: **uzunluk → şekil → renk** (long curly black hair).",
    "ezber": "**Whose = kimin, who's = who is.**"
+  },
+  {
+   "id": "t4",
+   "no": "4. Tema",
+   "ad": "Family Life",
+   "ikon": "ev",
+   "hap": [
+    "Jobs: **author, dentist, engineer, journalist, lawyer, pilot, professor, soldier, designer**.",
+    "**cook** = aşçı, **cooker** = ocak. employer = işveren, employee = çalışan.",
+    "Home: upstairs, downstairs, roof, curtain, drawer, mirror, pillow, refrigerator, sink.",
+    "Plan → **present continuous**: We are moving next week.",
+    "Timetable → **simple present**: The plane takes off at 9:15.",
+    "Reflexive: myself, himself, herself, ourselves, **themselves**. when = -dığında, while = -ken."
+   ],
+   "tablo": {
+    "b": "Future",
+    "h": [
+     "",
+     "Form",
+     "Example"
+    ],
+    "s": [
+     [
+      "Plan",
+      "am/is/are + -ing",
+      "I'm visiting Grandma."
+     ],
+     [
+      "Timetable",
+      "simple present",
+      "The bus leaves at 7."
+     ]
+    ]
+   },
+   "tuzak": [
+    [
+     "She taught himself.",
+     "She taught herself."
+    ],
+    [
+     "I am liking it.",
+     "I like it."
+    ]
+   ],
+   "ipucu": "Saat/tarife varsa **simple present**, kişisel plan varsa **-ing**.",
+   "ezber": "**Make yourself at home!**"
+  },
+  {
+   "id": "t5",
+   "no": "5. Tema",
+   "ad": "Neighbourhood & City",
+   "ikon": "otobus",
+   "hap": [
+    "I/he/she/it **was** · you/we/they **were**. Tag: was → **wasn't it?**",
+    "**When** → time, **Why** → reason (Because...).",
+    "Festival: audience, musician, perform, celebrate, organise, **raise money**.",
+    "Transport: tram, tube, lorry, van, ship; **on foot**, **by** bus/car.",
+    "like/love/enjoy + **-ing**; want/plan/decide + **to**.",
+    "Prepositions: next to, across, through, along; on Saturday, in July, at 7."
+   ],
+   "tablo": {
+    "b": "was/were",
+    "h": [
+     "",
+     "+",
+     "tag"
+    ],
+    "s": [
+     [
+      "It",
+      "was",
+      "wasn't it?"
+     ],
+     [
+      "They",
+      "were",
+      "weren't they?"
+     ]
+    ]
+   },
+   "tuzak": [
+    [
+     "by foot",
+     "on foot"
+    ],
+    [
+     "They was",
+     "They were"
+    ]
+   ],
+   "ipucu": "Tag sorusunda **olumlu → olumsuz** tag.",
+   "ezber": "**We were stuck in a traffic jam!**"
+  },
+  {
+   "id": "t6",
+   "no": "6. Tema",
+   "ad": "World & Culture",
+   "ikon": "dunya",
+   "hap": [
+    "Germany → German · Austria → **Austrian, German** · Netherlands → **Dutch** · Belgium → Belgian.",
+    "Greece → Greek · Poland → Polish · Denmark → **Danish** · Sweden → Swedish.",
+    "Meal: **appetiser → main course → dessert**; spicy, sour, crispy, crunchy.",
+    "Simple past regular: visited, danced, **studied**, played, **stopped**.",
+    "Did you visit...? (did + **base verb**)",
+    "Tag: You tasted it, **didn't you?** · They didn't come, **did they?**"
+   ],
+   "tuzak": [
+    [
+     "Did you visited?",
+     "Did you visit?"
+    ],
+    [
+     "studyed",
+     "studied"
+    ]
+   ],
+   "ipucu": "Fiil sessiz + y ile bitiyorsa **-ied**.",
+   "ezber": "**I had culture shock!**"
+  },
+  {
+   "id": "t7",
+   "no": "7. Tema",
+   "ad": "Nature & Global Problems",
+   "ikon": "yaprak",
+   "hap": [
+    "Irregular: go → **went**, see → **saw**, swim → swam, catch → **caught**, take → took, build → built.",
+    "Nature: hiking, camping, rafting, climbing, sailing; pick flowers, plant trees.",
+    "Problems: pollution, rubbish, smoke · Solutions: **recycle, reduce, reusable, protect**.",
+    "**must / have to** = gereklilik; he/she → **has to**; **mustn't** = yasak.",
+    "little · **less** · least: use less plastic.",
+    "Tag: You went camping, **didn't you?**"
+   ],
+   "tuzak": [
+    [
+     "goed",
+     "went"
+    ],
+    [
+     "She have to",
+     "She has to"
+    ]
+   ],
+   "ipucu": "✗ işaretli kural → **mustn't**.",
+   "ezber": "**My dad has green fingers!**"
+  },
+  {
+   "id": "t8",
+   "no": "8. Tema",
+   "ad": "Universe & Future",
+   "ikon": "gezegen",
+   "hap": [
+    "Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.",
+    "Mercury **closest**, Venus **hottest**, Jupiter **largest**, Saturn **rings**, Neptune **farthest**.",
+    "Weather: flood (sel), **drought** (kuraklık), tornado, hurricane, blizzard, lightning.",
+    "**be going to**: plan, evidence (Look! It's going to rain).",
+    "**will**: prediction, opinion (I think robots will...).",
+    "Tags: It will rain, **won't it?** · We're going to..., **aren't we?**"
+   ],
+   "tablo": {
+    "b": "Future",
+    "h": [
+     "",
+     "Use",
+     "Example"
+    ],
+    "s": [
+     [
+      "going to",
+      "plan / evidence",
+      "It's going to rain."
+     ],
+     [
+      "will",
+      "prediction",
+      "People will fly."
+     ]
+    ]
+   },
+   "tuzak": [
+    [
+     "It will rains.",
+     "It will rain."
+    ],
+    [
+     "I going to visit.",
+     "I am going to visit."
+    ]
+   ],
+   "ipucu": "Kanıt varsa **going to**, “I think” varsa **will**.",
+   "ezber": "**Take care of our green planet!**"
   }
  ]
 }
