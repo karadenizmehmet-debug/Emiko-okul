@@ -6,8 +6,8 @@ konu:[
 {id:"t3s1",nav:"Eşeyli ve Eşeysiz Üreme",html:`
 <div class="eyebrow">1. Bölüm · Bitki ve hayvanlarda üreme, büyüme ve gelişme</div>
 <h2>Canlılar neden ürer?</h2>
-<div class="vidkutu"><div class="vh">🎬 Video · Eşeyli üreme ve döllenme <span>2 dk 22 sn</span></div><video controls playsinline preload="none" poster="video/eseyli-ureme.jpg" src="video/eseyli-ureme.mp4"></video></div>
-<div class="vidkutu"><div class="vh">🎬 Video · Eşeysiz üremenin 4 yolu <span>2 dk 4 sn</span></div><video controls playsinline preload="none" poster="video/eseysiz-ureme.jpg" src="video/eseysiz-ureme.mp4"></video></div>
+<div class="vidkutu"><div class="vh">🎬 Video · Eşeyli üreme ve döllenme <span>1 dk 57 sn</span></div><video controls playsinline preload="none" poster="video/eseyli-ureme.jpg?s=2" src="video/eseyli-ureme.mp4?s=2"></video></div>
+<div class="vidkutu"><div class="vh">🎬 Video · Eşeysiz üremenin 4 yolu <span>1 dk 45 sn</span></div><video controls playsinline preload="none" poster="video/eseysiz-ureme.jpg?s=2" src="video/eseysiz-ureme.mp4?s=2"></video></div>
 <p>Bütün canlılar bir gün ölür. Bir canlı türünün yeryüzünden silinmemesi için kendine benzer yeni bireyler oluşturması gerekir. Canlıların kendine benzer yeni bireyler meydana getirmesine <span class="hl">üreme</span> denir. Üreme, <b>neslin devamını</b> sağlar.</p>
 <p>Canlılar iki farklı yolla ürer: <b>eşeyli üreme</b> ve <b>eşeysiz üreme</b>.</p>
 <div class="cards4">
@@ -32,7 +32,7 @@ konu:[
 {id:"t3s2",nav:"Bitkilerde Üreme",html:`
 <div class="eyebrow">Bölüm 2 · Bitkiler</div>
 <h2>Çiçekli ve çiçeksiz bitkiler</h2>
-<div class="vidkutu"><div class="vh">🎬 Video · Çiçekten meyveye: tozlaşma ve döllenme <span>1 dk 47 sn</span></div><video controls playsinline preload="none" poster="video/bitki-ureme.jpg" src="video/bitki-ureme.mp4"></video></div>
+<div class="vidkutu"><div class="vh">🎬 Video · Çiçekten meyveye: tozlaşma ve döllenme <span>1 dk 36 sn</span></div><video controls playsinline preload="none" poster="video/bitki-ureme.jpg?s=2" src="video/bitki-ureme.mp4?s=2"></video></div>
 <p>Bitkileri ürettikleri yapıya göre iki gruba ayırırız:</p>
 <div class="cards4">
  <div class="mini"><h4>Çiçekli bitkiler</h4><p>Çiçek, meyve ve tohum oluşturur. <b>Tohumla</b> çoğalır. Elma, kiraz, ayçiçeği, buğday, gül, çam.</p></div>
@@ -130,7 +130,7 @@ konu:[
 {id:"t3s6",nav:"Sinir Sistemi",html:`
 <div class="eyebrow">2. Bölüm · Denetleyici ve düzenleyici sistemler</div>
 <h2>Vücudun yönetim merkezi: sinir sistemi</h2>
-<div class="vidkutu"><div class="vh">🎬 Video · Sinir sistemi ve refleks <span>1 dk 37 sn</span></div><video controls playsinline preload="none" poster="video/sinir-refleks.jpg" src="video/sinir-refleks.mp4"></video></div>
+<div class="vidkutu"><div class="vh">🎬 Video · Sinir sistemi ve refleks <span>1 dk 24 sn</span></div><video controls playsinline preload="none" poster="video/sinir-refleks.jpg?s=2" src="video/sinir-refleks.mp4?s=2"></video></div>
 <p>Vücudumuzdaki bütün sistemlerin <b>uyum içinde</b> çalışmasını sağlayan sistemlere <span class="hl">denetleyici ve düzenleyici sistemler</span> denir. Bunlar <b>sinir sistemi</b> ve <b>iç salgı (endokrin) sistemidir</b>.</p>
 <p>Sinir sistemi; çevremizi algılamamızı, düşünmemizi, hareket etmemizi sağlar. İki kısımdan oluşur:</p>
 <div class="cards4">

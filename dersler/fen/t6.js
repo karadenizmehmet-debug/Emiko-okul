@@ -41,7 +41,7 @@ konu:[
 {id:"t6s3",nav:"Direnç",html:`
 <div class="eyebrow">3. Bölüm · Akıma karşı koyan zorluk (FB.6.6.3)</div>
 <h2>Direnç nedir?</h2>
-<div class="vidkutu"><div class="vh">🎬 Video · Direnç neye bağlı? <span>1 dk 41 sn</span></div><video controls playsinline preload="none" poster="video/direnc.jpg" src="video/direnc.mp4"></video></div>
+<div class="vidkutu"><div class="vh">🎬 Video · Direnç neye bağlı? <span>1 dk 31 sn</span></div><video controls playsinline preload="none" poster="video/direnc.jpg?s=2" src="video/direnc.mp4?s=2"></video></div>
 <p>Kalabalık bir koridordan geçmek, boş ve geniş bir koridordan geçmekten zordur. Elektrik akımı da maddelerin içinden geçerken bir zorlukla karşılaşır. Maddenin elektrik akımına karşı gösterdiği bu zorluğa <span class="hl">direnç</span> denir.</p>
 <div class="rule">Direnç büyüdükçe devreden geçen akım azalır, ampul <b>sönükleşir</b>.</div>
 <div class="widget"><div class="wh">Etkileşimli · Direnç laboratuvarı</div><div class="wb" data-w="direncLab"></div></div>

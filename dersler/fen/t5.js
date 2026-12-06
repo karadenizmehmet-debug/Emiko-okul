@@ -47,7 +47,7 @@ konu:[
 {id:"t5s3",nav:"Yoğunluk",html:`
 <div class="eyebrow">3. Bölüm · Kütle ve hacim ilişkisi (FB.6.5.3 · FB.6.5.4)</div>
 <h2>Bir kilo pamuk mu ağır, bir kilo demir mi?</h2>
-<div class="vidkutu"><div class="vh">🎬 Video · Yoğunluk ve buzun yüzmesi <span>2 dk 24 sn</span></div><video controls playsinline preload="none" poster="video/yogunluk.jpg" src="video/yogunluk.mp4"></video></div>
+<div class="vidkutu"><div class="vh">🎬 Video · Yoğunluk ve buzun yüzmesi <span>2 dk 8 sn</span></div><video controls playsinline preload="none" poster="video/yogunluk.jpg?s=2" src="video/yogunluk.mp4?s=2"></video></div>
 <p>İkisi de 1 kg, kütleleri <b>eşit</b>! Ama 1 kg pamuk koca bir çuval doldurur, 1 kg demir avucuna sığar. Fark <b>hacimde</b>dir. Birim hacimdeki madde miktarına <span class="hl">yoğunluk</span> denir.</p>
 <div class="rule">Yoğunluk = Kütle ÷ Hacim &nbsp;&nbsp; <b>d = m / V</b> &nbsp;&nbsp; birimi: <b>g/cm³</b> (veya g/mL)</div>
 <div class="cards4">

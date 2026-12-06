@@ -40,7 +40,7 @@ konu:[
 {id:"m7s3",nav:"Çember ve π",html:`
 <div class="eyebrow">Bölüm 3 · Çemberin uzunluğu (MAT.6.4.4 · MAT.6.4.5)</div>
 <h2>Çemberin elemanları</h2>
-<div class="vidkutu"><div class="vh">🎬 Video · π sayısı nereden çıkıyor? <span>1 dk 58 sn</span></div><video controls playsinline preload="none" poster="video/pi.jpg" src="video/pi.mp4"></video></div>
+<div class="vidkutu"><div class="vh">🎬 Video · π sayısı nereden çıkıyor? <span>1 dk 32 sn</span></div><video controls playsinline preload="none" poster="video/pi.jpg?s=2" src="video/pi.mp4?s=2"></video></div>
 <div class="cards4">
  <div class="mini"><h4>Merkez (O)</h4><p>Çember üzerindeki bütün noktalara <b>eşit uzaklıktaki</b> nokta.</p></div>
  <div class="mini"><h4>Yarıçap (r)</h4><p>Merkezi çember üzerindeki bir noktaya birleştiren doğru parçası.</p></div>

@@ -38,7 +38,7 @@ konu:[
 {id:"m5s3",nav:"Örüntüler",html:`
 <div class="eyebrow">Bölüm 3 · Kuralı bul (MAT.6.2.2)</div>
 <h2>Sayı örüntülerinin kuralı</h2>
-<div class="vidkutu"><div class="vh">🎬 Video · Örüntünün kuralını bulmak <span>2 dk 2 sn</span></div><video controls playsinline preload="none" poster="video/oruntu.jpg" src="video/oruntu.mp4"></video></div>
+<div class="vidkutu"><div class="vh">🎬 Video · Örüntünün kuralını bulmak <span>1 dk 33 sn</span></div><video controls playsinline preload="none" poster="video/oruntu.jpg?s=2" src="video/oruntu.mp4?s=2"></video></div>
 <p>Belirli bir kurala göre devam eden sayı ya da şekil dizisine <span class="hl">örüntü</span> denir. Örüntüdeki her elemana <b>terim</b>, kaçıncı terim olduğuna <b>adım (n)</b> denir.</p>
 <div class="tbl"><table><tr><th>n</th><td>1</td><td>2</td><td>3</td><td>4</td><td>…</td><td>n</td></tr>
 <tr><th>Terim</th><td>5</td><td>8</td><td>11</td><td>14</td><td>…</td><td><b>3n + 2</b></td></tr></table></div>
