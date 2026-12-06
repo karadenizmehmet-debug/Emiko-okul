@@ -213,6 +213,164 @@
    ],
    "ipucu": "Bir sonucun olasılığını biliyorsan diğeri 1'den çıkarılarak bulunur.",
    "ezber": "**Olasılık = istenen ÷ toplam deneme.**"
+  },
+  {
+   "id": "t5",
+   "no": "2. Tema",
+   "ad": "Cebirsel Düşünme",
+   "ikon": "cebir",
+   "hap": [
+    "**Değişken:** harfle gösterilen, değeri değişen nicelik. 4·a = **4a**.",
+    "3x + 5 → terimler **3x** ve **5**; katsayı **3**; sabit terim **5**. x'in katsayısı **1**.",
+    "“3 katının 2 fazlası” = **3x + 2**; “2 fazlasının 3 katı” = **3(x + 2)**.",
+    "Değer bulma: harfin yerine sayıyı yaz, işlem önceliğiyle hesapla.",
+    "Örüntü kuralı: **fark = n'nin katsayısı**, ilk terimle düzelt. 5, 8, 11 → **3n + 2**.",
+    "**Algoritma:** sıralı adımlar. Al → ×2 → +5 = 2x + 5. Tersine çöz: geri git."
+   ],
+   "tablo": {
+    "b": "Örüntü",
+    "h": [
+     "",
+     "Kural",
+     "20. terim"
+    ],
+    "s": [
+     [
+      "5, 8, 11",
+      "3n + 2",
+      "62"
+     ],
+     [
+      "2, 5, 8",
+      "3n − 1",
+      "59"
+     ],
+     [
+      "4, 8, 12",
+      "4n",
+      "80"
+     ]
+    ]
+   },
+   "tuzak": [
+    [
+     "5m − 2'nin sabit terimi 2.",
+     "İşaretiyle: −2."
+    ],
+    [
+     "Fark 3 ise kural n + 3.",
+     "Kural 3n + …"
+    ]
+   ],
+   "ipucu": "Cümlede **en son söylenen işlem** en son yapılır; parantez ona göre konur.",
+   "ezber": "**Fark katsayı olur.**"
+  },
+  {
+   "id": "t6",
+   "no": "3. Tema",
+   "ad": "Geometrik Şekiller",
+   "ikon": "ucgen",
+   "hap": [
+    "Paraleller + kesen: 8 açı, **iki ölçü**. Dar açılar eşit, geniş açılar eşit.",
+    "**Yöndeş, iç ters, dış ters, ters** açılar eşit; yan yana açılar **180°**.",
+    "Üçgen iç açılar **180°**, dış açılar **360°**.",
+    "**Dış açı** = komşu olmayan iki iç açının toplamı.",
+    "Dörtgen iç açılar **360°**. Paralelkenarda karşı açılar eş, ardışıklar 180°.",
+    "Köşegen: eşkenar dörtgende **dik**, dikdörtgende **eş**, karede ikisi de."
+   ],
+   "tablo": {
+    "b": "Köşegenler",
+    "h": [
+     "",
+     "Eş",
+     "Dik"
+    ],
+    "s": [
+     [
+      "Paralelkenar",
+      "–",
+      "–"
+     ],
+     [
+      "Eşkenar dörtgen",
+      "–",
+      "✓"
+     ],
+     [
+      "Dikdörtgen",
+      "✓",
+      "–"
+     ],
+     [
+      "Kare",
+      "✓",
+      "✓"
+     ]
+    ]
+   },
+   "tuzak": [
+    [
+     "Her dikdörtgen karedir.",
+     "Her kare dikdörtgendir."
+    ],
+    [
+     "Büyük üçgende toplam fazladır.",
+     "Hep 180°."
+    ]
+   ],
+   "ipucu": "Kesen sorusunda bir açıyı bul; **ya ona eşittir ya 180'e tamamlar**.",
+   "ezber": "**Üçgen 180, dörtgen 360, dış açılar 360.**"
+  },
+  {
+   "id": "t7",
+   "no": "4. Tema",
+   "ad": "Geometrik Nicelikler",
+   "ikon": "cember",
+   "hap": [
+    "Alan birimleri **100'er** büyür: m² → dm² → cm² → mm² (×100).",
+    "**1 m² = 10 000 cm²**, **1 km² = 1 000 000 m²**.",
+    "Paralelkenar = **taban × yükseklik**; üçgen = **taban × yükseklik ÷ 2**.",
+    "Yükseklik tabana **dik** uzaklıktır, eğik kenar değil.",
+    "**π = çevre ÷ çap ≈ 3,14**. Çemberin uzunluğu **2πr**.",
+    "Yay = çevre × **merkez açı ÷ 360** (90° → 1/4)."
+   ],
+   "tablo": {
+    "b": "Merkez açı",
+    "h": [
+     "",
+     "Kesir",
+     "r=10, π=3"
+    ],
+    "s": [
+     [
+      "180°",
+      "1/2",
+      "30 cm"
+     ],
+     [
+      "90°",
+      "1/4",
+      "15 cm"
+     ],
+     [
+      "60°",
+      "1/6",
+      "10 cm"
+     ]
+    ]
+   },
+   "tuzak": [
+    [
+     "1 m² = 100 cm².",
+     "1 m² = 10 000 cm²."
+    ],
+    [
+     "π = çap ÷ çevre.",
+     "π = çevre ÷ çap."
+    ]
+   ],
+   "ipucu": "Tekerlek sorusu: **1 tur = 1 çevre** yol.",
+   "ezber": "**Alan yüzerli, çevre 2πr, yay açı/360.**"
   }
  ]
 }

@@ -360,3 +360,182 @@ W.yuzdeIzgara=el=>{
   $("#yzB",el).oninput=e=>{const v=+e.target.value;if(v>0){b=v;draw()}};
   draw();
 };
+
+/* ===== 2. Tema · Cebirsel düşünme ===== */
+W.cebirMakine=el=>{
+  const OP={c2:["2 ile çarp",x=>2*x,e=>`2${e.par}`],c3:["3 ile çarp",x=>3*x,e=>`3${e.par}`],a5:["5 ekle",x=>x+5,e=>`${e.s} + 5`],e1:["1 çıkar",x=>x-1,e=>`${e.s} − 1`],b2:["2'ye böl",x=>x/2,e=>`(${e.s}) / 2`]};
+  let adim=["c2","a5"];
+  el.innerHTML=`<div class="ctrls"><span>Makineye işlem ekle:</span>${Object.keys(OP).map(k=>`<button class="btn ghost" data-o="${k}">${OP[k][0]}</button>`).join("")}<button class="btn ghost" id="cmR">Temizle</button></div>
+  <div class="ctrls" style="margin-top:8px"><label for="cmX">Girdi (x) <input type="range" id="cmX" min="0" max="10" value="3"><span class="pill" id="cmXv"></span></label></div>
+  <div class="svgbox" style="margin-top:10px"><svg viewBox="0 0 360 120" id="cmS" role="img" aria-label="Sayı makinesi"></svg></div>
+  <div class="readout" style="margin-top:8px"><span class="pill accp" id="cmE"></span><span class="pill" id="cmY"></span></div><div class="tbl" id="cmT" style="margin-top:8px"></div>`;
+  function hesap(x){return adim.reduce((v,k)=>OP[k][1](v),x)}
+  function draw(){
+    const x=+$("#cmX",el).value;$("#cmXv",el).textContent=x;
+    let ex="x";adim.forEach(k=>{const kar=/[+−]/.test(ex);if(k==="c2"||k==="c3"){const c=k==="c2"?2:3;ex=kar?`${c}·(${ex})`:ex==="x"?`${c}x`:`${c}·${ex}`}else if(k==="a5")ex=`${ex} + 5`;else if(k==="e1")ex=`${ex} − 1`;else ex=`(${ex}) ÷ 2`});
+    $("#cmE",el).textContent="Cebirsel ifade: "+ex;const y=hesap(x);$("#cmY",el).textContent=`x = ${x} için çıktı = ${String(Math.round(y*100)/100).replace(".",",")}`;
+    let s=gridBg(360,120),w=Math.max(1,adim.length),bw=Math.min(90,240/w);
+    s+=`<rect x="6" y="44" width="40" height="32" rx="8" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="26" y="65" text-anchor="middle" font-size="14" fill="var(--ink)">${x}</text>`;
+    adim.forEach((k,i)=>{const bx=56+i*(bw+6);s+=`<rect x="${bx}" y="34" width="${bw}" height="52" rx="8" fill="var(--surface2)" stroke="var(--acc)"/><text x="${bx+bw/2}" y="64" text-anchor="middle" font-size="${bw<70?9:11}" fill="var(--ink)">${OP[k][0]}</text>`});
+    s+=`<rect x="306" y="44" width="48" height="32" rx="8" fill="var(--acc)" opacity=".85"/><text x="330" y="65" text-anchor="middle" font-size="13" fill="#fff">${String(Math.round(y*100)/100).replace(".",",")}</text>`;
+    $("#cmS",el).innerHTML=s;
+    $("#cmT",el).innerHTML=`<table><tr><th>Girdi x</th>${[1,2,3,4,5].map(v=>`<td>${v}</td>`).join("")}</tr><tr><th>Çıktı</th>${[1,2,3,4,5].map(v=>`<td>${String(Math.round(hesap(v)*100)/100).replace(".",",")}</td>`).join("")}</tr></table>`;
+  }
+  $$("[data-o]",el).forEach(b=>b.onclick=()=>{if(adim.length<4)adim.push(b.dataset.o);draw()});$("#cmR",el).onclick=()=>{adim=[];draw()};$("#cmX",el).oninput=draw;draw();
+};
+W.oruntuKibrit=el=>{
+  const T={kare:["Kare dizisi",n=>3*n+1,"3n + 1"],ucg:["Üçgen dizisi",n=>2*n+1,"2n + 1"],ev:["Ev dizisi",n=>4*n+1,"4n + 1"]};
+  let t="kare";
+  el.innerHTML=`<div class="ctrls"><span class="seg" id="okT">${Object.keys(T).map(k=>`<button data-k="${k}">${T[k][0]}</button>`).join("")}</span></div>
+  <div class="ctrls" style="margin-top:8px"><label for="okN">Adım (n) <input type="range" id="okN" min="1" max="6" value="3"><span class="pill" id="okNv"></span></label><span class="pill accp" id="okK"></span></div>
+  <div class="svgbox" style="margin-top:10px"><svg viewBox="0 0 360 120" id="okS" role="img" aria-label="Kibrit örüntüsü"></svg></div><div class="tbl" id="okTb" style="margin-top:8px"></div><div class="say" id="okX"></div>`;
+  function cop(x1,y1,x2,y2){return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#c9862a" stroke-width="4" stroke-linecap="round"/><circle cx="${x2}" cy="${y2}" r="3" fill="var(--bad)"/>`}
+  function draw(){
+    const n=+$("#okN",el).value,[ad,f,kur]=T[t];$("#okNv",el).textContent=n;$("#okK",el).textContent=`${n}. adımda ${f(n)} çöp`;
+    let s=gridBg(360,120);const a=Math.min(44,300/n),x0=20,y0=95;
+    if(t==="kare"){s+=cop(x0,y0,x0,y0-a);for(let i=0;i<n;i++){const x=x0+i*a;s+=cop(x,y0,x+a,y0)+cop(x,y0-a,x+a,y0-a)+cop(x+a,y0,x+a,y0-a)}}
+    if(t==="ucg"){s+=cop(x0,y0,x0+a/2,y0-a*.86);for(let i=0;i<n;i++){const x=x0+i*a;s+=cop(x,y0,x+a,y0)+cop(x+a/2,y0-a*.86,x+a,y0)+(i<n-1?"":"");if(i<n-1)s+=cop(x+a/2,y0-a*.86,x+a*1.5,y0-a*.86)}}
+    if(t==="ev"){s+=cop(x0,y0,x0,y0-a*.7);for(let i=0;i<n;i++){const x=x0+i*a;s+=cop(x,y0,x+a,y0)+cop(x+a,y0,x+a,y0-a*.7)+cop(x,y0-a*.7,x+a/2,y0-a*1.3)+cop(x+a/2,y0-a*1.3,x+a,y0-a*.7)}}
+    $("#okS",el).innerHTML=s;
+    $("#okTb",el).innerHTML=`<table><tr><th>Adım (n)</th>${[1,2,3,4,5,6].map(v=>`<td>${v}</td>`).join("")}</tr><tr><th>Çöp sayısı</th>${[1,2,3,4,5,6].map(v=>`<td>${f(v)}</td>`).join("")}</tr></table>`;
+    const fark=f(2)-f(1);
+    $("#okX",el).innerHTML=`Her adımda <b>${fark}</b> çöp ekleniyor → kuralda <b>${fark}n</b> var. 1. adımda ${f(1)} çöp: ${fark}·1 + <b>${f(1)-fark}</b> = ${f(1)}. Kural: <b>${kur}</b>. 20. adım: ${kur.replace("n","·20")} = <b>${f(20)}</b> çöp.`;
+    $$("#okT button",el).forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===t));
+  }
+  $$("#okT button",el).forEach(b=>b.onclick=()=>{t=b.dataset.k;draw()});$("#okN",el).oninput=draw;draw();
+};
+W.terimAvi=el=>{
+  const S=[{e:"4a + 7",t:["4a","7"],k:"4",s:"7"},{e:"x + 9",t:["x","9"],k:"1",s:"9"},{e:"5m − 2",t:["5m","−2"],k:"5",s:"−2"},{e:"12 + 3y",t:["12","3y"],k:"3",s:"12"},{e:"7n",t:["7n"],k:"7",s:"yok"}];
+  let i=0;
+  el.innerHTML=`<div class="say" id="taQ"></div><div class="ctrls" style="margin-top:8px" id="taO"></div><div class="say" id="taX" style="margin-top:8px"></div><button class="btn ghost" id="taN" style="margin-top:8px">Sonraki ifade</button>`;
+  let soru=0;
+  function draw(){
+    const c=S[i],sor=[["Katsayı",c.k],["Sabit terim",c.s],["Terim sayısı",String(c.t.length)]][soru];
+    $("#taQ",el).innerHTML=`İfade: <b style="font-family:var(--mono);font-size:1.15rem">${c.e}</b> &nbsp;→&nbsp; <b>${sor[0]}</b> hangisi?`;
+    const sec=[...new Set([sor[1],"1","2","3","4","5","7","9","12","yok","−2"])].slice(0,12).sort(()=>Math.random()-.5).slice(0,4);if(!sec.includes(sor[1]))sec[0]=sor[1];
+    $("#taO",el).innerHTML=sec.sort().map(v=>`<button class="btn ghost" data-v="${v}">${v}</button>`).join("");$("#taX",el).innerHTML="";
+    $$("#taO button",el).forEach(b=>b.onclick=()=>{const ok=b.dataset.v===sor[1];$("#taX",el).innerHTML=ok?`<span class="pill okp">Doğru!</span> Terimler: ${c.t.join(" ve ")}. Harfin önündeki sayı <b>katsayı</b>, harfsiz sayı <b>sabit terim</b>.`:`<span class="pill badp">Tekrar dene.</span> İpucu: terimleri + ve − işaretleri ayırır.`;if(ok)soru=(soru+1)%3});
+  }
+  $("#taN",el).onclick=()=>{i=(i+1)%S.length;soru=0;draw()};draw();
+};
+
+/* ===== 3. Tema · Geometrik şekiller ===== */
+W.kesenAci=el=>{
+  let sec=0;
+  const G=[["Yöndeş",[[0,4],[1,5],[2,6],[3,7]],"var(--acc)"],["İç ters",[[2,4],[3,5]],"var(--teal)"],["Dış ters",[[0,6],[1,7]],"var(--amber)"],["Ters (karşı)",[[0,2],[1,3],[4,6],[5,7]],"#8a5ac2"]];
+  el.innerHTML=`<div class="ctrls"><label for="kaA">Kesenin açısı <input type="range" id="kaA" min="40" max="140" value="60"><span class="pill" id="kaV"></span></label></div>
+  <div class="ctrls" style="margin-top:8px"><span class="seg" id="kaG">${G.map((g,i)=>`<button data-i="${i}">${g[0]}</button>`).join("")}</span></div>
+  <div class="svgbox" style="margin-top:10px"><svg viewBox="0 0 360 220" id="kaS" role="img" aria-label="Paralel doğrular ve kesen"></svg></div><div class="say" id="kaX"></div>`;
+  function draw(){
+    const a=+$("#kaA",el).value,r=a*Math.PI/180,dx=Math.cos(r),dy=-Math.sin(r),tn=Math.tan(r);$("#kaV",el).textContent=a+"°";
+    const k1=[180+40/tn,70],k2=[180-40/tn,150],ang=[a,180-a,a,180-a];
+    let s=gridBg(360,220)+`<line x1="20" y1="70" x2="340" y2="70" stroke="var(--ink)" stroke-width="2.5"/><line x1="20" y1="150" x2="340" y2="150" stroke="var(--ink)" stroke-width="2.5"/><text x="24" y="64" font-size="11" fill="var(--muted)">d₁</text><text x="24" y="166" font-size="11" fill="var(--muted)">d₂ (d₁ // d₂)</text>`;
+    s+=`<line x1="${k1[0]+dx*65}" y1="${70+dy*65}" x2="${k2[0]-dx*65}" y2="${150-dy*65}" stroke="var(--bad)" stroke-width="2.5"/>`;
+    const grp=G[sec][1].flat(),bis=[a/2,(a+180)/2,180+a/2,270+a/2];
+    [k1,k2].forEach((K,j)=>bis.forEach((b,q)=>{const i=j*4+q,on=grp.includes(i),br=b*Math.PI/180,x=K[0]+28*Math.cos(br),y=K[1]-28*Math.sin(br);
+      s+=`<circle cx="${x}" cy="${y}" r="14" fill="${on?G[sec][2]:"var(--surface2)"}" stroke="var(--line)"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="10" fill="${on?"#fff":"var(--ink)"}">${ang[q]}°</text>`}));
+    $("#kaS",el).innerHTML=s;
+    const m={0:"Yöndeş açılar kesenin <b>aynı</b> tarafında, iki köşede <b>aynı konumdadır</b> ve <b>eşittir</b>.",1:"İç ters açılar paralellerin <b>arasında</b>, kesenin <b>farklı</b> taraflarındadır ve <b>eşittir</b>.",2:"Dış ters açılar paralellerin <b>dışında</b>, kesenin <b>farklı</b> taraflarındadır ve <b>eşittir</b>.",3:"Ters açılar aynı köşede karşı karşıyadır ve <b>eşittir</b>."}[sec];
+    $("#kaX",el).innerHTML=`${m} Yan yana iki açı <b>bütünlerdir</b>: ${a}° + ${180-a}° = 180°. Sekiz açı yalnızca <b>iki farklı</b> değer alır!`;
+    $$("#kaG button",el).forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===sec));
+  }
+  $$("#kaG button",el).forEach(b=>b.onclick=()=>{sec=+b.dataset.i;draw()});$("#kaA",el).oninput=draw;draw();
+};
+W.ucgenAci=el=>{
+  el.innerHTML=`<div class="ctrls"><label for="uaA">A açısı <input type="range" id="uaA" min="20" max="120" value="60"><span class="pill" id="uaAv"></span></label><label for="uaB">B açısı <input type="range" id="uaB" min="20" max="120" value="70"><span class="pill" id="uaBv"></span></label></div>
+  <div class="svgbox" style="margin-top:10px"><svg viewBox="0 0 360 200" id="uaS" role="img" aria-label="Üçgenin açıları"></svg></div><div class="readout" style="margin-top:8px" id="uaR"></div><div class="say" id="uaX"></div>`;
+  function draw(){
+    let A=+$("#uaA",el).value,B=+$("#uaB",el).value;if(A+B>160){B=160-A;$("#uaB",el).value=B}const C=180-A-B;
+    $("#uaAv",el).textContent=A+"°";$("#uaBv",el).textContent=B+"°";
+    const ax=60,ay=170,bx=280,by=170,ra=A*Math.PI/180,rb=B*Math.PI/180,L=(bx-ax)*Math.sin(rb)/Math.sin(Math.PI-ra-rb),cx=ax+L*Math.cos(ra),cy=ay-L*Math.sin(ra);
+    const sc=Math.min(1,140/(ay-cy));const Cx=ax+(cx-ax)*1,Cy=ay-(ay-cy)*sc;
+    $("#uaS",el).innerHTML=`${gridBg(360,200)}<line x1="${bx}" y1="${by}" x2="345" y2="${by}" stroke="var(--muted)" stroke-dasharray="4 3"/><path d="M${ax} ${ay}L${bx} ${by}L${Cx} ${Cy}z" fill="var(--teal-soft)" stroke="var(--ink)" stroke-width="2.5"/>
+    <text x="${ax-14}" y="${ay+16}" font-size="13" fill="var(--ink)">A ${A}°</text><text x="${bx-28}" y="${by+16}" font-size="13" fill="var(--ink)">B ${B}°</text><text x="${Cx-10}" y="${Cy-8}" font-size="13" fill="var(--acc)">C ${C}°</text>
+    <text x="300" y="${by-8}" font-size="12" fill="var(--amber)">dış: ${180-B}°</text>`;
+    $("#uaR",el).innerHTML=`<span class="pill accp">${A} + ${B} + ${C} = 180°</span><span class="pill">Dış açılar: ${180-A} + ${180-B} + ${180-C} = 360°</span>`;
+    $("#uaX",el).innerHTML=`B köşesindeki <b>dış açı</b> (${180-B}°), kendisine komşu olmayan iki iç açının toplamına eşittir: ${A} + ${C} = <b>${A+C}°</b>. ${C===90||A===90||B===90?"Bir açısı 90° → <b>dik üçgen</b>.":Math.max(A,B,C)>90?"Bir açısı 90°'den büyük → <b>geniş açılı</b> üçgen.":"Bütün açıları 90°'den küçük → <b>dar açılı</b> üçgen."}`;
+  }
+  ["#uaA","#uaB"].forEach(s=>$(s,el).oninput=draw);draw();
+};
+W.dortgenAile=el=>{
+  const D={yamuk:["Yamuk","M60 150L300 150L240 60L110 60z",["En az bir çift karşılıklı kenar paralel"]],
+   pk:["Paralelkenar","M50 150L260 150L310 60L100 60z",["Karşılıklı kenarlar paralel ve eş","Karşılıklı açılar eş","Ardışık açılar toplamı 180°","Köşegenler birbirini ortalar"]],
+   ed:["Eşkenar dörtgen","M180 30L280 105L180 180L80 105z",["Dört kenar eş","Karşılıklı kenarlar paralel","Köşegenler birbirini ortalar","Köşegenler birbirine <b>dik</b>"]],
+   dik:["Dikdörtgen","M60 50L300 50L300 160L60 160z",["Dört açı 90°","Karşılıklı kenarlar paralel ve eş","Köşegenler <b>eş</b> ve birbirini ortalar"]],
+   kare:["Kare","M110 35L250 35L250 175L110 175z",["Dört kenar eş, dört açı 90°","Köşegenler eş, dik ve birbirini ortalar","Hem dikdörtgen hem eşkenar dörtgendir"]]};
+  let d="pk",kos=false;
+  el.innerHTML=`<div class="ctrls"><span class="seg" id="daD">${Object.keys(D).map(k=>`<button data-k="${k}">${D[k][0]}</button>`).join("")}</span><label><input type="checkbox" id="daK"> Köşegenleri çiz</label></div>
+  <div class="svgbox" style="margin-top:10px"><svg viewBox="0 0 360 210" id="daS" role="img" aria-label="Dörtgen"></svg></div><div class="say" id="daX"></div>`;
+  function draw(){
+    const [ad,path,oz]=D[d],p=path.match(/[\d.]+/g).map(Number),P=[[p[0],p[1]],[p[2],p[3]],[p[4],p[5]],[p[6],p[7]]];
+    $("#daS",el).innerHTML=`${gridBg(360,210)}<path d="${path}" fill="var(--teal-soft)" stroke="var(--ink)" stroke-width="2.5"/>${kos?`<line x1="${P[0][0]}" y1="${P[0][1]}" x2="${P[2][0]}" y2="${P[2][1]}" stroke="var(--acc)" stroke-width="2" stroke-dasharray="5 3"/><line x1="${P[1][0]}" y1="${P[1][1]}" x2="${P[3][0]}" y2="${P[3][1]}" stroke="var(--amber)" stroke-width="2" stroke-dasharray="5 3"/>`:""}`;
+    $("#daX",el).innerHTML=`<b>${ad}</b><ul style="margin:6px 0 0 18px">${oz.map(o=>`<li>${o}</li>`).join("")}<li>İç açılar toplamı <b>360°</b></li></ul>`;
+    $$("#daD button",el).forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===d));
+  }
+  $$("#daD button",el).forEach(b=>b.onclick=()=>{d=b.dataset.k;draw()});$("#daK",el).onchange=e=>{kos=e.target.checked;draw()};draw();
+};
+
+/* ===== 4. Tema · Geometrik nicelikler ===== */
+W.alanBirim=el=>{
+  const B=["mm²","cm²","dm²","m²"];let deger=3,bir=3;
+  el.innerHTML=`<div class="ctrls"><label for="abV">Değer <input type="range" id="abV" min="1" max="9" value="3"><span class="pill" id="abVv"></span></label><span class="seg" id="abB">${B.map((b,i)=>`<button data-i="${i}">${b}</button>`).join("")}</span></div>
+  <div class="tbl" id="abT" style="margin-top:10px"></div><div class="say" id="abX"></div>`;
+  function f(n){return n>=1?n.toLocaleString("tr-TR"):n.toLocaleString("tr-TR",{maximumFractionDigits:8})}
+  function draw(){
+    deger=+$("#abV",el).value;$("#abVv",el).textContent=deger;
+    $("#abT",el).innerHTML=`<table><tr>${B.map(b=>`<th>${b}</th>`).join("")}</tr><tr>${B.map((b,i)=>`<td${i===bir?' style="background:var(--acc-soft);font-weight:700"':''}>${f(deger*Math.pow(100,bir-i))}</td>`).join("")}</tr></table>`;
+    $("#abX",el).innerHTML=`Alan birimleri <b>100'er 100'er</b> büyür: 1 m² = 100 dm² = 10 000 cm² = 1 000 000 mm². Büyük birimden küçüğe geçerken her basamakta <b>×100</b>, küçükten büyüğe <b>÷100</b>. Neden 100? 1 dm × 1 dm'lik kare, 10 cm × 10 cm = <b>100 cm²</b>'dir. Ayrıca <b>1 km² = 1 000 000 m²</b>.`;
+    $$("#abB button",el).forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===bir));
+  }
+  $$("#abB button",el).forEach(b=>b.onclick=()=>{bir=+b.dataset.i;draw()});$("#abV",el).oninput=draw;draw();
+};
+W.pkAlan=el=>{
+  let ucg=false;
+  el.innerHTML=`<div class="ctrls"><label for="paK">Kaydır <input type="range" id="paK" min="-60" max="100" value="40"></label><label for="paT">Taban <input type="range" id="paT" min="4" max="10" value="7"><span class="pill" id="paTv"></span></label><label for="paH">Yükseklik <input type="range" id="paH" min="2" max="6" value="4"><span class="pill" id="paHv"></span></label></div>
+  <div class="ctrls" style="margin-top:8px"><label><input type="checkbox" id="paU"> Köşegenden ikiye böl (üçgen)</label></div>
+  <div class="svgbox" style="margin-top:10px"><svg viewBox="0 0 360 200" id="paS" role="img" aria-label="Paralelkenar alanı"></svg></div><div class="readout" style="margin-top:8px"><span class="pill accp" id="paA"></span></div><div class="say" id="paX"></div>`;
+  function draw(){
+    const k=+$("#paK",el).value,t=+$("#paT",el).value,h=+$("#paH",el).value,u=24,x0=40,y0=180;$("#paTv",el).textContent=t+" cm";$("#paHv",el).textContent=h+" cm";
+    const P=`${x0},${y0} ${x0+t*u},${y0} ${x0+t*u+k},${y0-h*u} ${x0+k},${y0-h*u}`;
+    let s=gridBg(360,200,24)+`<polygon points="${P}" fill="var(--teal-soft)" stroke="var(--ink)" stroke-width="2.5"/>`;
+    if(ucg)s+=`<polygon points="${x0},${y0} ${x0+t*u},${y0} ${x0+k},${y0-h*u}" fill="var(--acc)" opacity=".35"/><line x1="${x0+t*u}" y1="${y0}" x2="${x0+k}" y2="${y0-h*u}" stroke="var(--acc)" stroke-width="2"/>`;
+    s+=`<line x1="${x0+k}" y1="${y0-h*u}" x2="${x0+k}" y2="${y0}" stroke="var(--bad)" stroke-dasharray="5 3" stroke-width="2"/><text x="${x0+k+4}" y="${y0-h*u/2}" font-size="12" fill="var(--bad)">h = ${h}</text><text x="${x0+t*u/2}" y="${y0+14}" font-size="12" fill="var(--ink)">taban = ${t}</text>`;
+    $("#paS",el).innerHTML=s;
+    $("#paA",el).textContent=ucg?`Üçgen alanı = ${t} × ${h} ÷ 2 = ${t*h/2} cm²`:`Paralelkenar alanı = ${t} × ${h} = ${t*h} cm²`;
+    $("#paX",el).innerHTML=`Kaydırınca şekil eğilir ama taban ve yükseklik aynı kalır → <b>alan değişmez</b>. Yükseklik, tabana <b>dik</b> olan uzaklıktır; yan kenar yükseklik <b>değildir</b>. ${ucg?"Köşegen paralelkenarı iki <b>eş üçgene</b> ayırır; üçgenin alanı paralelkenarın <b>yarısıdır</b>.":""}`;
+  }
+  ["#paK","#paT","#paH"].forEach(s=>$(s,el).oninput=draw);$("#paU",el).onchange=e=>{ucg=e.target.checked;draw()};draw();
+};
+W.cemberPi=el=>{
+  let anim=null;
+  el.innerHTML=`<div class="ctrls"><label for="cpR">Yarıçap <input type="range" id="cpR" min="1" max="4" value="2"><span class="pill" id="cpRv"></span></label><button class="btn" id="cpG">Tekerleği yuvarla</button></div>
+  <div class="svgbox" style="margin-top:10px"><svg viewBox="0 0 360 170" id="cpS" role="img" aria-label="Çemberin çevresi"></svg></div><div class="readout" style="margin-top:8px" id="cpO"></div><div class="say" id="cpX"></div>`;
+  let ilerle=0;
+  function draw(){
+    const r=+$("#cpR",el).value,u=12,R=r*u,C=2*Math.PI*r,cx=20+R+ilerle*C*u,cy=130-R,ang=ilerle*360;
+    $("#cpRv",el).textContent=r+" cm";
+    let s=gridBg(360,170)+`<line x1="10" y1="130" x2="350" y2="130" stroke="var(--ink)" stroke-width="2"/><line x1="${20+R}" y1="134" x2="${20+R+ilerle*C*u}" y2="134" stroke="var(--acc)" stroke-width="4"/>`;
+    s+=`<g transform="rotate(${ang} ${cx} ${cy})"><circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--teal-soft)" stroke="var(--ink)" stroke-width="2.5"/><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy+R}" stroke="var(--acc)" stroke-width="2.5"/><line x1="${cx-R}" y1="${cy}" x2="${cx+R}" y2="${cy}" stroke="var(--amber)" stroke-width="2"/></g>`;
+    for(let i=1;i<=3;i++)s+=`<line x1="${20+R+i*2*R}" y1="126" x2="${20+R+i*2*R}" y2="140" stroke="var(--amber)" stroke-width="2"/><text x="${20+R+i*2*R-6}" y="156" font-size="10" fill="var(--amber)">${i}ç</text>`;
+    $("#cpS",el).innerHTML=s;
+    $("#cpO",el).innerHTML=`<span class="pill">çap = ${2*r} cm</span><span class="pill accp">çevre = 2·π·r ≈ ${String((2*3.14*r).toFixed(2)).replace(".",",")} cm</span><span class="pill">çevre ÷ çap ≈ 3,14 = π</span>`;
+    $("#cpX",el).innerHTML=`Tekerlek bir tam tur dönünce aldığı yol, <b>çevresi</b> kadardır. Bu yol çapın yaklaşık <b>3 katından biraz fazladır</b> (sarı çizgiler: 1, 2, 3 çap). Her çemberde çevre ÷ çap aynı sayıdır: <b>π ≈ 3,14</b>.`;
+  }
+  $("#cpG",el).onclick=()=>{if(anim)return;ilerle=0;const t0=performance.now();const st=t=>{ilerle=Math.min(1,(t-t0)/2200);draw();if(ilerle<1)anim=requestAnimationFrame(st);else anim=null};anim=requestAnimationFrame(st)};
+  anims.push({stop:()=>{if(anim)cancelAnimationFrame(anim);anim=null}});
+  $("#cpR",el).oninput=()=>{ilerle=0;draw()};draw();
+};
+W.merkezAci=el=>{
+  el.innerHTML=`<div class="ctrls"><label for="maA">Merkez açı <input type="range" id="maA" min="10" max="360" step="10" value="90"><span class="pill" id="maAv"></span></label><label for="maR">Yarıçap <input type="range" id="maR" min="5" max="20" step="5" value="10"><span class="pill" id="maRv"></span></label></div>
+  <div class="svgbox" style="margin-top:10px"><svg viewBox="0 0 360 200" id="maS" role="img" aria-label="Merkez açı ve yay"></svg></div><div class="readout" style="margin-top:8px"><span class="pill accp" id="maY"></span></div><div class="say" id="maX"></div>`;
+  function draw(){
+    const a=+$("#maA",el).value,r=+$("#maR",el).value,R=80,cx=120,cy=100,ra=a*Math.PI/180,x=cx+R*Math.cos(-ra),y=cy+R*Math.sin(-ra);
+    $("#maAv",el).textContent=a+"°";$("#maRv",el).textContent=r+" cm";
+    const yay=a>=360?`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--acc)" stroke-width="6"/>`:`<path d="M${cx+R} ${cy}A${R} ${R} 0 ${a>180?1:0} 0 ${x} ${y}" fill="none" stroke="var(--acc)" stroke-width="6"/>`;
+    $("#maS",el).innerHTML=`${gridBg(360,200)}<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--ink)" stroke-width="2"/>${yay}<path d="M${cx} ${cy}L${cx+R} ${cy}M${cx} ${cy}L${x} ${y}" stroke="var(--teal)" stroke-width="2.5"/><circle cx="${cx}" cy="${cy}" r="3" fill="var(--ink)"/><text x="${cx+14}" y="${cy-6}" font-size="12" fill="var(--teal)">${a}°</text>
+    <text x="220" y="70" font-size="13" fill="var(--ink)">yay = çevre × ${a}/360</text><text x="220" y="94" font-size="13" fill="var(--ink)">= 2·3·${r} × ${a}/360</text><text x="220" y="118" font-size="14" font-weight="700" fill="var(--acc)">= ${String(Math.round(6*r*a/360*100)/100).replace(".",",")} cm</text>`;
+    $("#maY",el).textContent=`Yay uzunluğu (π≈3) = ${String(Math.round(6*r*a/360*100)/100).replace(".",",")} cm`;
+    $("#maX",el).innerHTML=`Köşesi merkezde olan açıya <b>merkez açı</b> denir. Merkez açı tam açının (360°) hangi kesri ise, gördüğü <b>yay</b> da çevrenin o kesridir. ${a===90?"90° = çeyrek çember.":a===180?"180° = yarım çember.":""}`;
+  }
+  ["#maA","#maR"].forEach(s=>$(s,el).oninput=draw);draw();
+};
