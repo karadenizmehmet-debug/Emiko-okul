@@ -1,7 +1,8 @@
 /* İngilizce 6 · 5. Tema: Life in the Neighbourhood & City · Hazırlayan: Mehmet Karadeniz, 2026-2027 */
 tema("ing",{
-id:"t5",no:"5. Tema · 10 ders saati",ad:"Life in the Neighbourhood & City",ozet:"Mahalle ve şehirdeki festivaller ve etkinlikler, ulaşım; was/were, why/when soruları, gerund ve infinitive, was/were ile question tags, yer ve zaman edatları",
+id:"t5",no:"5. Tema · 2. dönem 1. yazılıya hazırlık",ad:"Life in the Neighbourhood & City",ozet:"Mahalle ve şehirdeki festivaller ve etkinlikler, ulaşım; was/were, why/when soruları, gerund ve infinitive, was/were ile question tags, yer ve zaman edatları",
 pdf:"pdf/ing-tema5.pdf",pdfAd:"Ingilizce6_Tema5_Neighbourhood_City_Ders_Notu.pdf",pdfSayfa:1,
+yaziliPdf:{pdf:"pdf/ing-t5-yazili.pdf",ad:"Ingilizce6_2Donem_1Yazili_Hazirlik_Family_City.pdf",sayfa:5,soru:20},
 ic:'<svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="14" width="36" height="22" rx="5" fill="none" stroke="var(--d-ing)" stroke-width="3"/><rect x="10" y="18" width="10" height="7" fill="var(--teal)"/><rect x="28" y="18" width="10" height="7" fill="var(--teal)"/><circle cx="15" cy="39" r="4" fill="var(--amber)"/><circle cx="33" cy="39" r="4" fill="var(--amber)"/></svg>',
 konu:[
 {id:"ing5a",nav:"Festivals and events",html:`
@@ -72,6 +73,28 @@ klasik:[
 {q:"Write about an event you went to (when, where, how it was).",s:"Last summer I went to a music festival in my town. It was in the park. The musicians were amazing and the audience was very happy.",p:[{t:"Time",k:["last","yesterday","on","in"]},{t:"was/were",k:["was","were"]},{t:"Description",k:["amazing","crowded","fun","great","happy"]}]},
 {q:"How do you go to school? Write 2 sentences with transport words.",s:"I go to school by bus. Sometimes I go on foot with my friends.",p:[{t:"by/on",k:["by","on foot"]},{t:"Vehicle",k:["bus","car","tram","foot","bike"]},{t:"Frequency",k:["sometimes","usually","always","every"]}]},
 {q:"Write two sentences with question tags (was/were).",s:"The festival was fun, wasn't it? You were tired, weren't you?",p:[{t:"wasn't",k:["wasn't"]},{t:"weren't",k:["weren't"]},{t:"Question mark",k:["?"]}]}
+],
+yazili:[
+{konu:"Family Life · V1",tur:"Eşleştirme",soru:"Match the jobs with the workplaces:\na) pilot   b) cook   c) professor   d) lawyer\n( ) university  ( ) court  ( ) airport  ( ) restaurant",cevap:"c · d · a · b",aciklama:"Meslek ve iş yeri eşleştirme."},
+{konu:"Family Life · V1",tur:"Boşluk doldurma",soru:"Fill in the blanks with: engineer · journalist · dentist\na) A ____ checks our teeth.\nb) An ____ designs bridges and machines.\nc) A ____ writes news for a newspaper.",cevap:"a) dentist b) engineer c) journalist",aciklama:"Meslek tanımları."},
+{konu:"Family Life · V1",tur:"Açık uçlu",soru:"Write the Turkish meanings: a) upstairs  b) curtain  c) pillow  d) employer",cevap:"a) üst kat b) perde c) yastık d) işveren",aciklama:"Ev ve iş kelimeleri."},
+{konu:"Family Life · G1",tur:"Çoktan seçmeli",soru:"We ___ to a new flat next Saturday. We've already packed our boxes.\nA) moved  B) are moving  C) moves  D) move to",cevap:"B) are moving",aciklama:"Planlanmış gelecek → present continuous."},
+{konu:"Family Life · G1",tur:"Çoktan seçmeli",soru:"The train to Ankara ___ at 7:45 tomorrow morning.\nA) leaves  B) is leave  C) left  D) leaving",cevap:"A) leaves",aciklama:"Tarife → simple present."},
+{konu:"Family Life · G1",tur:"Boşluk doldurma",soru:"Complete with reflexive pronouns:\na) I made this cake ____.\nb) The children painted the wall ____.\nc) My sister taught ____ to swim.",cevap:"a) myself b) themselves c) herself",aciklama:"I-myself, they-themselves, she-herself."},
+{konu:"Family Life · G1",tur:"Boşluk doldurma",soru:"Complete with when / while / which:\na) ____ job does your father do?\nb) My mum listens to the radio ____ she cooks.\nc) ____ my dad comes home, we have dinner.",cevap:"a) Which b) while c) When",aciklama:"which = hangi, while = -ken, when = -dığında."},
+{konu:"Family Life · R",tur:"Okuma",soru:"Read and answer:\n“My mother is an engineer. She works at a factory. She starts work at 8 a.m. Next week she is visiting a factory in Bursa.”\na) Where does she work?\nb) What is she doing next week?",cevap:"a) At a factory. b) She is visiting a factory in Bursa.",aciklama:"Bilgi bulma; gelecek planı."},
+{konu:"Family Life · W",tur:"Yazma",soru:"Write 3 sentences about a family member's job (job, workplace, routine).",cevap:"Örnek: My uncle is a cook. He works in a restaurant. He prepares meals from 11 a.m. to 9 p.m.",aciklama:"Meslek + iş yeri + rutin."},
+{konu:"Family Life · Social",tur:"Çoktan seçmeli",soru:"“Please, make yourself at home!” means:\nA) Evine git.  B) Kendi evindeymiş gibi rahat ol.  C) Evi temizle.  D) Ev yap.",cevap:"B",aciklama:"Misafire söylenen kalıp."},
+{konu:"Neighbourhood & City · V1",tur:"Eşleştirme",soru:"Match:\na) lorry   b) underground   c) overpass   d) tram\n( ) metro  ( ) tramvay  ( ) kamyon  ( ) üst geçit",cevap:"b · d · a · c",aciklama:"Ulaşım kelimeleri."},
+{konu:"Neighbourhood & City · V1",tur:"Boşluk doldurma",soru:"Fill in the blanks with: audience · perform · raise money\na) The musicians ____ on the stage.\nb) The ____ clapped at the end of the show.\nc) We organised a festival to ____ for the animal shelter.",cevap:"a) perform b) audience c) raise money",aciklama:"Festival kelimeleri."},
+{konu:"Neighbourhood & City · G1",tur:"Boşluk doldurma",soru:"Complete with was / were:\na) The concert ____ amazing.\nb) We ____ tired after the festival.\nc) ____ you at the wedding last Sunday?",cevap:"a) was b) were c) Were",aciklama:"Tekil → was, çoğul ve you → were."},
+{konu:"Neighbourhood & City · G1",tur:"Çoktan seçmeli",soru:"The festival was crowded, ___?\nA) was it  B) wasn't it  C) weren't it  D) didn't it",cevap:"B) wasn't it",aciklama:"Olumlu cümle → olumsuz tag."},
+{konu:"Neighbourhood & City · G1",tur:"Açık uçlu",soru:"Write questions with Why or When:\na) ____ was the festival? — It was on Saturday.\nb) ____ were you late? — Because the bus was slow.",cevap:"a) When b) Why",aciklama:"When → zaman, Why → sebep."},
+{konu:"Neighbourhood & City · G1",tur:"Çoktan seçmeli",soru:"I go to school ___ foot, but my brother goes ___ bus.\nA) by / on  B) on / by  C) in / at  D) at / in",cevap:"B) on / by",aciklama:"on foot, by bus."},
+{konu:"Neighbourhood & City · G1",tur:"Boşluk doldurma",soru:"Complete with the correct form (-ing or to):\na) I enjoy ____ (skate) in the park.\nb) We want ____ (organise) a concert.",cevap:"a) skating b) to organise",aciklama:"enjoy + -ing, want + to."},
+{konu:"Neighbourhood & City · G1",tur:"Açık uçlu",soru:"Look and write: “The bank is ____ the post office.” (yan yana)  “Walk ____ the road.” (karşıya)",cevap:"next to · across",aciklama:"Yer edatları."},
+{konu:"Neighbourhood & City · R",tur:"Okuma",soru:"Read and answer:\n“Last Saturday there was a food festival in our town. It was very crowded. We were there for three hours. We went by tram.”\na) When was the festival?\nb) How did they go there?",cevap:"a) Last Saturday. b) By tram.",aciklama:"Bilgi bulma."},
+{konu:"Neighbourhood & City · W",tur:"Yazma",soru:"Write 3 sentences about an event in your town. Use was / were.",cevap:"Örnek: There was a music festival in our park last month. The musicians were very creative. It was a lot of fun.",aciklama:"was/were + etkinlik kelimeleri."}
 ]
 }
 });

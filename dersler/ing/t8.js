@@ -1,7 +1,8 @@
 /* İngilizce 6 · 8. Tema: Life in the Universe & Future · Hazırlayan: Mehmet Karadeniz, 2026-2027 */
 tema("ing",{
-id:"t8",no:"8. Tema · 10 ders saati",ad:"Life in the Universe & Future",ozet:"Gezegenler ve bir gezegen olarak Dünya, aşırı hava olayları, gelecekte yaşam; be going to, will ile tahmin, gelecek zamanla question tags",
+id:"t8",no:"8. Tema · 2. dönem 2. yazılıya hazırlık",ad:"Life in the Universe & Future",ozet:"Gezegenler ve bir gezegen olarak Dünya, aşırı hava olayları, gelecekte yaşam; be going to, will ile tahmin, gelecek zamanla question tags",
 pdf:"pdf/ing-tema8.pdf",pdfAd:"Ingilizce6_Tema8_Universe_Future_Ders_Notu.pdf",pdfSayfa:1,
+yaziliPdf:{pdf:"pdf/ing-t8-yazili.pdf",ad:"Ingilizce6_2Donem_2Yazili_Hazirlik_World_Nature_Universe.pdf",sayfa:5,soru:20},
 ic:'<svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="10" fill="var(--amber)"/><ellipse cx="24" cy="24" rx="21" ry="7" fill="none" stroke="var(--d-ing)" stroke-width="2.6" transform="rotate(-20 24 24)"/><circle cx="40" cy="8" r="2" fill="var(--ink)"/><circle cx="8" cy="40" r="2" fill="var(--ink)"/></svg>',
 konu:[
 {id:"ing8a",nav:"Planets",html:`
@@ -71,6 +72,28 @@ klasik:[
 {q:"Write 3 predictions about life in 2050 (will / won't).",s:"In 2050 people will use flying cars. Schools will be online. We won't use plastic bags.",p:[{t:"will",k:["will "]},{t:"won't",k:["won't"]},{t:"Future topic",k:["2050","robot","car","city","school","technology"]}]},
 {q:"Write your plans for next weekend with “be going to” (2 sentences).",s:"I am going to visit my grandparents. We are going to watch the stars.",p:[{t:"am/is/are",k:["am going","is going","are going"]},{t:"to + verb",k:["going to"]},{t:"Time",k:["next","weekend","tomorrow"]}]},
 {q:"Describe your favourite planet (2 sentences).",s:"My favourite planet is Saturn. It has got beautiful rings and it is far from the Sun.",p:[{t:"Planet",k:["Mercury","Venus","Earth","Mars","Jupiter","Saturn","Uranus","Neptune"]},{t:"Description",k:["large","red","rings","hot","far","close"]},{t:"Comparison/feature",k:["than","has got","is"]}]}
+],
+yazili:[
+{konu:"World & Culture · V1",tur:"Eşleştirme",soru:"Match the countries with the nationalities:\na) The Netherlands  b) Denmark  c) Greece  d) Austria\n( ) Greek  ( ) Austrian  ( ) Dutch  ( ) Danish",cevap:"c · d · a · b",aciklama:"Ülke-milliyet."},
+{konu:"World & Culture · V1",tur:"Açık uçlu",soru:"Which language do people speak in: a) Austria  b) Poland  c) Sweden?",cevap:"a) German b) Polish c) Swedish",aciklama:"Avusturya'da Almanca konuşulur."},
+{konu:"World & Culture · G1",tur:"Boşluk doldurma",soru:"Write the simple past forms: a) study  b) stop  c) dance  d) enjoy",cevap:"a) studied b) stopped c) danced d) enjoyed",aciklama:"y→ied, ünsüz ikizleşmesi, -e→d."},
+{konu:"World & Culture · G1",tur:"Çoktan seçmeli",soru:"___ you visit the Topkapı Palace last summer?\nA) Was  B) Did  C) Do  D) Were",cevap:"B) Did",aciklama:"Simple past soru: Did + yalın fiil."},
+{konu:"World & Culture · G1",tur:"Çoktan seçmeli",soru:"You tasted the Spanish dish, ___?\nA) did you  B) didn't you  C) weren't you  D) don't you",cevap:"B) didn't you",aciklama:"Olumlu past → didn't."},
+{konu:"World & Culture · V1",tur:"Sıralama",soru:"Put in order: dessert · appetiser · main course",cevap:"appetiser → main course → dessert",aciklama:"Yemek sırası."},
+{konu:"Nature & Global Problems · G1",tur:"Boşluk doldurma",soru:"Write the simple past: a) go  b) see  c) swim  d) catch  e) take",cevap:"a) went b) saw c) swam d) caught e) took",aciklama:"Düzensiz fiiller."},
+{konu:"Nature & Global Problems · G1",tur:"Çoktan seçmeli",soru:"We ___ hiking last weekend and ___ a deer.\nA) goed / seed  B) went / saw  C) go / see  D) gone / seen",cevap:"B) went / saw",aciklama:"Düzensiz past."},
+{konu:"Nature & Global Problems · G1",tur:"Boşluk doldurma",soru:"Complete with must / mustn't / has to:\na) You ____ throw rubbish into the sea.\nb) We ____ save water.\nc) My sister ____ recycle the paper at school.",cevap:"a) mustn't b) must c) has to",aciklama:"mustn't = yasak; he/she → has to."},
+{konu:"Nature & Global Problems · V1",tur:"Eşleştirme",soru:"Match the problems and solutions:\na) plastic rubbish  b) air pollution  c) wasting water\n( ) turn off the tap  ( ) use reusable bags  ( ) use public transport",cevap:"c · a · b",aciklama:"Sorun-çözüm."},
+{konu:"Nature & Global Problems · G1",tur:"Çoktan seçmeli",soru:"They camped near the lake, ___?\nA) did they  B) didn't they  C) weren't they  D) don't they",cevap:"B) didn't they",aciklama:"Past tag."},
+{konu:"Nature & Global Problems · W",tur:"Yazma",soru:"Write 3 rules to protect nature. Use must, mustn't and have to.",cevap:"Örnek: We must recycle plastic. We mustn't light fires in the forest. We have to save water.",aciklama:"Kural cümleleri."},
+{konu:"Universe & Future · V1",tur:"Açık uçlu",soru:"Write the planet: a) the closest to the Sun  b) the largest  c) the red planet  d) it has rings",cevap:"a) Mercury b) Jupiter c) Mars d) Saturn",aciklama:"Gezegen bilgisi."},
+{konu:"Universe & Future · V1",tur:"Eşleştirme",soru:"Match:\na) flood  b) drought  c) lightning  d) blizzard\n( ) şimşek  ( ) sel  ( ) tipi  ( ) kuraklık",cevap:"c · a · d · b",aciklama:"Aşırı hava olayları."},
+{konu:"Universe & Future · G1",tur:"Çoktan seçmeli",soru:"Look at those dark clouds! It ___ rain.\nA) will to  B) is going to  C) goes to  D) rained",cevap:"B) is going to",aciklama:"Kanıta dayalı tahmin → going to."},
+{konu:"Universe & Future · G1",tur:"Çoktan seçmeli",soru:"I think people ___ live on Mars one day.\nA) will  B) are going  C) did  D) was",cevap:"A) will",aciklama:"Görüş/tahmin → will."},
+{konu:"Universe & Future · G1",tur:"Boşluk doldurma",soru:"Complete the tags:\na) Robots will help us, ____?\nb) We are going to watch the stars, ____?",cevap:"a) won't they b) aren't we",aciklama:"will → won't; are → aren't."},
+{konu:"Universe & Future · G1",tur:"Açık uçlu",soru:"Correct the mistakes: a) It will rains tomorrow.  b) I going to visit the planetarium.",cevap:"a) It will rain tomorrow. b) I am going to visit the planetarium.",aciklama:"will + yalın fiil; am going to."},
+{konu:"Universe & Future · R",tur:"Okuma",soru:"Read and answer:\n“In 2050, cities will be greener. People will use solar energy. Next month our class is going to visit the observatory.”\na) What will people use in 2050?\nb) What is the class going to do next month?",cevap:"a) Solar energy. b) Visit the observatory.",aciklama:"Bilgi bulma."},
+{konu:"Universe & Future · W",tur:"Yazma",soru:"Write 3 predictions about life in the future. Use will / won't.",cevap:"Örnek: People will travel in flying cars. Robots will help us at home. We won't use plastic bags.",aciklama:"will/won't ile tahmin."}
 ]
 }
 });

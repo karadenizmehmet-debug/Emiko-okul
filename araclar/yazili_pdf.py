@@ -127,7 +127,10 @@ BASLIK = {("ing", "t1"): ("İngilizce 6", "1. Tema · School Life", "1. Dönem 1
           ("din", "t1"): ("Din Kültürü 6", "1. Ünite · Peygamber ve İlahi Kitap İnancı · Senaryo 2", "1. Dönem 1. Yazılıya Hazırlık"),
           ("tr", "t2"): ("Türkçe 6", "2-3. Tema · Bağımsızlık Yolu · Farklı Dünyalar", "1. Dönem 2. Yazılıya Hazırlık"),
           ("ing", "t3"): ("İngilizce 6", "2-3. Tema · Classroom Life · Personal Life", "1. Dönem 2. Yazılıya Hazırlık"),
-          ("tr", "t4"): ("Türkçe 6", "4-5. Tema · İletişim ve Sosyal İlişkiler · Bilim ve Teknoloji", "2. Dönem 1. Yazılıya Hazırlık")}
+          ("tr", "t4"): ("Türkçe 6", "4-5. Tema · İletişim ve Sosyal İlişkiler · Bilim ve Teknoloji", "2. Dönem 1. Yazılıya Hazırlık"),
+          ("tr", "t5"): ("Türkçe 6", "5-6. Tema · Bilim ve Teknoloji · Lider Ruhlar", "2. Dönem 2. Yazılıya Hazırlık"),
+          ("ing", "t5"): ("İngilizce 6", "4-5. Tema · Family Life · Neighbourhood & City", "2. Dönem 1. Yazılıya Hazırlık"),
+          ("ing", "t8"): ("İngilizce 6", "6-7-8. Tema · World & Culture · Nature · Universe & Future", "2. Dönem 2. Yazılıya Hazırlık")}
 
 # ------------------------------------------------------------------ CEVAP YERİ
 def satir_sayisi(it):
