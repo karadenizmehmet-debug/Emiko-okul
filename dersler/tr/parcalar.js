@@ -108,3 +108,97 @@ W.trGelistir=el=>{
   $("#tgN",el).onclick=()=>{if(i<S.length-1){i++;show()}else{$("#tgQ",el).innerHTML=`<b>Bitti!</b> ${S.length} cümleden ${p} doğru.`;i=-1;p=0;$("#tgP",el).textContent="Puan: 0"}};
   show();
 };
+
+/* ===== 2. dönem ortak: sınıflandırma oyunu ===== */
+function trSinifla(el,kat,og,soru){
+  let i=0,puan=0,cev=false;const sira=og.map((_,k)=>k).sort(()=>Math.random()-.5);
+  el.innerHTML=`<div class="readout"><span class="pill" id="tsN"></span><span class="pill okp" id="tsP"></span></div><div class="tlcard" id="tsQ" style="margin-top:8px"></div>
+  <div class="ctrls" style="margin-top:8px">${kat.map((k,j)=>`<button class="btn ghost" data-j="${j}">${k}</button>`).join("")}</div><div class="say" id="tsX" style="margin-top:8px"></div><button class="btn" id="tsS" style="margin-top:8px" hidden>Sonraki →</button>`;
+  function draw(){const o=og[sira[i]];cev=false;$("#tsN",el).textContent=`${i+1} / ${og.length}`;$("#tsP",el).textContent=`Doğru: ${puan}`;$("#tsQ",el).innerHTML=`<p style="font-size:1.05rem;margin:0">${o[0]}</p>`;$("#tsX",el).innerHTML=soru||"Hangisi?";$("#tsS",el).hidden=true}
+  $$("[data-j]",el).forEach(b=>b.onclick=()=>{if(cev)return;cev=true;const o=og[sira[i]],ok=+b.dataset.j===o[1];if(ok)puan++;$("#tsP",el).textContent=`Doğru: ${puan}`;
+    $("#tsX",el).innerHTML=`${ok?'<span class="pill okp">Doğru</span>':`<span class="pill badp">Doğrusu: ${kat[o[1]]}</span>`} ${o[2]||""}`;if(i<og.length-1)$("#tsS",el).hidden=false;else $("#tsX",el).innerHTML+=` <br><b>Bitti! ${puan} / ${og.length}</b>`});
+  $("#tsS",el).onclick=()=>{i++;draw()};draw();
+}
+
+/* ===== 4. Tema · İletişim ve Sosyal İlişkiler ===== */
+W.trBenDili=el=>trSinifla(el,["Sen dili","Ben dili"],[
+ ["“Hep geç kalıyorsun, sana güvenilmez!”",0,"Suçlayıcı, karşıdakini hedef alıyor."],
+ ["“Geç kaldığında merak ediyorum, endişeleniyorum.”",1,"Duygusunu anlatıyor, suçlamıyor."],
+ ["“Odanı yine dağıtmışsın, ne dağınık birisin!”",0,"Kişiliğe saldırı."],
+ ["“Oda dağınık olunca aradığımı bulamıyorum, bu beni üzüyor.”",1,"Durum + duygu."],
+ ["“Sus artık, hiç dinlemiyorsun!”",0,"Emir ve suçlama."],
+ ["“Sözüm kesildiğinde anlatmak istediğimi unutuyorum.”",1,"Kendi yaşadığını açıklıyor."],
+ ["“Sen zaten hiçbir şeyi beceremezsin.”",0,"Genelleme ve kırıcı yargı."],
+ ["“Ödevi birlikte yapabilirsek daha rahat ederim.”",1,"İsteğini nazikçe anlatıyor."]],"Bu cümle hangi dille kurulmuş?");
+W.trMetinYapi=el=>trSinifla(el,["Karşılaştırma / zıtlık","Neden-sonuç","Sorun-çözüm","Sıralama / zaman","Tanımlama / açıklama"],[
+ ["Mektup günlerce yolda kalırdı; e-posta ise saniyeler içinde ulaşır. İkisi de iletişim aracıdır ama hızları çok farklıdır.",0,"İpucu: “ise, ama, farklı, benzer”."],
+ ["Sosyal medyada saatlerce kalan gençlerin uyku süresi azaldı. Bu yüzden derslerde dikkat dağınıklığı arttı.",1,"İpucu: “bu yüzden, çünkü, sonucunda”."],
+ ["Sınıfta herkes aynı anda konuşunca kimse kimseyi duyamıyordu. Söz hakkı için el kaldırma kuralı konunca sorun çözüldü.",2,"Önce sorun, sonra çözüm."],
+ ["Önce konuşmanın konusunu belirleyin. Ardından notlarınızı hazırlayın. Son olarak arkadaşlarınızın önünde prova yapın.",3,"İpucu: “önce, ardından, son olarak”."],
+ ["Empati, kendini karşındakinin yerine koyarak onun duygu ve düşüncelerini anlamaya çalışmaktır.",4,"Bir kavram tanımlanıyor."],
+ ["Telefonla konuşurken yüz ifadesini göremeyiz; yüz yüze konuşmada ise jest ve mimikler de anlam taşır.",0,"İki durum karşılaştırılıyor."],
+ ["Komşular birbirini tanımadığı için apartmanda küçük sorunlar büyüyordu. Yönetici bir tanışma çayı düzenledi ve sorunlar azaldı.",2,"Sorun → çözüm."],
+ ["Telgraf 19. yüzyılda kullanılmaya başlandı. Daha sonra telefon icat edildi. 20. yüzyılın sonunda ise internet yaygınlaştı.",3,"Zaman sırası."]],"Metin hangi yapıyla düzenlenmiş?");
+W.trAmacKosul=el=>trSinifla(el,["Amaç","Koşul","Neden"],[
+ ["Sınavı kazanmak için her gün düzenli çalışıyor.",0,"“için” amaç bildiriyor: ne için?"],
+ ["Erken yatarsan sabah dinç uyanırsın.",1,"“-sa/-se” koşul: hangi şartla?"],
+ ["Yağmur yağdığı için maç ertelendi.",2,"Gerçekleşmiş bir sonucun sebebi."],
+ ["Kardeşine yardım etmek amacıyla erken kalktı.",0,"“amacıyla”."],
+ ["Eğer zamanında gelirsen seni de götürürüz.",1,"“eğer … -se”."],
+ ["Okudukça kelime hazinesi zenginleşiyor.",1,"“-dıkça”: koşul/ölçü ilişkisi."],
+ ["Ders çalışayım diye kütüphaneye gitti.",0,"“diye” amaç bildiriyor."],
+ ["Yorulduğundan erkenden uyudu.",2,"“-dığından”: sebep."],
+ ["Ödevini bitirmek üzere masaya oturdu.",0,"“üzere”: amaç."],
+ ["Şu şartla gelirim: herkes zamanında hazır olacak.",1,"“şu şartla”."]],"Cümlede hangi anlam ilişkisi var?");
+
+/* ===== 5. Tema · Bilim ve Teknoloji ===== */
+W.trSozSanati=el=>trSinifla(el,["Benzetme","Kişileştirme","Konuşturma","Abartma"],[
+ ["Robotun gözleri iki küçük yıldız gibi parlıyordu.",0,"“gibi” ile benzetme."],
+ ["Bilgisayar yorgun düşmüş, homurdanarak kapandı.",1,"İnsana ait özellik (yorulmak) cansıza verilmiş."],
+ ["Telefon bana “Şarjım bitiyor, beni unutma!” dedi.",2,"Cansız varlık konuşturulmuş."],
+ ["Laboratuvarda bin yıl bekledim, deney bir türlü bitmedi.",3,"Bir olay olduğundan çok büyük anlatılmış."],
+ ["Bilim insanı kartal gibi keskin bakışlarla mikroskoba eğildi.",0,"Benzetme."],
+ ["Rüzgâr türbinleri tepede kollarını sallayarak bizi selamlıyordu.",1,"Kişileştirme."],
+ ["Uzay aracı, “Ben de yıldızları görmek istiyorum!” diye haykırdı.",2,"Konuşturma (kişileştirmeyi de içerir)."],
+ ["Yeni oyun o kadar hızlı ki göz açıp kapayıncaya kadar dünyayı dolaşıyorsun.",3,"Abartma."]],"Hangi söz sanatı var?");
+W.trAcikOrtuk=el=>trSinifla(el,["Açık ifade","Örtük ifade"],[
+ ["“Yarın saat 10.00'da bilim fuarı başlayacak.”",0,"Bilgi doğrudan verilmiş."],
+ ["“Ne kadar çok çalışmışsın, bütün deneylerin aynı sonucu vermiş!” (Öğretmen, sonuçların kopya olabileceğini düşünüyor.)",1,"Asıl düşünce dolaylı söylenmiş."],
+ ["“Pencereyi açar mısın, burası biraz havasız.”",0,"İstek açık."],
+ ["“Bu odada kimse çöp kutusunu görmüyor galiba.”",1,"Çöpleri atın demek istiyor ama doğrudan söylemiyor."],
+ ["“Yapay zekâ ödevini yapmana yardım edebilir ama düşünmeyi senin yerine yapamaz.”",0,"Düşünce açıkça söylenmiş."],
+ ["“Sizin sınıfın tahtası hep ne kadar temiz duruyor!” (Diğer sınıfa söylenen bir sitem.)",1,"Karşılaştırma ile dolaylı uyarı."]],"Bu söz açık mı, örtük mü?");
+W.trHikayeHarita=el=>{
+  const M="Geçen kış, Elif'in köyündeki elektrik direklerinden biri fırtınada devrildi. Köy iki gün karanlıkta kaldı. Elif, okulda öğrendiği bilgilerle eski bisikletine küçük bir dinamo bağladı. Pedal çevirdikçe ampul yanıyordu. Komşu çocuklar sırayla pedal çevirip yaşlı Hasan Dede'nin odasını aydınlattı. Elektrik geldiğinde Elif bir karar verdi: büyüyünce enerji mühendisi olacaktı.";
+  const U=[["Olay","Fırtınada elektriğin kesilmesi ve Elif'in bisikletle ışık üretmesi"],["Kişiler","Elif (başkişi), komşu çocuklar, Hasan Dede"],["Yer","Elif'in köyü, Hasan Dede'nin odası"],["Zaman","Geçen kış, iki gün"],["Anlatıcı","3. kişi (o) anlatıcı: olayları dışarıdan anlatıyor"],["Ana fikir","Bilgi, zor durumlarda çözüm üretmemizi sağlar."]];
+  let ac=new Set();
+  el.innerHTML=`<div class="tlcard"><p>${M}</p></div><p class="say" style="margin-top:8px">Önce kendin bul, sonra kutuya dokunup kontrol et.</p><div class="cards4" id="hhK" style="margin-top:8px"></div>`;
+  function draw(){$("#hhK",el).innerHTML=U.map((u,i)=>`<div class="mini" data-i="${i}" style="cursor:pointer"><h4>${u[0]}</h4><p>${ac.has(i)?u[1]:"<i>dokun ve gör</i>"}</p></div>`).join("");$$("#hhK .mini",el).forEach(m=>m.onclick=()=>{const i=+m.dataset.i;ac.has(i)?ac.delete(i):ac.add(i);draw()})}
+  draw();
+};
+
+/* ===== 6. Tema · Lider Ruhlar ===== */
+W.trOznelNesnel=el=>trSinifla(el,["Nesnel","Öznel"],[
+ ["Selimiye Camii 1575 yılında tamamlandı.",0,"Kanıtlanabilir bilgi."],
+ ["Selimiye, dünyanın en etkileyici yapısıdır.",1,"Kişisel beğeni; herkes aynı düşünmeyebilir."],
+ ["Naim Süleymanoğlu üç olimpiyatta altın madalya kazandı.",0,"Kanıtlanabilir."],
+ ["Bu kitabı okumayan çok şey kaybeder.",1,"Kişisel yargı."],
+ ["Aziz Sancar 2015 yılında Nobel Kimya Ödülü'nü aldı.",0,"Kanıtlanabilir."],
+ ["Takımımızın kaptanı en cesur oyuncudur.",1,"Kişisel değerlendirme."],
+ ["Kitap 12 bölümden oluşuyor.",0,"Sayılabilir, doğrulanabilir."],
+ ["Yazarın anlatımı oldukça sürükleyici.",1,"Beğeni bildiriyor."]],"Bu yargı nesnel mi, öznel mi?");
+W.trBenzerOlumsuz=el=>trSinifla(el,["Benzerlik","Olumsuzluk"],[
+ ["Gökyüzü sanki bir mavi örtü gibiydi.",0,"“sanki, gibi”."],["Maalesef toplantıya yetişemedim.",1,"“maalesef”."],
+ ["Kazağının rengi mavimsi bir griydi.",0,"“-msı/-msi” benzerlik."],["Bu işi yapmak asla kolay değil.",1,"“asla, değil”."],
+ ["Âdeta uçarak sahneye çıktı.",0,"“âdeta”."],["Ödevini yapmadan oyuna başlamadı.",1,"“-ma/-me”."],
+ ["Kardeşi de aynı şekilde düşünüyordu.",0,"“aynı şekilde”."],["Susuz kalan çiçekler soldu.",1,"“-sız/-süz” yokluk bildirir."],
+ ["Yorgunmuş gibi davranıyordu.",0,"“-mış gibi”."],["Ne yazık ki bilet kalmamış.",1,"“ne yazık ki”."]],"Cümledeki yapı hangi işlevde?");
+W.trBuyukHarf=el=>trSinifla(el,["Doğru yazılmış","Yanlış yazılmış"],[
+ ["Ankara'da Anıtkabir'i ziyaret ettik.",0,"Özel adlar büyük harfle başlar, ekler kesmeyle ayrılır."],
+ ["Bayram'da dedemlere gittik.",1,"Bayram özel ad değilse küçük yazılır: bayramda. (Ramazan Bayramı gibi adlarda büyük.)"],
+ ["Türkiye Büyük Millet Meclisi 23 Nisan 1920'de açıldı.",0,"Kurum adlarının her kelimesi büyük harfle başlar."],
+ ["dedem her sabah gazete okur.",1,"Cümle büyük harfle başlar."],
+ ["Bu yaz Karadeniz'e gideceğiz.",0,"Deniz adı özel addır."],
+ ["Ömer Seyfettin'in hikâyelerini severim.",0,"Kişi adı büyük harfle başlar."],
+ ["Pazartesi günü Matematik sınavı var.",1,"Ders adları ve gün adları cümle ortasında küçük yazılır: pazartesi, matematik."],
+ ["Süleymaniye Camii, Mimar Sinan'ın eseridir.",0,"Unvan ve yapı adları büyük harfle başlar."]],"Büyük harf kullanımı doğru mu?");

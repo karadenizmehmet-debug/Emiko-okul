@@ -106,6 +106,159 @@
    ],
    "ipucu": "Kafiyeden önce **redifi at**; hece sayısı = **ünlü** sayısı.",
    "ezber": "**Yorum = bence + çünkü + örneğin + sonuç.**"
+  },
+  {
+   "id": "t3",
+   "no": "4. Tema",
+   "ad": "İletişim ve Sosyal İlişkiler",
+   "ikon": "konusma",
+   "hap": [
+    "İletişim: gönderici → ileti → kanal → alıcı → **geri bildirim**.",
+    "**Ben dili** suçlamaz: “... olunca ... hissediyorum.” Sen dili suçlar.",
+    "Metin yapıları: **karşılaştırma** (oysa, ise), **neden-sonuç** (bu yüzden), **sorun-çözüm**, **sıralama** (önce, ardından), **tanımlama**.",
+    "**Amaç:** -mak için, amacıyla, diye, üzere. **Koşul:** -sa/-se, eğer, şayet, -dıkça.",
+    "“-dığı için” **neden** bildirir, amaç değil.",
+    "**Özet:** ana fikir + önemli bilgi, **kendi cümlelerinle**, yorum yok.",
+    "Geçiş: öncelikle, ayrıca, ancak, örneğin, **sonuç olarak**."
+   ],
+   "tablo": {
+    "b": "Amaç · koşul · neden",
+    "h": [
+     "",
+     "Soru",
+     "Örnek"
+    ],
+    "s": [
+     [
+      "Amaç",
+      "Ne için?",
+      "Okumak için"
+     ],
+     [
+      "Koşul",
+      "Hangi şartla?",
+      "Gelirsen"
+     ],
+     [
+      "Neden",
+      "Niçin oldu?",
+      "Yağdığı için"
+     ]
+    ]
+   },
+   "tuzak": [
+    [
+     "“için” hep amaçtır.",
+     "“-dığı için” nedendir."
+    ],
+    [
+     "Özet metinden kopyalanır.",
+     "Kendi cümlelerinle yazılır."
+    ]
+   ],
+   "ipucu": "Metin yapısı sorusunda **ipucu sözcüğü** bul: bu yüzden, oysa, önce...",
+   "ezber": "**Suçlama yok, duygu var.**"
+  },
+  {
+   "id": "t4",
+   "no": "5. Tema",
+   "ad": "Bilim ve Teknoloji",
+   "ikon": "gezegen",
+   "hap": [
+    "Hikâye unsurları: **olay, kişiler (başkişi), yer, zaman, anlatıcı**.",
+    "Anlatıcı: **1. kişi** “ben” · **3. kişi** “o”. Anlatıcı ≠ yazar.",
+    "Bölümler: **giriş** (tanıtım) → **gelişme** (sorun) → **sonuç** (çözüm).",
+    "**Benzetme** (gibi), **kişileştirme** (insan özelliği), **konuşturma**, **abartma**.",
+    "**Açık** ifade doğrudan, **örtük** ifade dolaylı söyler.",
+    "Tartışma: **görüş + gerekçe + kanıt**, karşı görüşe saygı.",
+    "Bağlantı: bence, çünkü, ancak, örneğin, kısacası."
+   ],
+   "tablo": {
+    "b": "Söz sanatları",
+    "h": [
+     "",
+     "İşaret",
+     "Örnek"
+    ],
+    "s": [
+     [
+      "Benzetme",
+      "gibi",
+      "yıldız gibi göz"
+     ],
+     [
+      "Kişileştirme",
+      "insan özelliği",
+      "robot yoruldu"
+     ],
+     [
+      "Konuşturma",
+      "konuşur",
+      "saat “Kalk!” dedi"
+     ],
+     [
+      "Abartma",
+      "aşırı",
+      "bin yıl bekledim"
+     ]
+    ]
+   },
+   "tuzak": [
+    [
+     "Anlatıcı yazardır.",
+     "Anlatıcı hikâyedeki sestir."
+    ],
+    [
+     "Örtük ifade doğrudan söyler.",
+     "Dolaylı söyler."
+    ]
+   ],
+   "ipucu": "Paragraf yazarken **görüş + çünkü + örneğin + ancak + kısacası** kalıbını kullan.",
+   "ezber": "**Gibi benzetir, insanlaştıran kişileştirir, konuşturan konuşturur.**"
+  },
+  {
+   "id": "t5",
+   "no": "6. Tema",
+   "ad": "Lider Ruhlar",
+   "ikon": "yildiz",
+   "hap": [
+    "**Değerlendirme:** ölçütlere göre olumlu-olumsuz yönler. **Eleştiri:** gerekçe ve kanıtla inceleme.",
+    "Yapıcı eleştiri: **olumlu yön → eksik + gerekçe → öneri**.",
+    "**Nesnel** kanıtlanır; **öznel** kişiden kişiye değişir (bence, güzel, sıkıcı).",
+    "Probleme çözüm: belirle → neden → yollar → seç → **gerekçelendir**.",
+    "**Olumsuzluk:** değil, asla, maalesef, -sız, -ma. **Benzerlik:** gibi, sanki, âdeta, -msı.",
+    "Büyük harf: kişi, yer, kurum, eser adları; **gün, ay, ders adları cümle içinde küçük**.",
+    "**Ahilik:** dürüstlük ve meslek ahlakı."
+   ],
+   "tablo": {
+    "b": "Nesnel mi, öznel mi?",
+    "h": [
+     "",
+     "Örnek"
+    ],
+    "s": [
+     [
+      "Nesnel",
+      "Kitap 120 sayfa."
+     ],
+     [
+      "Öznel",
+      "Kitap çok sürükleyici."
+     ]
+    ]
+   },
+   "tuzak": [
+    [
+     "Eleştiri = kötülemek.",
+     "Gerekçeli inceleme; iyi yön de söylenir."
+    ],
+    [
+     "Her pazartesi büyük yazılır.",
+     "Belirli tarih değilse küçük."
+    ]
+   ],
+   "ipucu": "Kendine sor: **ölçebilir, kanıtlayabilir miyim?** Evetse nesnel.",
+   "ezber": "**Kanıt nesnel, beğeni öznel.**"
   }
  ]
 }

@@ -126,7 +126,8 @@ GORSEL = {
 BASLIK = {("ing", "t1"): ("İngilizce 6", "1. Tema · School Life", "1. Dönem 1. Yazılıya Hazırlık"),
           ("din", "t1"): ("Din Kültürü 6", "1. Ünite · Peygamber ve İlahi Kitap İnancı · Senaryo 2", "1. Dönem 1. Yazılıya Hazırlık"),
           ("tr", "t2"): ("Türkçe 6", "2-3. Tema · Bağımsızlık Yolu · Farklı Dünyalar", "1. Dönem 2. Yazılıya Hazırlık"),
-          ("ing", "t3"): ("İngilizce 6", "2-3. Tema · Classroom Life · Personal Life", "1. Dönem 2. Yazılıya Hazırlık")}
+          ("ing", "t3"): ("İngilizce 6", "2-3. Tema · Classroom Life · Personal Life", "1. Dönem 2. Yazılıya Hazırlık"),
+          ("tr", "t4"): ("Türkçe 6", "4-5. Tema · İletişim ve Sosyal İlişkiler · Bilim ve Teknoloji", "2. Dönem 1. Yazılıya Hazırlık")}
 
 # ------------------------------------------------------------------ CEVAP YERİ
 def satir_sayisi(it):
