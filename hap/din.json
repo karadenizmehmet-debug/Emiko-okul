@@ -150,6 +150,95 @@
    ],
    "ipucu": "Örnek olay sorusunda önce **değeri adlandır**, sonra **neden** öyle olduğunu yaz.",
    "ezber": "**Doğruluk güven, merhamet huzur getirir.**"
+  },
+  {
+   "id": "t4",
+   "no": "4. Ünite",
+   "ad": "Peygamberliğinden Önce Hz. Muhammed",
+   "ikon": "kubbe",
+   "hap": [
+    "**Mekke:** kurak vadi, ticaret kavşağı; önemi **Kâbe**'den gelir.",
+    "**Cahiliye:** putperestlik, kabile taassubu, kan davası, kız çocuğunun değersiz görülmesi.",
+    "**571 Fil Yılı**'nda doğdu. Baba **Abdullah** (doğmadan vefat), anne **Âmine**, sütanne **Halime**.",
+    "6 yaşında annesini, 8 yaşında dedesi **Abdülmuttalib**'i kaybetti; amcası **Ebû Tâlib** baktı.",
+    "Gençlikte **Hilfulfudul**, ticaret, **el-Emin**; 25 yaşında **Hz. Hatice** ile evlilik.",
+    "35 yaşında **Kâbe hakemliği**: Hacerülesved örtüyle taşındı, kan dökülmedi.",
+    "**Fil suresi:** Mekkî, **5 ayet**; Ebrehe'nin ordusu, ebâbîl kuşları."
+   ],
+   "zincir": {
+    "b": "Hayat çizgisi",
+    "m": [
+     "571 doğum",
+     "6 yaş anne",
+     "8 yaş dede",
+     "25 yaş evlilik",
+     "35 yaş hakemlik",
+     "40 yaş vahiy"
+    ]
+   },
+   "tuzak": [
+    [
+     "Cahiliye = okuma bilmemek.",
+     "Allah'ı tanımama, haksızlık."
+    ],
+    [
+     "Fil suresi 7 ayet.",
+     "5 ayet."
+    ]
+   ],
+   "ipucu": "Fil suresinde **ebâbîl** = sürü sürü kuşlar, **siccîl** = pişmiş çamur.",
+   "ezber": "**Fil Yılı = doğum yılı = 571.**"
+  },
+  {
+   "id": "t5",
+   "no": "5. Ünite",
+   "ad": "Kültürümüzdeki Dinî Motifler",
+   "ikon": "mahya",
+   "hap": [
+    "Din ve kültür birbirini etkiler. **Gelenek, edebiyat, musiki**de dinin izleri var.",
+    "Gelenek: **isim koyma** (kulağa ezan), mevlit, kız isteme, asker uğurlama, taziye.",
+    "Ramazan: **mahya**, **mukabele**, diş kirası, **zimem defteri**; sadaka taşı, aşure, vakıflar.",
+    "Edebiyat: Yesevî **Divan-ı Hikmet**, Mevlânâ **Mesnevî**, **Yunus Emre** ilahileri, Süleyman Çelebi **Mevlid**.",
+    "Şiir: **tevhit** (birlik), **münacat** (dua), **na't** (Peygamber övgüsü), ilahi.",
+    "Musiki: **ezan**, kamet, ilahi, **salavat**, Tekbir (bestesi **Itrî**)."
+   ],
+   "tablo": {
+    "b": "Eser ve sahibi",
+    "h": [
+     "",
+     "Eser"
+    ],
+    "s": [
+     [
+      "Yesevî",
+      "Divan-ı Hikmet"
+     ],
+     [
+      "Mevlânâ",
+      "Mesnevî"
+     ],
+     [
+      "S. Çelebi",
+      "Mevlid"
+     ],
+     [
+      "Itrî",
+      "Tekbir bestesi"
+     ]
+    ]
+   },
+   "tuzak": [
+    [
+     "Mevlid'i Yunus Emre yazdı.",
+     "Süleyman Çelebi yazdı."
+    ],
+    [
+     "Na't Allah'ın birliğini anlatır.",
+     "Peygamberi över; tevhit birliği anlatır."
+    ]
+   ],
+   "ipucu": "Soruda önce sor: **gelenek mi, edebiyat mı, musiki mi?**",
+   "ezber": "**Mahya minarede, Mevlid Çelebi'de, Tekbir Itrî'de.**"
   }
  ]
 }

@@ -157,3 +157,30 @@ W.phGencler=el=>{
   function draw(){const g=G[k];$("#pgC",el).innerHTML=`<span class="pill accp">${g[1]}</span><h3>${g[0]}</h3><p>${g[2]}</p><p><b>Bize öğrettiği:</b> ${g[3]}</p>`;$$("#pgS button",el).forEach(b=>b.setAttribute("aria-pressed",+b.dataset.k===k))}
   $$("#pgS button",el).forEach(b=>b.onclick=()=>{k=+b.dataset.k;draw()});draw();
 };
+
+/* ===== 3. Ünite · Rehberim Peygamberim ===== */
+function phSec(el,S,O,soru){
+  let i=0,p=0,cev=false;const sira=[...S.keys()].sort(()=>Math.random()-.5);
+  el.innerHTML=`<p class="say" id="pcQ"></p><div class="ctrls"><span class="seg">${O.map((o,k)=>`<button data-k="${k}">${o}</button>`).join("")}</span></div><div class="ctrls" style="margin-top:8px"><button class="btn ghost" id="pcN">Sonraki</button><span class="pill accp" id="pcP">Puan: 0</span></div><div class="say" id="pcX"></div>`;
+  const show=()=>{cev=false;$("#pcQ",el).innerHTML=`<b>${i+1}/${S.length}.</b> ${S[sira[i]][0]}`;$("#pcX",el).textContent=soru;$$(".seg button",el).forEach(b=>b.setAttribute("aria-pressed","false"))};
+  $$(".seg button",el).forEach(b=>b.onclick=()=>{if(cev||i<0)return;cev=true;const s=S[sira[i]],ok=+b.dataset.k===s[1];if(ok)p++;b.setAttribute("aria-pressed","true");$("#pcP",el).textContent="Puan: "+p;$("#pcX",el).innerHTML=`${ok?"✓ Doğru.":"✗ Doğrusu: "+O[s[1]]+"."} ${s[2]}`});
+  $("#pcN",el).onclick=()=>{if(i<S.length-1){i++;show()}else{$("#pcQ",el).innerHTML=`<b>Bitti!</b> ${S.length} durumdan ${p} doğru.`;i=-1;p=0;cev=true;$("#pcP",el).textContent="Puan: 0"}};
+  show();
+}
+W.phSukur=el=>phSec(el,[
+  ["Peygamberimiz sevindirici bir haber aldığında ne yapardı?",0,"Hemen secdeye kapanarak Allah'a şükrederdi (şükür secdesi)."],
+  ["Peygamberimiz yemekten kalkınca ne derdi?",1,"“Bizi yediren, içiren ve Müslüman kılan Allah'a hamdolsun.” diye hamd ederdi."],
+  ["Oğlu İbrahim vefat ettiğinde Peygamberimiz nasıl davrandı?",2,"Gözleri yaşardı; ama Allah'ın razı olmayacağı bir söz söylemedi, sabretti."],
+  ["Geceleri ayakları şişinceye kadar namaz kılmasının sebebi sorulduğunda ne dedi?",0,"“Şükreden bir kul olmayayım mı?” dedi. İbadet de bir şükürdür."],
+  ["Bir iyilik gördüğünde Peygamberimiz ne yapardı?",3,"İyilik yapana teşekkür eder, karşılık verirdi: “İnsanlara teşekkür etmeyen Allah'a da şükretmez.”"],
+  ["Zor bir durumla karşılaştığında Peygamberimiz ne yapardı?",2,"“Her hâlükârda Allah'a hamdolsun.” der, sabırla tevekkül ederdi."]],
+  ["Şükür secdesi / ibadet","Hamd etmek","Sabretmek","Teşekkür etmek"],"Peygamberimizin tutumu hangisidir?");
+W.phNamazGun=el=>{
+  const V=[["Sabah",0.06,"Güneş doğmadan önce. Peygamberimiz sabahın iki rekât sünnetini hiç bırakmazdı."],["Öğle",0.5,"Güneş tepe noktasını geçince."],["İkindi",0.7,"Gölgeler uzarken."],["Akşam",0.94,"Güneş batınca."],["Yatsı",1.1,"Hava tamamen kararınca."]];
+  el.innerHTML=`<div class="ctrls"><label for="ngT">Günün saati <input type="range" id="ngT" min="0" max="${V.length-1}" value="0"></label><span class="pill accp" id="ngV"></span></div><div class="svgbox" style="margin-top:8px"><svg viewBox="0 0 360 170" id="ngS" role="img" aria-label="Namaz vakitleri"></svg></div><div class="say" id="ngX"></div>`;
+  function draw(){const i=+$("#ngT",el).value,v=V[i],f=Math.min(v[1],1),a=Math.PI*(1-f),x=180+140*Math.cos(a),y=150-110*Math.sin(a),gece=v[1]>1||v[1]<.1;
+    let s=`<rect width="360" height="170" fill="${gece?"#141c33":i===3?"#f0a060":"#cfe6ff"}"/><path d="M40 150A140 110 0 0 1 320 150" fill="none" stroke="var(--line)" stroke-dasharray="4 4"/>${v[1]>.1&&v[1]<=1?`<circle cx="${x}" cy="${y}" r="14" fill="#ffd84a"/>`:`<circle cx="300" cy="40" r="12" fill="#f5f2e7"/><circle cx="306" cy="36" r="11" fill="#141c33"/>`}<rect y="150" width="360" height="20" fill="#5b8a4a"/>`;
+    V.forEach((w,j)=>{const ff=Math.min(w[1],1),aa=Math.PI*(1-ff);s+=`<text x="${180+150*Math.cos(aa)}" y="${Math.min(146,150-122*Math.sin(aa))}" text-anchor="middle" font-size="10" fill="${gece?"#fff":"#222"}">${w[0]}</text>`});
+    $("#ngS",el).innerHTML=s;$("#ngV",el).textContent=v[0]+" namazı";$("#ngX",el).innerHTML=`${v[2]} Peygamberimiz namazı “gözümün nuru” olarak görür, savaşta, yolculukta, hastalıkta bile vaktinde kılmaya özen gösterirdi.`}
+  $("#ngT",el).oninput=draw;draw();
+};

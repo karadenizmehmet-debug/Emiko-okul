@@ -162,3 +162,62 @@ W.dinAdap=el=>dinSec(el,[
   ["“Teşekkür ederim” demek",1,"İletişim."],
   ["Tabağa yiyebileceği kadar almak",2,"Sofra adabı, israf etmemek."],
   ["Arkadaşının fotoğrafını izinsiz paylaşmamak",3,"Dijital nezaket ve mahremiyet."]],["Selamlaşma","İletişim","Sofra","Dijital"]);
+
+/* ===== 4. Ünite · Peygamberliğinden Önce Hz. Muhammed ===== */
+W.dinSiyerSerit=el=>{
+  const D=[["571","Doğumu","Mekke'de, Fil Olayı'nın yaşandığı yıl doğdu. Babası Abdullah o doğmadan vefat etmişti; annesi Âmine'dir."],
+   ["Bebeklik","Sütannesi Halime","Mekkeliler çocuklarını temiz havada büyüsün diye çöl kabilelerine verirdi. O, Benî Sa'd kabilesinden Halime'nin yanında büyüdü."],
+   ["6 yaş","Annesini kaybetti","Annesi Âmine, Medine dönüşü Ebvâ'da vefat etti. Bakımını dedesi Abdülmuttalib üstlendi."],
+   ["8 yaş","Dedesini kaybetti","Dedesi vefat edince amcası Ebû Tâlib onu himayesine aldı."],
+   ["Çocukluk","Çobanlık","Amcasına yardım etmek için Mekkelilerin koyunlarını güttü; emeğiyle kazanmayı öğrendi."],
+   ["12 yaş","Şam yolculuğu","Amcasıyla ticaret kervanına katıldı. Yolda Rahip Bahîra onda peygamberlik işaretleri gördüğünü söyledi."],
+   ["Gençlik","Hilfulfudul","Haksızlığa uğrayanları korumak için kurulan Erdemliler Topluluğu'na katıldı."],
+   ["Gençlik","Muhammedü'l-Emin","Dürüstlüğü ve güvenilirliği nedeniyle Mekkeliler ona “el-Emin” (güvenilir) dedi; ticarette doğruluğuyla tanındı."],
+   ["25 yaş","Hz. Hatice ile evlilik","Ticaretini yürüttüğü Hz. Hatice ile evlendi. Çocukları: Kasım, Zeynep, Rukiye, Ümmü Gülsüm, Fâtıma, Abdullah."],
+   ["35 yaş","Kâbe hakemliği","Kâbe onarılırken Hacerülesved'i yerine koyma tartışmasını taşı bir örtüye koyup her kabileden birine tutturarak çözdü."],
+   ["40 yaş","Peygamberlik","Hira mağarasında ilk vahiy geldi. (Bu dönem peygamberlik öncesinin sonudur.)"]];
+  el.innerHTML=`<div class="ctrls"><label for="ssT">Hayat çizgisi <input type="range" id="ssT" min="0" max="${D.length-1}" value="0"></label><span class="pill accp" id="ssY"></span></div><div class="svgbox" style="margin-top:8px"><svg viewBox="0 0 360 50" id="ssS"></svg></div><div class="tlcard" id="ssC" style="margin-top:8px"></div>`;
+  function draw(){const i=+$("#ssT",el).value,d=D[i];$("#ssY",el).textContent=d[0];$("#ssC",el).innerHTML=`<h3>${d[1]}</h3><p>${d[2]}</p>`;
+    let s=`<line x1="14" y1="25" x2="346" y2="25" stroke="var(--line)" stroke-width="4"/>`;D.forEach((_,j)=>{const x=14+j*332/(D.length-1);s+=`<circle cx="${x}" cy="25" r="${j===i?9:5}" fill="${j<=i?"var(--d-din)":"var(--surface2)"}" stroke="var(--ink)"/>`});$("#ssS",el).innerHTML=s}
+  $("#ssT",el).oninput=draw;draw();
+};
+W.dinFil=el=>dinSatir(el,[
+  ["Elem tera keyfe fe'ale rabbüke bi ashâbi'l-fîl.","Rabbinin fil sahiplerine ne yaptığını görmedin mi?","Allah, kutsal mekânı Kâbe'yi korumuştur."],
+  ["Elem yec'al keydehüm fî tadlîl.","Onların tuzaklarını boşa çıkarmadı mı?","Kötü niyetli planlar Allah'ın iradesi karşısında başarıya ulaşamaz."],
+  ["Ve ersele aleyhim tayran ebâbîl.","Üzerlerine sürü sürü kuşlar gönderdi.","Allah'ın gücü her şeye yeter; en küçük canlıyla bile büyük orduyu durdurabilir."],
+  ["Termîhim bi hicâratin min siccîl.","Onlara pişmiş çamurdan taşlar atıyorlardı.","Güç ve kibir insanı kurtarmaz."],
+  ["Fe ce'alehüm ke'asfin me'kûl.","Sonunda onları yenilmiş ekin yaprağı gibi yaptı.","Haksız saldırının sonu hüsrandır; Allah'a güvenmeliyiz."]],"Fil Suresi");
+W.dinCahiliye=el=>dinSec(el,[
+  ["Kız çocuklarının değersiz görülmesi",0,"Cahiliye döneminde bazı kabileler kız çocuklarını istemez, hatta diri diri gömerdi. İslam bunu kesin olarak yasakladı."],
+  ["Kabile bağlılığının adaletten üstün tutulması",0,"“Kabilem haklı da olsa haksız da olsa desteklerim.” anlayışı yaygındı."],
+  ["Kâbe'nin kutsal kabul edilmesi",1,"Kâbe, Hz. İbrahim'den beri kutsal kabul edilir; o dönemde de saygı görüyordu ama içi putlarla doluydu."],
+  ["Kan davaları ve uzun kabile savaşları",0,"Küçük kavgalar yıllarca süren savaşlara dönüşebiliyordu."],
+  ["Panayırlarda şiir yarışmaları",1,"Ukâz gibi panayırlarda ticaret yapılır, şiirler okunurdu; Arap dili ve edebiyatı gelişmişti."],
+  ["Putlara tapılması",0,"Kâbe'nin içinde ve çevresinde yüzlerce put vardı."],
+  ["Misafire ikram edilmesi",1,"Cömertlik ve misafirperverlik övülen değerlerdendi."]],["Olumsuz durum","Olumlu / süregelen değer"]);
+
+/* ===== 5. Ünite · Kültürümüzdeki Dinî Motifler ===== */
+W.dinMotif=el=>dinSec(el,[
+  ["Yeni doğan bebeğin kulağına ezan okunup ismi söylenmesi",0,"İsim koyma geleneği."],
+  ["Yunus Emre'nin ilahileri",1,"Edebiyatımızda dinin izi."],
+  ["Ezanın makamla okunması",2,"Musikimizde dinin izi."],
+  ["Asker uğurlamada dualar edilmesi",0,"Gelenek."],
+  ["Süleyman Çelebi'nin Mevlid'i (Vesîletü'n-Necât)",1,"Peygamberimizin doğumunu anlatan manzum eser."],
+  ["Bayram sabahı büyüklerin elinin öpülmesi",0,"Dinî bayram geleneği."],
+  ["Itrî'nin bestelediği Tekbir",2,"Bayramlarda okunan Tekbir bestesi musiki mirasımızdır."],
+  ["Mevlânâ'nın Mesnevî'si",1,"Edebiyat."],
+  ["Ramazan'da camilerde mukabele okunması",0,"Gelenek: Kur'an'ın baştan sona takip edilerek okunması."],
+  ["Salavat ve kasidelerin okunması",2,"Musiki."],
+  ["Hoca Ahmed Yesevî'nin Divan-ı Hikmet'i",1,"Edebiyat."],
+  ["Taziyede ölenin ailesine yemek götürülmesi",0,"Gelenek: yardımlaşma ve teselli."]],["Gelenek","Edebiyat","Musiki"]);
+W.dinMahya=el=>{
+  const Y=["HOŞ GELDİN YA ŞEHR-İ RAMAZAN","ORUÇ SABIRDIR","PAYLAŞ","KUR'AN AYI","AFFET","ALLAH RIZASI İÇİN"];
+  let k=0;
+  el.innerHTML=`<div class="ctrls" style="flex-wrap:wrap">${Y.map((y,i)=>`<button class="btn ghost" data-i="${i}">${y}</button>`).join("")}</div><div class="svgbox" style="margin-top:10px"><svg viewBox="0 0 360 190" id="mhS" role="img" aria-label="Mahya"></svg></div><div class="say">Ramazan'da iki minare arasına gerilen ipe ışıklarla yazılan yazıya <b>mahya</b> denir. Yaklaşık 400 yıllık bu gelenek dünyada yalnızca bizde vardır; mahya ustaları bu sanatı yaşatır.</div>`;
+  function draw(){const t=Y[k],n=t.length,w=Math.min(14,250/n);
+    let s=`<rect width="360" height="190" fill="#0f1a33"/>`;for(let i=0;i<30;i++)s+=`<circle cx="${(i*73)%360}" cy="${(i*41)%90}" r="1" fill="#fff" opacity=".6"/>`;
+    s+=`<path d="M40 190V40l6-14 6 14v150M308 190V40l6-14 6 14v150" fill="#c9ccd6"/><path d="M90 190v-50a90 50 0 0 1 180 0v50z" fill="#9aa0b0"/><path d="M52 60Q180 80 308 60" fill="none" stroke="#555" stroke-width="1"/>`;
+    [...t].forEach((c,i)=>{const x=180-(n*w)/2+i*w+w/2;s+=`<text x="${x}" y="${78}" text-anchor="middle" font-size="${w*1.3}" font-weight="800" fill="#ffd84a" style="filter:drop-shadow(0 0 3px #ffb300)">${c}</text>`});
+    $("#mhS",el).innerHTML=s;$$("[data-i]",el).forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===k))}
+  $$("[data-i]",el).forEach(b=>b.onclick=()=>{k=+b.dataset.i;draw()});draw();
+};
