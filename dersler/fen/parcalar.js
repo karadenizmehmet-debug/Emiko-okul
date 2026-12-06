@@ -463,3 +463,183 @@ W.renkGor=el=>{
   $$("#rgI button",el).forEach(b=>b.onclick=()=>{isik=b.dataset.k;draw()});
   draw();
 };
+
+/* ===== 5. Tema · Maddenin Ayırt Edici Özellikleri ===== */
+W.genlesme=el=>{
+  const M={kati:{ad:"Demir çubuk (katı)",k:.35},sivi:{ad:"Renkli su (sıvı)",k:1},gaz:{ad:"Balondaki hava (gaz)",k:2.2}};
+  let m="kati";
+  el.innerHTML=`<div class="ctrls"><span class="seg" id="gnM">${Object.keys(M).map(k=>`<button data-k="${k}">${M[k].ad}</button>`).join("")}</span></div>
+  <div class="ctrls" style="margin-top:8px"><label for="gnT">Sıcaklık <input type="range" id="gnT" min="0" max="100" value="20"><span class="pill" id="gnV">20 °C</span></label></div>
+  <div class="svgbox" style="margin-top:10px"><svg viewBox="0 0 360 170" id="gnS" role="img" aria-label="Genleşme modeli"></svg></div><div class="say" id="gnX"></div>`;
+  function draw(){
+    const t=+$("#gnT",el).value,f=t/100,k=M[m].k;$("#gnV",el).textContent=t+" °C";
+    const hot=`hsl(${210-190*f} 80% 55%)`;let s=gridBg(360,170);
+    if(m==="kati"){const L=200+30*k*f*2.2;s+=`<rect x="30" y="60" width="${L}" height="26" rx="4" fill="#8a8f99" stroke="${hot}" stroke-width="3"/><line x1="230" y1="40" x2="230" y2="110" stroke="var(--bad)" stroke-dasharray="4 3"/><text x="226" y="126" text-anchor="end" font-size="11" fill="var(--muted)">0 °C'deki boy</text>`;}
+    if(m==="sivi"){const h=40+70*f;s+=`<rect x="60" y="120" width="60" height="40" rx="8" fill="${hot}" opacity=".85"/><rect x="82" y="20" width="16" height="104" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="84" y="${122-h}" width="12" height="${h}" fill="${hot}"/><text x="140" y="${126-h}" font-size="12" fill="var(--ink)">sıvı seviyesi</text>`;}
+    if(m==="gaz"){const r=34+26*f;s+=`<rect x="70" y="120" width="70" height="44" rx="6" fill="${hot}" opacity=".5"/><path d="M95 120v-22h20v22" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="105" cy="${96-r}" r="${r}" fill="#e05a8a" opacity=".85"/>`;}
+    const n=12,gap=4+7*f*k;for(let i=0;i<n;i++){const x=268+(i%4)*(8+gap),y=40+Math.floor(i/4)*(8+gap);s+=`<circle cx="${x+(Math.sin(i*7+t)*f*2)}" cy="${y}" r="4" fill="${hot}"/>`}
+    s+=`<text x="262" y="150" font-size="11" fill="var(--muted)">tanecikler</text>`;
+    $("#gnS",el).innerHTML=s;
+    $("#gnX",el).innerHTML=`Isınınca tanecikler <b>daha hızlı</b> hareket eder, aralarındaki <b>boşluk artar</b> → hacim artar (<b>genleşme</b>). Soğuyunca tersi olur (<b>büzülme</b>). ${m==="gaz"?"Gazlar en çok genleşir.":m==="sivi"?"Sıvılar katılardan daha çok genleşir.":"Katılar en az genleşir ama genleşme yine de önemlidir: raylar, köprüler!"} <b>Tanecik büyümez</b>, yalnızca aradaki boşluk değişir.`;
+    $$("#gnM button",el).forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===m));
+  }
+  $$("#gnM button",el).forEach(b=>b.onclick=()=>{m=b.dataset.k;draw()});$("#gnT",el).oninput=draw;draw();
+};
+W.halGrafik=el=>{
+  const M={su:{ad:"Saf su",e:0,k:100,min:-30,max:130},alk:{ad:"Etil alkol",e:-114,k:78,min:-140,max:110}};
+  let m="su";
+  el.innerHTML=`<div class="ctrls"><span class="seg" id="hgM">${Object.keys(M).map(k=>`<button data-k="${k}">${M[k].ad}</button>`).join("")}</span></div>
+  <div class="ctrls" style="margin-top:8px"><label for="hgT">Isıtma süresi <input type="range" id="hgT" min="0" max="100" value="0"></label><span class="pill accp" id="hgV"></span></div>
+  <div class="svgbox" style="margin-top:10px"><svg viewBox="0 0 360 190" id="hgS" role="img" aria-label="Isıtma grafiği"></svg></div><div class="say" id="hgX"></div>`;
+  function T(p,d){const seg=[[0,15,d.min,d.e],[15,35,d.e,d.e],[35,65,d.e,d.k],[65,90,d.k,d.k],[90,100,d.k,d.max]];for(const[a,b,t1,t2]of seg)if(p<=b)return t1+(t2-t1)*(p-a)/(b-a);return d.max}
+  function hal(p){return p<15?"katı":p<35?"katı + sıvı (eriyor)":p<65?"sıvı":p<90?"sıvı + gaz (kaynıyor)":"gaz"}
+  function draw(){
+    const d=M[m],p=+$("#hgT",el).value,y=t=>170-150*(t-d.min)/(d.max-d.min),x=q=>40+3*q;
+    let pts="";for(let q=0;q<=p;q++)pts+=`${x(q)},${y(T(q,d))} `;
+    const t=T(p,d);
+    $("#hgS",el).innerHTML=`${gridBg(360,190)}<line x1="40" y1="10" x2="40" y2="172" stroke="var(--ink)"/><line x1="40" y1="172" x2="345" y2="172" stroke="var(--ink)"/>
+    <line x1="40" y1="${y(d.e)}" x2="345" y2="${y(d.e)}" stroke="var(--teal)" stroke-dasharray="4 3"/><text x="44" y="${y(d.e)-4}" font-size="11" fill="var(--teal)">erime = donma noktası ${d.e} °C</text>
+    <line x1="40" y1="${y(d.k)}" x2="345" y2="${y(d.k)}" stroke="var(--bad)" stroke-dasharray="4 3"/><text x="44" y="${y(d.k)-4}" font-size="11" fill="var(--bad)">kaynama noktası ${d.k} °C</text>
+    <polyline points="${pts}" fill="none" stroke="var(--acc)" stroke-width="3"/><circle cx="${x(p)}" cy="${y(t)}" r="5" fill="var(--acc)"/>
+    <text x="300" y="186" font-size="11" fill="var(--muted)">zaman →</text><text x="4" y="14" font-size="11" fill="var(--muted)">°C</text>`;
+    $("#hgV",el).textContent=`${Math.round(t)} °C · ${hal(p)}`;
+    const plato=(p>=15&&p<35)||(p>=65&&p<90);
+    $("#hgX",el).innerHTML=plato?`Isı veriliyor ama sıcaklık <b>sabit</b>! Verilen ısı hâl değişimine harcanıyor. Saf maddelerde erime ve kaynama sıcaklığı <b>sabittir</b>, bu yüzden <b>ayırt edicidir</b>.`:`Hâl değişimi yokken verilen ısı sıcaklığı <b>artırır</b>. ${d.ad}: erime ${d.e} °C, kaynama ${d.k} °C (deniz seviyesinde).`;
+    $$("#hgM button",el).forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===m));
+  }
+  $$("#hgM button",el).forEach(b=>b.onclick=()=>{m=b.dataset.k;$("#hgT",el).value=0;draw()});$("#hgT",el).oninput=draw;draw();
+};
+W.yogunlukLab=el=>{
+  const M={su:["Su",1,"#4aa3e0"],zy:["Zeytinyağı",.92,"#c9b030"],buz:["Buz",.92,"#bfe6ff"],tah:["Tahta (çam)",.5,"#b07a3e"],al:["Alüminyum",2.7,"#b9c0c8"],dem:["Demir",7.9,"#6b6f78"],alt:["Altın",19.3,"#e0b030"]};
+  let m="tah";
+  el.innerHTML=`<div class="ctrls"><span class="seg" id="ylM">${Object.keys(M).map(k=>`<button data-k="${k}">${M[k][0]}</button>`).join("")}</span></div>
+  <div class="ctrls" style="margin-top:8px"><label for="ylV">Hacim <input type="range" id="ylV" min="1" max="40" value="10"><span class="pill" id="ylVv"></span></label></div>
+  <div class="readout" style="margin-top:8px"><span class="pill" id="ylK"></span><span class="pill" id="ylH"></span><span class="pill accp" id="ylD"></span></div>
+  <div class="svgbox" style="margin-top:10px"><svg viewBox="0 0 360 160" id="ylS" role="img" aria-label="Kütle, hacim, yoğunluk"></svg></div><div class="say" id="ylX"></div>`;
+  function draw(){
+    const [ad,d,c]=M[m],V=+$("#ylV",el).value,k=Math.round(d*V*100)/100,f=n=>String(n).replace(".",",");
+    $("#ylVv",el).textContent=V+" cm³";$("#ylK",el).textContent=`m = ${f(k)} g`;$("#ylH",el).textContent=`V = ${V} cm³`;$("#ylD",el).textContent=`d = m/V = ${f(d)} g/cm³`;
+    const s=10+Math.cbrt(V)*9,yuz=d<1,es=d===1,wl=60,top=yuz?wl-s*(1-d)+0:es?wl:150-s;
+    $("#ylS",el).innerHTML=`${gridBg(360,160)}<rect x="150" y="${wl}" width="190" height="95" fill="#4aa3e0" opacity=".35"/><rect x="150" y="20" width="190" height="135" fill="none" stroke="var(--ink)" stroke-width="2"/>
+    <rect x="${245-s/2}" y="${top}" width="${s}" height="${s}" fill="${c}" stroke="var(--ink)"/><text x="154" y="${wl-4}" font-size="11" fill="var(--muted)">su (1 g/cm³)</text>
+    <rect x="20" y="70" width="110" height="14" rx="3" fill="var(--surface2)" stroke="var(--line)"/><text x="20" y="102" font-size="12" fill="var(--ink)">terazi: ${f(k)} g</text><rect x="${75-s/2}" y="${70-s}" width="${s}" height="${s}" fill="${c}" stroke="var(--ink)"/>`;
+    $("#ylX",el).innerHTML=`Hacmi değiştir: kütle de değişir ama <b>yoğunluk hep ${f(d)} g/cm³</b>. Yoğunluk maddenin <b>miktarına bağlı değildir</b>, ayırt edicidir. ${es?"Suyla aynı yoğunlukta: suyun içinde askıda kalır.":yuz?`Suyun yoğunluğundan <b>küçük</b> → suda <b>yüzer</b>.`:`Suyun yoğunluğundan <b>büyük</b> → suda <b>batar</b>.`}`;
+    $$("#ylM button",el).forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===m));
+  }
+  $$("#ylM button",el).forEach(b=>b.onclick=()=>{m=b.dataset.k;draw()});$("#ylV",el).oninput=draw;draw();
+};
+W.yogunlukKule=el=>{
+  const S={bal:["Bal",1.4,"#d99a1a"],su:["Su",1,"#4aa3e0"],zy:["Zeytinyağı",.92,"#c9c030"],alk:["Alkol",.79,"#d77bd4"]};
+  const C={uz:["Üzüm",1.1,"#6a2a7a"],plas:["Plastik boncuk",.95,"#ff7a3a"],man:["Mantar tıpa",.24,"#c49a6c"]};
+  let dok=[],cis=[];
+  el.innerHTML=`<div class="ctrls"><span>Dök:</span>${Object.keys(S).map(k=>`<button class="btn ghost" data-s="${k}">${S[k][0]}</button>`).join("")}</div>
+  <div class="ctrls" style="margin-top:6px"><span>At:</span>${Object.keys(C).map(k=>`<button class="btn ghost" data-c="${k}">${C[k][0]}</button>`).join("")}<button class="btn ghost" id="ykR">Boşalt</button></div>
+  <div class="svgbox" style="margin-top:10px"><svg viewBox="0 0 360 220" id="ykS" role="img" aria-label="Yoğunluk kulesi"></svg></div><div class="say" id="ykX">Sıvıları istediğin sırayla dök. Bakalım hangisi nerede duracak?</div>`;
+  function draw(){
+    const kat=[...dok].sort((a,b)=>S[b][1]-S[a][1]);let y=200,s=gridBg(360,220),sinir={};
+    kat.forEach(k=>{const h=40;y-=h;s+=`<rect x="120" y="${y}" width="120" height="${h}" fill="${S[k][2]}" opacity=".75"/><text x="248" y="${y+24}" font-size="12" fill="var(--ink)">${S[k][0]} (${String(S[k][1]).replace(".",",")})</text>`;sinir[k]=y});
+    s+=`<path d="M118 20V202H242V20" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
+    cis.forEach((c,i)=>{const d=C[c][1],ust=kat.filter(k=>S[k][1]>d);const cy=ust.length?sinir[ust[ust.length-1]]-4:192;
+      s+=`<circle cx="${140+i*22}" cy="${cy}" r="8" fill="${C[c][2]}" stroke="var(--ink)"/>`});
+    $("#ykS",el).innerHTML=s;
+    if(dok.length>1)$("#ykX",el).innerHTML=`Döküş sırası: ${dok.map(k=>S[k][0]).join(" → ")}. Ama sıvılar <b>yoğunluk sırasına</b> dizildi: en yoğun <b>en altta</b>, en az yoğun <b>en üstte</b>. ${cis.length?"Cisimler kendinden daha yoğun sıvının üstünde, daha az yoğun sıvının altında durur.":""}`;
+  }
+  $$("[data-s]",el).forEach(b=>b.onclick=()=>{if(!dok.includes(b.dataset.s))dok.push(b.dataset.s);draw()});
+  $$("[data-c]",el).forEach(b=>b.onclick=()=>{if(!cis.includes(b.dataset.c))cis.push(b.dataset.c);draw()});
+  $("#ykR",el).onclick=()=>{dok=[];cis=[];$("#ykX",el).textContent="Sıvıları istediğin sırayla dök. Bakalım hangisi nerede duracak?";draw()};draw();
+};
+
+/* ===== 6. Tema · Elektriğin İletimi ve Direnç ===== */
+W.iletkenTest=el=>{
+  const M=[["Bakır tel",1],["Demir çivi",1],["Alüminyum folyo",1],["Kurşun kalem ucu (grafit)",1],["Madenî para",1],["Plastik cetvel",0],["Tahta kalem",0],["Silgi",0],["Cam bardak",0],["Kâğıt",0],["Tuzlu su",1],["Saf su",0]];
+  let sec=null,bulunan={};
+  el.innerHTML=`<div class="ctrls" style="flex-wrap:wrap">${M.map((m,i)=>`<button class="btn ghost" data-i="${i}">${m[0]}</button>`).join("")}</div>
+  <div class="svgbox" style="margin-top:10px"><svg viewBox="0 0 360 170" id="itS" role="img" aria-label="Test devresi"></svg></div><div class="say" id="itX">Bir madde seç ve devrenin açık uçlarına bağla.</div><div class="readout" id="itR" style="margin-top:8px"></div>`;
+  function draw(){
+    const on=sec!==null&&M[sec][1]===1;
+    $("#itS",el).innerHTML=`${gridBg(360,170)}<path d="M60 130H40V40H160M200 40H320V130H230M150 130H90" fill="none" stroke="var(--ink)" stroke-width="3"/>
+    <rect x="60" y="118" width="30" height="24" fill="var(--surface2)" stroke="var(--ink)"/><text x="64" y="134" font-size="10" fill="var(--ink)">pil</text>
+    <circle cx="180" cy="40" r="18" fill="${on?"#ffd84a":"var(--surface)"}" stroke="var(--ink)" stroke-width="2"/>${on?'<circle cx="180" cy="40" r="30" fill="#ffd84a" opacity=".3"/>':''}
+    <circle cx="150" cy="130" r="5" fill="var(--bad)"/><circle cx="230" cy="130" r="5" fill="var(--bad)"/>
+    ${sec!==null?`<rect x="150" y="122" width="80" height="16" rx="4" fill="${on?"var(--amber)":"var(--muted)"}" opacity=".85"/><text x="190" y="158" text-anchor="middle" font-size="12" fill="var(--ink)">${M[sec][0]}</text>`:'<text x="190" y="158" text-anchor="middle" font-size="12" fill="var(--muted)">açık uçlar</text>'}`;
+    if(sec!==null)$("#itX",el).innerHTML=on?`Ampul <b>yandı</b>! ${M[sec][0]} elektriği <b>iletir</b> → <b>iletken</b>.`:`Ampul <b>yanmadı</b>. ${M[sec][0]} elektriği <b>iletmez</b> (çok zayıf iletir) → <b>yalıtkan</b>.`;
+    $("#itR",el).innerHTML=Object.keys(bulunan).map(i=>`<span class="pill ${M[i][1]?"okp":"badp"}">${M[i][0]}: ${M[i][1]?"iletken":"yalıtkan"}</span>`).join("");
+  }
+  $$("[data-i]",el).forEach(b=>b.onclick=()=>{sec=+b.dataset.i;bulunan[sec]=1;draw()});draw();
+};
+W.direncLab=el=>{
+  const T={bakir:["Bakır",1],al:["Alüminyum",1.6],demir:["Demir",5.8],nk:["Nikel-krom",64]};
+  let t="nk";
+  el.innerHTML=`<div class="ctrls"><span>Tel:</span><span class="seg" id="drT">${Object.keys(T).map(k=>`<button data-k="${k}">${T[k][0]}</button>`).join("")}</span></div>
+  <div class="ctrls" style="margin-top:8px"><label for="drL">Uzunluk <input type="range" id="drL" min="1" max="10" value="5"><span class="pill" id="drLv"></span></label>
+  <label for="drA">Kalınlık <input type="range" id="drA" min="1" max="5" value="2"><span class="pill" id="drAv"></span></label>
+  <label for="drP">Pil sayısı <input type="range" id="drP" min="1" max="3" value="1"><span class="pill" id="drPv"></span></label></div>
+  <div class="svgbox" style="margin-top:10px"><svg viewBox="0 0 360 170" id="drS" role="img" aria-label="Direnç ve ampul parlaklığı"></svg></div>
+  <div class="readout" style="margin-top:8px"><span class="pill" id="drR"></span><span class="pill accp" id="drB"></span></div><div class="say" id="drX"></div>`;
+  function draw(){
+    const L=+$("#drL",el).value,A=+$("#drA",el).value,P=+$("#drP",el).value,r=T[t][1]*L/A/40,I=P/(1+r),b=Math.min(1,I/1.2);
+    $("#drLv",el).textContent=L*10+" cm";$("#drAv",el).textContent=["","çok ince","ince","orta","kalın","çok kalın"][A];$("#drPv",el).textContent=P;
+    const dz=r<.1?"çok az":r<.3?"az":r<1?"orta":r<4?"çok":"çok fazla";
+    $("#drR",el).textContent="Direnç: "+dz;$("#drB",el).textContent="Parlaklık: "+(b>.8?"çok parlak":b>.5?"parlak":b>.25?"sönük":b>.08?"çok sönük":"neredeyse yanmıyor");
+    const w=40+L*22,zig=Array.from({length:L*3},(_,i)=>`${60+i*(w/(L*3))},${i%2?92:108}`).join(" ");
+    $("#drS",el).innerHTML=`${gridBg(360,170)}<path d="M40 100V150H320V40H60V100" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+    <polyline points="40,100 60,100 ${zig} ${60+w},100" fill="none" stroke="${t==="bakir"?"#c96a2a":t==="al"?"#b9c0c8":t==="demir"?"#6b6f78":"#8a5ac2"}" stroke-width="${A*1.6}"/>
+    ${Array.from({length:P},(_,i)=>`<rect x="${100+i*36}" y="138" width="30" height="24" fill="var(--surface2)" stroke="var(--ink)"/><text x="${106+i*36}" y="154" font-size="10" fill="var(--ink)">pil</text>`).join("")}
+    <circle cx="300" cy="40" r="18" fill="hsl(50 100% ${30+60*b}%)" stroke="var(--ink)" stroke-width="2"/><circle cx="300" cy="40" r="${18+22*b}" fill="#ffd84a" opacity="${.35*b}"/>`;
+    $("#drX",el).innerHTML=`Tel <b>uzadıkça</b> direnç artar, tel <b>kalınlaştıkça</b> direnç azalır. Telin <b>cinsi</b> de önemli: bakır az, nikel-krom çok direnç gösterir. Direnç artınca ampul <b>sönükleşir</b>; pil sayısı artınca <b>parlaklaşır</b>.`;
+    $$("#drT button",el).forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===t));
+  }
+  $$("#drT button",el).forEach(b=>b.onclick=()=>{t=b.dataset.k;draw()});["#drL","#drA","#drP"].forEach(s=>$(s,el).oninput=draw);draw();
+};
+W.reosta=el=>{
+  el.innerHTML=`<div class="ctrls"><label for="rsK">Sürgüyü kaydır <input type="range" id="rsK" min="0" max="100" value="30"></label></div>
+  <div class="svgbox" style="margin-top:10px"><svg viewBox="0 0 360 160" id="rsS" role="img" aria-label="Reosta"></svg></div><div class="say" id="rsX"></div>`;
+  function draw(){
+    const k=+$("#rsK",el).value,x=50+k*2.6,b=1-k/115;
+    let coil="";for(let i=0;i<26;i++)coil+=`<line x1="${52+i*10}" y1="96" x2="${57+i*10}" y2="120" stroke="${52+i*10<x?"var(--acc)":"var(--muted)"}" stroke-width="3"/>`;
+    $("#rsS",el).innerHTML=`${gridBg(360,160)}<rect x="48" y="96" width="264" height="24" rx="6" fill="none" stroke="var(--ink)"/>${coil}
+    <path d="M${x} 96V70H330V30H200M160 30H30V108H48" fill="none" stroke="var(--ink)" stroke-width="2.5"/><rect x="${x-8}" y="84" width="16" height="14" fill="var(--amber)" stroke="var(--ink)"/>
+    <circle cx="180" cy="30" r="16" fill="hsl(50 100% ${30+60*b}%)" stroke="var(--ink)" stroke-width="2"/><circle cx="180" cy="30" r="${16+18*b}" fill="#ffd84a" opacity="${.35*b}"/>
+    <rect x="20" y="60" width="20" height="30" fill="var(--surface2)" stroke="var(--ink)"/><text x="54" y="140" font-size="11" fill="var(--acc)">akımın geçtiği tel: ${k} birim</text>`;
+    $("#rsX",el).innerHTML=`Akım sürgüye kadar olan teli dolaşır. Sürgü sağa gittikçe <b>tel uzar</b>, <b>direnç artar</b>, ampul <b>sönükleşir</b>. Bu düzeneğe <b>reosta</b> (ayarlı direnç) denir. Ses düğmeleri ve ışık ayarlı lambalar bu fikirle çalışır.`;
+  }
+  $("#rsK",el).oninput=draw;draw();
+};
+
+/* ===== 7. Tema · Sürdürülebilir Yaşam ve Etkileşim ===== */
+W.besinAgi=el=>{
+  const N={ot:["Ot",40,150,1],cek:["Çekirge",110,105],tav:["Tavşan",110,180],far:["Fare",190,150],kur:["Kurbağa",200,60],ser:["Serçe",270,105],yil:["Yılan",290,170],til:["Tilki",320,230],kar:["Kartal",330,40]};
+  const E=[["ot","cek"],["ot","tav"],["ot","far"],["cek","kur"],["cek","ser"],["far","yil"],["far","til"],["far","kar"],["tav","til"],["tav","kar"],["kur","yil"],["ser","kar"],["yil","kar"]];
+  let yok=new Set();
+  el.innerHTML=`<div class="say" style="margin-bottom:8px">Bir canlıya dokun: o tür bölgeden <b>yok olsun</b>. Kimler etkilenecek?</div><div class="svgbox"><svg viewBox="0 0 370 260" id="baS" role="img" aria-label="Besin ağı"></svg></div><div class="say" id="baX" style="margin-top:8px"></div><button class="btn ghost" id="baR" style="margin-top:8px">Baştan başla</button>`;
+  function draw(){
+    const aclik=new Set(),artan=new Set();let deg=true;
+    while(deg){deg=false;for(const k in N){if(N[k][3]||yok.has(k)||aclik.has(k))continue;const av=E.filter(e=>e[1]===k).map(e=>e[0]);if(av.every(a=>yok.has(a)||aclik.has(a))){aclik.add(k);deg=true}}}
+    for(const k in N){if(yok.has(k)||aclik.has(k))continue;const yiy=E.filter(e=>e[0]===k).map(e=>e[1]);if(yiy.some(a=>yok.has(a)||aclik.has(a)))artan.add(k)}
+    let s="";E.forEach(([a,b])=>{const ax=N[a][1],ay=N[a][2],bx=N[b][1],by=N[b][2],dl=Math.hypot(bx-ax,by-ay),ux=(bx-ax)/dl,uy=(by-ay)/dl,ka=Math.min(32/Math.abs(ux||1e-9),13/Math.abs(uy||1e-9)),kb=ka+2,x1=ax+ux*ka,y1=ay+uy*ka,x2=bx-ux*kb,y2=by-uy*kb,off=yok.has(a)||yok.has(b);s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${off?"var(--line)":"var(--muted)"}" stroke-width="1.6" ${off?'stroke-dasharray="3 3"':'marker-end="url(#baOk)"'}/>`});
+    for(const k in N){const [ad,x,y]=N[k],c=yok.has(k)?"var(--line)":aclik.has(k)?"var(--bad)":artan.has(k)?"var(--amber)":N[k][3]?"var(--teal)":"var(--surface2)";
+      s+=`<g data-k="${k}" style="cursor:pointer"><rect x="${x-32}" y="${y-13}" width="64" height="26" rx="13" fill="${c}" stroke="var(--ink)"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" fill="var(--ink)" ${yok.has(k)?'text-decoration="line-through"':''}>${ad}</text></g>`}
+    $("#baS",el).innerHTML=`<defs><marker id="baOk" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>${s}`;
+    $$("#baS g",el).forEach(g=>g.onclick=()=>{const k=g.dataset.k;yok.has(k)?yok.delete(k):yok.add(k);draw()});
+    $("#baX",el).innerHTML=!yok.size?"Oklar <b>besinin</b> kimden kime gittiğini gösterir. Ot bir <b>üreticidir</b>.":`<span class="pill badp">besinsiz kalır: ${[...aclik].map(k=>N[k][0]).join(", ")||"yok"}</span> <span class="pill">sayısı artabilir: ${[...artan].map(k=>N[k][0]).join(", ")||"yok"}</span><br>Bir türün yok olması zinciri etkiler. Ne kadar çok tür varsa canlılar o kadar çok <b>alternatif besin</b> bulur. Bu yüzden <b>biyoçeşitlilik</b> ekosistemi dengede tutar.`;
+  }
+  $("#baR",el).onclick=()=>{yok=new Set();draw()};draw();
+};
+W.yakitSec=el=>{
+  const Y=[["Odun",4,3,5,5],["Kömür",5,5,5,1],["Fuel-oil",4,4,3,1],["Doğal gaz",2,3,1,1],["Güneş enerjisi",1,1,1,1]];
+  const B=["Hava kirliliği","Sera gazı (CO₂)","İs, kül, kurum","Ormana etkisi"];
+  let y=1,yal=false;
+  el.innerHTML=`<div class="ctrls"><span class="seg" id="ysY">${Y.map((v,i)=>`<button data-i="${i}">${v[0]}</button>`).join("")}</span></div>
+  <div class="ctrls" style="margin-top:8px"><label><input type="checkbox" id="ysI"> Evi yalıt, doğru yak, bacayı temizle</label></div>
+  <div class="svgbox" style="margin-top:10px"><svg viewBox="0 0 360 170" id="ysS" role="img" aria-label="Yakıt karşılaştırma"></svg></div><div class="say" id="ysX"></div>`;
+  function draw(){
+    const v=Y[y];let s=gridBg(360,170);
+    B.forEach((b,i)=>{let d=v[i+1];if(yal&&i<3)d=Math.max(1,d-1);const w=d*34;s+=`<text x="4" y="${30+i*36}" font-size="11" fill="var(--ink)">${b}</text><rect x="120" y="${18+i*36}" width="${w}" height="16" rx="4" fill="${d>=4?"var(--bad)":d>=3?"var(--amber)":"var(--teal)"}"/><text x="${126+w}" y="${31+i*36}" font-size="11" fill="var(--muted)">${["","çok az","az","orta","çok","çok fazla"][d]}</text>`});
+    s+=`<text x="120" y="162" font-size="10" fill="var(--muted)">Yaklaşık karşılaştırma (ders amaçlı)</text>`;
+    $("#ysS",el).innerHTML=s;
+    const not={0:"Odun için ağaç kesilir; ormanlar azalır, toprak <b>erozyona</b> açık kalır.",1:"Kalitesiz kömür kışın şehirlerde <b>hava kirliliğinin</b> başlıca nedenlerindendir.",2:"Fuel-oil yanarken zararlı gazlar ve is çıkar.",3:"Doğal gaz daha temiz yanar ama yine de CO₂ salar ve fosil yakıttır, tükenebilir.",4:"Güneş enerjisi yenilenebilir; ısınırken hava kirliliği oluşturmaz."}[y];
+    $("#ysX",el).innerHTML=`${not} ${yal?"<b>Yalıtım</b> daha az yakıt demektir: kirlilik ve harcama birlikte azalır.":""} Soba ve şofbenlerde iyi yanmama <b>karbonmonoksit</b> zehirlenmesine yol açabilir; baca kontrolü hayat kurtarır.`;
+    $$("#ysY button",el).forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===y));
+  }
+  $$("#ysY button",el).forEach(b=>b.onclick=()=>{y=+b.dataset.i;draw()});$("#ysI",el).onchange=e=>{yal=e.target.checked;draw()};draw();
+};

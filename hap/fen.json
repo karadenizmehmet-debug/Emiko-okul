@@ -225,6 +225,146 @@
    ],
    "ipucu": "Açı sorusunda önce **normali çiz**, yüzeyle verilen açıyı 90'dan çıkar.",
    "ezber": "**Çukur toplar, tümsek dağıtır; siyah soğurur, beyaz yansıtır.**"
+  },
+  {
+   "id": "t5",
+   "no": "5. Tema",
+   "ad": "Maddenin Ayırt Edici Özellikleri",
+   "ikon": "beher",
+   "hap": [
+    "Isı alan madde **genleşir**, ısı veren **büzülür**. Tanecik büyümez, **boşluk** artar.",
+    "Genleşme: **gaz > sıvı > katı**. Ray boşluğu, köprü derzi, yazın sarkık tel.",
+    "Saf maddede **erime = donma noktası**. Su: 0 °C erir, **100 °C** kaynar (deniz seviyesi).",
+    "Hâl değişirken sıcaklık **sabit**. Miktar süreyi değiştirir, kaynama noktasını değil.",
+    "**d = m ÷ V** (g/cm³). Yoğunluk miktara bağlı değil → **ayırt edici**.",
+    "Su donunca hacmi artar: **buz 0,92 < su 1** → buz yüzer, göl üstten donar, canlılar yaşar.",
+    "Karışmayan sıvılar katmanlanır: **en yoğun en altta**."
+   ],
+   "tablo": {
+    "b": "Yüzme · batma",
+    "h": [
+     "",
+     "Cisim yoğunluğu",
+     "Sonuç"
+    ],
+    "s": [
+     [
+      "1",
+      "sıvıdan küçük",
+      "yüzer"
+     ],
+     [
+      "2",
+      "sıvıdan büyük",
+      "batar"
+     ],
+     [
+      "3",
+      "sıvıya eşit",
+      "askıda"
+     ]
+    ]
+   },
+   "tuzak": [
+    [
+     "Isınınca tanecik büyür.",
+     "Aradaki boşluk artar."
+    ],
+    [
+     "Ağır cisim batar.",
+     "Yoğunluğu büyük olan batar."
+    ]
+   ],
+   "ipucu": "Taşırma sorusunda hacim = **son seviye − ilk seviye** (1 mL = 1 cm³).",
+   "ezber": "**Kütle miktar, hacim yer, yoğunluk kimlik.**"
+  },
+  {
+   "id": "t6",
+   "no": "6. Tema",
+   "ad": "Elektriğin İletimi ve Direnç",
+   "ikon": "ampul",
+   "hap": [
+    "**İletken:** metaller, **grafit**, tuzlu su, insan vücudu. **Yalıtkan:** plastik, cam, tahta, kauçuk, porselen.",
+    "Test devresinde ampul **yanarsa iletken**, yanmazsa yalıtkan.",
+    "Kablo: içi **bakır** (iletir), dışı **plastik** (korur).",
+    "Pil sayısı ↑ → **parlak**. Arka arkaya ampul sayısı ↑ → **sönük**.",
+    "**Direnç:** akıma karşı zorluk. Direnç ↑ → ampul sönük.",
+    "Uzun tel → **çok** direnç; **kalın** tel → **az** direnç; cins önemli (nikel-krom çok).",
+    "**Reosta:** sürgüyle direnci ayarlar (ışık, ses, hız ayarı); enerji üretmez."
+   ],
+   "tablo": {
+    "b": "Değişkenler",
+    "h": [
+     "",
+     "Anlamı",
+     "Örnek"
+    ],
+    "s": [
+     [
+      "Bağımsız",
+      "değiştirdiğim",
+      "pil sayısı"
+     ],
+     [
+      "Bağımlı",
+      "ölçtüğüm",
+      "parlaklık"
+     ],
+     [
+      "Kontrol",
+      "sabit tuttuğum",
+      "ampul, tel"
+     ]
+    ]
+   },
+   "tuzak": [
+    [
+     "Kalın tel çok direnç gösterir.",
+     "Kalın tel az direnç gösterir."
+    ],
+    [
+     "Grafit yalıtkandır.",
+     "Grafit iletkendir."
+    ]
+   ],
+   "ipucu": "Deney sorusunda **yalnızca bir** değişken farklı olan seçeneği bul.",
+   "ezber": "**Uzun-ince çok direnç; kısa-kalın az direnç.**"
+  },
+  {
+   "id": "t7",
+   "no": "7. Tema",
+   "ad": "Sürdürülebilir Yaşam ve Etkileşim",
+   "ikon": "yaprak",
+   "hap": [
+    "**Biyoçeşitlilik:** bölgedeki canlı türlerinin çeşitliliği. **Habitat:** doğal yaşam alanı.",
+    "**Ekosistem** = canlılar + cansız çevre. **Endemik:** yalnızca bir bölgeye özgü tür.",
+    "Önemi: besin, ilaç, oksijen, **tozlaşma**, ekosistem **dengesi**.",
+    "Tehditler: habitat kaybı, **orman yangını**, erozyon, kirlilik, kaçak av, iklim değişikliği.",
+    "Kelaynak (Birecik), Akdeniz foku, Caretta caretta korunur; nesli tükenen tür **geri gelmez**.",
+    "Isınma yakıtları: **hava kirliliği**, sera gazı, ormansızlaşma, **karbonmonoksit** tehlikesi.",
+    "Çözüm: **yalıtım**, temiz/yenilenebilir enerji, baca bakımı, ağaçlandırma."
+   ],
+   "zincir": {
+    "b": "Çevre sorununa çözüm",
+    "m": [
+     "Sorunu gözlemle",
+     "Nedenini araştır",
+     "Çözüm öner",
+     "Paylaş"
+    ]
+   },
+   "tuzak": [
+    [
+     "Karbonmonoksit kokusundan anlaşılır.",
+     "Renksiz ve kokusuzdur."
+    ],
+    [
+     "Ağaç kesimi toprağı korur.",
+     "Erozyonu artırır."
+    ]
+   ],
+   "ipucu": "Besin ağı sorusunda yok olan türün **yiyenleri** azalır, **yediği** türler artar.",
+   "ezber": "**Bir halka kopar, zincir sarsılır.**"
   }
  ]
 }

@@ -7,14 +7,14 @@
      doldur; dersin etkileşimli parçaları varsa parcalar:true yap.
    - Her güncellemede SURUM'u değiştir (tarayıcı önbelleğini temizler).
    ===================================================================== */
-const SURUM = "2026-12-06-v1.16.2";
-const VERSIYON = "v1.16.2";   // görünen sürüm: düzeltme +0.0.1, yeni tema/ders +0.1
+const SURUM = "2026-12-06-v1.17";
+const VERSIYON = "v1.17";   // görünen sürüm: düzeltme +0.0.1, yeni tema/ders +0.1
 
 const DERSLER = [
 {id:"deneme",ad:"Deneme Sınavı",kisa:"⚡",renk:"var(--d-den)",detAd:"Deneme Dedektifi",acik:"Deneme sınavı kazanımları: Fen, Türkçe, Matematik, Sosyal, İngilizce, Din. Hap konu anlatımı, mini deneme ve istasyonlar; her derste Express PDF.",
  parcalar:false, temalar:["fen","tr","mat","sos","ing","din"]},
-{id:"fen",ad:"Fen Bilimleri",kisa:"Fen",renk:"var(--amber)",acik:"Güneş sistemi, tutulmalar, kuvvet ve hareket, canlılarda üreme, sinir ve iç salgı sistemi, ışığın yansıması ve renkler.",
- parcalar:true, temalar:["t1","t2","t3","t4"],
+{id:"fen",ad:"Fen Bilimleri",kisa:"Fen",renk:"var(--amber)",acik:"Güneş sistemi, tutulmalar, kuvvet ve hareket, canlılarda üreme, sinir ve iç salgı sistemi, ışığın yansıması ve renkler, maddenin ayırt edici özellikleri, elektriğin iletimi ve direnç, sürdürülebilir yaşam.",
+ parcalar:true, temalar:["t1","t2","t3","t4","t5","t6","t7"],
  hap:{pdf:"pdf/fen-hap.pdf",ad:"Fen6_Hap_Notlar_ve_Ipuclari.pdf"},
  express:{pdf:"pdf/fen-express.pdf",ad:"Fen6_Express_Deneme_Hazirlik.pdf",baslik:"Fen Express · deneme sınavına hazırlık",
   acik:"Denemedeki kazanımlara göre 11 sayfa A4 ders notu: bol örnek, vurucu ipuçları, tuzaklar; üreme konusu ekstra örnekli. Sonda 15 soruluk mini deneme, üreme D/Y turu ve cevap anahtarı.",
