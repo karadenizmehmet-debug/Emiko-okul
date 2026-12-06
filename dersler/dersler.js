@@ -7,8 +7,8 @@
      doldur; dersin etkileşimli parçaları varsa parcalar:true yap.
    - Her güncellemede SURUM'u değiştir (tarayıcı önbelleğini temizler).
    ===================================================================== */
-const SURUM = "2026-12-06-v1.16";
-const VERSIYON = "v1.16";   // görünen sürüm: düzeltme +0.0.1, yeni tema/ders +0.1
+const SURUM = "2026-12-06-v1.16.1";
+const VERSIYON = "v1.16.1";   // görünen sürüm: düzeltme +0.0.1, yeni tema/ders +0.1
 
 const DERSLER = [
 {id:"deneme",ad:"Deneme Sınavı",kisa:"⚡",renk:"var(--d-den)",detAd:"Deneme Dedektifi",acik:"Deneme sınavı kazanımları: Fen, Türkçe, Matematik, Sosyal, İngilizce, Din. Hap konu anlatımı, mini deneme ve istasyonlar; her derste Express PDF.",
