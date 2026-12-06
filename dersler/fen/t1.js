@@ -56,6 +56,7 @@ konu:[
 {id:"t1s4",nav:"Güneş ve Ay Tutulmaları",html:`
 <div class="eyebrow">Bölüm 4 · Gölge oyunu</div>
 <h2>Güneş ve Ay tutulmaları</h2>
+<div class="vidkutu"><div class="vh">🎬 Video · Güneş ve Ay tutulması <span>1 dk 54 sn</span></div><video controls playsinline preload="none" poster="video/tutulma.jpg" src="video/tutulma.mp4"></video></div>
 <p>Önce gölgeyi hatırla: Işık <b>düz bir çizgi</b> boyunca yayılır. Önüne ışığı geçirmeyen bir cisim girerse arkasında <b>gölge</b> oluşur. Tutulma, bir gök cisminin gölgesinin diğer gök cisminin üzerine düşmesidir. Unutma: Ay ve Dünya kendi ışığını üretmez, Güneş'ten aldıkları ışığı yansıtır.</p>
 <div class="box life"><span class="bt">Günlük hayattan</span><p>Masa lambasının önüne elini tut. Duvarda elinin gölgesi oluşur. Elin lambaya yaklaştıkça duvardaki gölge değişir. Tutulmada lamba Güneş'tir; el ise bazen Ay, bazen Dünya'dır.</p></div>
 <div class="widget"><div class="wh">Etkileşimli · Tutulma simülatörü (yukarıdan bakış)</div><div class="wb" data-w="eclipse"></div></div>

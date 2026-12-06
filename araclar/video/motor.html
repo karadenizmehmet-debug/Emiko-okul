@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<!-- Ders Rotası 6 · video sahne motoru. Render: python3 araclar/video/uret.py <ad> -->
+<style>
+@font-face{font-family:Lexend;font-weight:400;src:url(../fontlar/lexend-latin-400-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:Lexend;font-weight:600;src:url(../fontlar/lexend-latin-600-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:Lexend;font-weight:600;src:url(../fontlar/lexend-latin-ext-600-normal.woff2);unicode-range:U+0100-024F}
+@font-face{font-family:Lexend;font-weight:700;src:url(../fontlar/lexend-latin-700-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:Lexend;font-weight:700;src:url(../fontlar/lexend-latin-ext-700-normal.woff2);unicode-range:U+0100-024F}
+@font-face{font-family:Lexend;font-weight:400;src:url(../fontlar/lexend-latin-ext-400-normal.woff2);unicode-range:U+0100-024F}
+@font-face{font-family:Bricolage;font-weight:800;src:url(../fontlar/bricolage-grotesque-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:Bricolage;font-weight:800;src:url(../fontlar/bricolage-grotesque-latin-ext-800-normal.woff2);unicode-range:U+0100-024F}
+*{box-sizing:border-box;margin:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:#f4f7fb}
+#v{position:relative;width:1280px;height:720px;font-family:Lexend,sans-serif;color:#1b2a4a;
+ background:#f4f7fb;background-image:linear-gradient(#dfe7f2 1px,transparent 1px),linear-gradient(90deg,#dfe7f2 1px,transparent 1px);background-size:32px 32px}
+#ust{position:absolute;left:40px;top:26px;right:40px;display:flex;align-items:center;gap:14px}
+#etiket{font:600 18px Lexend;color:#fff;background:var(--r,#c8661a);padding:7px 16px;border-radius:999px;letter-spacing:.02em}
+#baslik{font:800 34px Bricolage,Lexend;letter-spacing:-.01em}
+#sahne{position:absolute;left:0;top:84px;width:1280px;height:470px}
+#alt{position:absolute;left:60px;right:60px;bottom:40px;min-height:108px;background:#fff;border:2px solid #d3dcea;border-left:10px solid var(--r,#c8661a);
+ border-radius:20px;padding:18px 28px;font-size:29px;line-height:1.38;display:flex;align-items:center;box-shadow:0 8px 24px rgba(27,42,74,.08)}
+#alt b{color:var(--r,#c8661a)}
+#cubuk{position:absolute;left:0;bottom:0;height:8px;background:var(--r,#c8661a)}
+.k{font:800 64px Bricolage,Lexend}
+svg text{font-family:Lexend}
+</style></head><body><div id="v"><div id="ust"><span id="etiket"></span><span id="baslik"></span></div><div id="sahne"></div><div id="alt"><span id="yazi"></span></div><div id="cubuk"></div></div>
+<script>
+/* ---- yardımcılar ---- */
+const S=[];let META={etiket:"",renk:"#c8661a"};
+const kl=x=>Math.max(0,Math.min(1,x));
+const ez=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;            // yumuşak giriş-çıkış
+const p=(t,a,d=.8)=>ez(kl((t-a)/d));                        // a saniyesinde başlayan d süreli ilerleme
+const op=(t,a,d=.8)=>`opacity:${p(t,a,d).toFixed(3)}`;
+const lerp=(a,b,k)=>a+(b-a)*k;
+const kelime=s=>s.replace(/<[^>]+>/g,"").split(/\s+/).filter(Boolean).length;
+function sahne(o){S.push(o)}
+function meta(o){Object.assign(META,o)}
+/* Okuma süresi: çocuk için yavaş tempo (dakikada ~100 kelime) + nefes payı */
+function sure(i){const s=S[i];const oku=kelime(s.yazi||"")/1.7+2.2;return {anim:s.anim||2,hold:Math.max(s.bekle||0,oku+(s.ek||0)-(s.anim||2))+1.0}}
+function toplam(){return S.reduce((a,_,i)=>{const d=sure(i);return a+d.anim+d.hold},0)}
+function ciz(i,t){
+  const s=S[i];document.documentElement.style.setProperty("--r",META.renk);
+  $("#etiket").textContent=META.etiket;$("#baslik").textContent=s.baslik||META.baslik||"";
+  $("#sahne").innerHTML=s.ciz?s.ciz(t):"";
+  $("#yazi").innerHTML=s.yazi||"";$("#alt").style.cssText=`${op(t,.2,.7)};display:${s.yazi?"flex":"none"}`;
+  let once=0;for(let k=0;k<i;k++){const d=sure(k);once+=d.anim+d.hold}
+  $("#cubuk").style.width=(1280*(once+t)/toplam()).toFixed(1)+"px";
+}
+function $(q){return document.querySelector(q)}
+/* SVG kısayolları */
+const svg=(ic,w=1280,h=470)=>`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">${ic}</svg>`;
+const yaz=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||26}" font-weight="${o.fw||600}" fill="${o.c||"#1b2a4a"}" text-anchor="${o.a||"middle"}" ${o.st?`style="${o.st}"`:""}>${s}</text>`;
+const kutu=(x,y,w,h,o={})=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r??18}" fill="${o.f||"#fff"}" stroke="${o.s||"#d3dcea"}" stroke-width="${o.sw||2}" ${o.st?`style="${o.st}"`:""}/>`;
+const ok=(x1,y1,x2,y2,k=1,o={})=>{const x=lerp(x1,x2,k),y=lerp(y1,y2,k),a=Math.atan2(y2-y1,x2-x1),h=14;
+  return `<g style="opacity:${k>0?1:0}"><line x1="${x1}" y1="${y1}" x2="${x}" y2="${y}" stroke="${o.c||"#5a6a86"}" stroke-width="${o.w||5}" stroke-linecap="round"/><path d="M${x} ${y}l${-h*Math.cos(a-.45)} ${-h*Math.sin(a-.45)}M${x} ${y}l${-h*Math.cos(a+.45)} ${-h*Math.sin(a+.45)}" stroke="${o.c||"#5a6a86"}" stroke-width="${o.w||5}" stroke-linecap="round"/></g>`};
+const kart=(x,y,w,h,bas,ic,t,a,renk)=>`<g style="${op(t,a)};transform:translateY(${(1-p(t,a))*24}px)">${kutu(x,y,w,h,{s:renk||"#d3dcea",sw:3})}${yaz(x+w/2,y+44,bas,{fs:28,fw:700,c:renk||"#1b2a4a"})}${ic}</g>`;
+</script>
+<script id="icerik"></script>
+<script>
+const ad=new URLSearchParams(location.search).get("v");
+const sc=document.createElement("script");sc.src="sahneler/"+ad+".js";sc.onload=()=>{window.HAZIR=true};document.body.appendChild(sc);
+</script>
+</body></html>

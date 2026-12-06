@@ -76,3 +76,9 @@ Biçim `vX.Y` / `vX.Y.Z`, uygulamada görünür. Her değişiklikte artır ve ay
 - **Küçük düzeltme** (hata, yazım, stil): `+0.0.1` → v1.2 → v1.2.1 → v1.2.2
 - **Yeni içerik / özellik**: `+0.1`, düzeltme hanesi sıfırlanır → v1.2.2 → v1.3
 - Sürüm tek yerde tutulur: `dersler/dersler.js` → `VERSIYON` (ayrıca `SURUM` önbellek anahtarını da değiştir).
+
+## Konu videoları
+- Soyut/zor konular için sessiz, yazılı anlatımlı animasyon videoları: `video/<ad>.mp4` + kapak `video/<ad>.jpg`.
+- Sahneler `araclar/video/sahneler/<ad>.js` (`meta({etiket,renk,baslik})`, `sahne({anim,yazi,baslik,ciz:t=>svg(...)})`; yardımcılar `araclar/video/motor.html` içinde: p, op, yaz, kutu, ok, kart, svg). Tempo: alt yazı ~1,7 kelime/sn + 3,2 sn pay (`sure()` fonksiyonu).
+- Üretim: `python3 araclar/video/uret.py <ad>` (Playwright kareleri + ffmpeg, 1280×720, 30 fps). Videoya isim/yıl yazılmaz.
+- Konuya ekleme: ilgili bölümde `</h2>` sonrasına `<div class="vidkutu"><div class="vh">🎬 Video · Başlık <span>2 dk 10 sn</span></div><video controls playsinline preload="none" poster="video/<ad>.jpg" src="video/<ad>.mp4"></video></div>`.

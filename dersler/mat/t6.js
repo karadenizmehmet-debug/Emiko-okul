@@ -5,6 +5,7 @@ konu:[
 {id:"m6s1",nav:"Paraleller ve kesen",html:`
 <div class="eyebrow">Bölüm 1 · Paralel iki doğru ve bir kesen (MAT.6.3.1)</div>
 <h2>Sekiz açı, yalnızca iki ölçü</h2>
+<div class="vidkutu"><div class="vh">🎬 Video · Paraleller ve kesen: sekiz açı <span>1 dk 56 sn</span></div><video controls playsinline preload="none" poster="video/kesen-acilar.jpg" src="video/kesen-acilar.mp4"></video></div>
 <p>Aynı düzlemde olup hiç kesişmeyen doğrulara <span class="hl">paralel doğrular</span> denir (d₁ // d₂). Bu doğruları kesen üçüncü doğruya <span class="hl">kesen</span> denir. Kesen, iki köşede toplam <b>sekiz açı</b> oluşturur.</p>
 <div class="widget"><div class="wh">Etkileşimli · Kesen açıları</div><div class="wb" data-w="kesenAci"></div></div>
 <!--PAGE--><h2>Açı çiftleri</h2>

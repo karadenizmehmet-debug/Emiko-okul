@@ -112,6 +112,7 @@ konu:[
 {id:"m1s5",nav:"Ortak Kat (EKOK)",html:`
 <div class="eyebrow">Bölüm 5 · Yeniden buluşma</div>
 <h2>Ortak katlar ve en küçük ortak kat</h2>
+<div class="vidkutu"><div class="vh">🎬 Video · EKOK ve OBEB ne zaman kullanılır? <span>2 dk 13 sn</span></div><video controls playsinline preload="none" poster="video/ekok-obeb.jpg" src="video/ekok-obeb.mp4"></video></div>
 <p>İki ya da daha fazla sayının her birinin katı olan sayılara bu sayıların <span class="hl">ortak katı</span> denir. Ortak katların en küçüğüne <b>en küçük ortak kat (EKOK)</b> denir.</p>
 <div class="box life"><span class="bt">Günlük hayattan</span><p>Akşehir'de iki ayrı otobüs hattı var. A hattı duraktan <b>4 dakikada</b> bir, B hattı <b>6 dakikada</b> bir kalkıyor. Saat 08.00'de ikisi birlikte kalktı. A'nın kalkışları: 4, 8, <b>12</b>, 16, 20, <b>24</b>… B'nin kalkışları: 6, <b>12</b>, 18, <b>24</b>… İkisi ilk kez <b>12 dakika sonra</b>, yani 08.12'de yeniden birlikte kalkar.</p></div>
 <div class="widget"><div class="wh">Etkileşimli · Kat zıplayıcıları</div><div class="wb" data-w="ekok"></div></div>

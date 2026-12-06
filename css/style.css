@@ -379,3 +379,8 @@ html.fs-kilit,html.fs-kilit body{overflow:hidden}
 .widget .say,.widget .tlcard,.widget .readout{overflow-wrap:anywhere}
 .widget .tbl table{min-width:0;width:100%}
 .widget .tbl th,.widget .tbl td{padding:6px 6px;font-size:.85rem}
+/* Konu anlatımı videoları */
+.vidkutu{margin:14px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.vidkutu .vh{display:flex;justify-content:space-between;gap:8px;padding:8px 14px;font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;color:#fff;background:var(--acc)}
+.vidkutu .vh span{opacity:.85;white-space:nowrap}
+.vidkutu video{display:block;width:100%;aspect-ratio:16/9;background:#0f1626}
