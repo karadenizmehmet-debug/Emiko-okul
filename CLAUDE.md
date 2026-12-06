@@ -82,3 +82,7 @@ Biçim `vX.Y` / `vX.Y.Z`, uygulamada görünür. Her değişiklikte artır ve ay
 - Sahneler `araclar/video/sahneler/<ad>.js` (`meta({etiket,renk,baslik})`, `sahne({anim,yazi,baslik,ciz:t=>svg(...)})`; yardımcılar `araclar/video/motor.html` içinde: p, op, yaz, kutu, ok, kart, svg). Tempo: alt yazı ~1,7 kelime/sn + 3,2 sn pay (`sure()` fonksiyonu).
 - Üretim: `python3 araclar/video/uret.py <ad>` (Playwright kareleri + ffmpeg, 1280×720, 30 fps). Videoya isim/yıl yazılmaz.
 - Konuya ekleme: ilgili bölümde `</h2>` sonrasına `<div class="vidkutu"><div class="vh">🎬 Video · Başlık <span>2 dk 10 sn</span></div><video controls playsinline preload="none" poster="video/<ad>.jpg" src="video/<ad>.mp4"></video></div>`.
+
+## Arapça okunuş
+- Okunuş otomatik üretilir: `dersler/ar/parcalar.js` → `arOto` (JS) ve `araclar/ar_okunus.py` (Python, birebir aynı kural). Hatalı çıkan kelimeyi yalnızca `AR_SOZ` sözlüğüne ekle; iki taraf da oradan okur.
+- Arapça tema dosyaları global `arA` / `arBig` kullanır (`const A=arA;`). Kara tahta notu: `tema_icerik/ar_tN.py` içinde `from tema_icerik._ar import EK_CSS, ar, kural`.

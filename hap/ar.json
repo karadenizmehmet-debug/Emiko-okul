@@ -1,17 +1,221 @@
-{"ders":"ar","ad":"Arapça","temalar":[
-{"id":"t1","no":"1. Tema","ad":"Günlük Hayat 1","ikon":"aile",
- "hap":[
-  "**Aile** أُسْرَةٌ, **akrabalar** أَقَارِبُ. **Baba** أَبٌ, **anne** أُمٌّ, **dede** جَدٌّ, **nine** جَدَّةٌ.",
-  "**Baba tarafı:** عَمٌّ (amca), عَمَّةٌ (hala).",
-  "**Anne tarafı:** خَالٌ (dayı), خَالَةٌ (teyze).",
-  "**Benim** = sona ـِي: عَمٌّ → عَمِّي. Dişilde **ة → ت**: خَالَةٌ → خَالَتِي.",
-  "**Bu:** erkek هَذَا, kadın هَذِهِ. **Bu kim?** مَنْ هَذَا؟ **Bende var:** عِنْدِي.",
-  "**Meslek** مِهْنَةٌ. Sorusu: مَا مِهْنَةُ أَبِيكَ؟ Cevap: أَبِي طَبِيبٌ.",
-  "**Kadın meslek** = sona ـَةٌ: مُعَلِّمٌ → مُعَلِّمَةٌ.",
-  "**Nerede çalışır?** يَعْمَلُ الطَّبِيبُ فِي المُسْتَشْفَى."],
- "tablo":{"b":"Geniş aile","h":["","Erkek","Kadın"],"s":[["Baba tarafı","عَمٌّ amca","عَمَّةٌ hala"],["Anne tarafı","خَالٌ dayı","خَالَةٌ teyze"]]},
- "zincir":{"b":"Tanışma konuşması","m":["مَنْ هَذَا؟","هَذَا عَمِّي.","مَا مِهْنَتُهُ؟","هُوَ مُهَنْدِسٌ."]},
- "tuzak":[["Amca ile dayıya aynı kelime denir.","Ayrı kelimeler: عَمٌّ amca, خَالٌ dayı."],["أَخٌ kelimesinin dişili أَخَةٌ'dir.","Dişili أُخْتٌ'tür (düzensiz)."],["Bazı mesleklerin kadın biçimi yoktur.","Her mesleğin vardır: kadın doktor طَبِيبَةٌ."],["هَذِهِ جَدِّي.","Doğrusu هَذَا جَدِّي. (dede erkek)"]],
- "ipucu":"Kadın akraba **هَذِهِ**, erkek akraba **هَذَا**; meslek adı da kişiye uyar.",
- "ezber":"**Baba** عَمٌّ · عَمَّةٌ, **anne** خَالٌ · خَالَةٌ. **Kadın** = ـَةٌ."}
-]}
+{
+ "ders": "ar",
+ "ad": "Arapça",
+ "temalar": [
+  {
+   "id": "t1",
+   "no": "1. Tema",
+   "ad": "Günlük Hayat 1",
+   "ikon": "aile",
+   "hap": [
+    "**Aile** أُسْرَةٌ, **akrabalar** أَقَارِبُ. **Baba** أَبٌ, **anne** أُمٌّ, **dede** جَدٌّ, **nine** جَدَّةٌ.",
+    "**Baba tarafı:** عَمٌّ (amca), عَمَّةٌ (hala).",
+    "**Anne tarafı:** خَالٌ (dayı), خَالَةٌ (teyze).",
+    "**Benim** = sona ـِي: عَمٌّ → عَمِّي. Dişilde **ة → ت**: خَالَةٌ → خَالَتِي.",
+    "**Bu:** erkek هَذَا, kadın هَذِهِ. **Bu kim?** مَنْ هَذَا؟ **Bende var:** عِنْدِي.",
+    "**Meslek** مِهْنَةٌ. Sorusu: مَا مِهْنَةُ أَبِيكَ؟ Cevap: أَبِي طَبِيبٌ.",
+    "**Kadın meslek** = sona ـَةٌ: مُعَلِّمٌ → مُعَلِّمَةٌ.",
+    "**Nerede çalışır?** يَعْمَلُ الطَّبِيبُ فِي المُسْتَشْفَى."
+   ],
+   "tablo": {
+    "b": "Geniş aile",
+    "h": [
+     "",
+     "Erkek",
+     "Kadın"
+    ],
+    "s": [
+     [
+      "Baba tarafı",
+      "عَمٌّ amca",
+      "عَمَّةٌ hala"
+     ],
+     [
+      "Anne tarafı",
+      "خَالٌ dayı",
+      "خَالَةٌ teyze"
+     ]
+    ]
+   },
+   "zincir": {
+    "b": "Tanışma konuşması",
+    "m": [
+     "مَنْ هَذَا؟",
+     "هَذَا عَمِّي.",
+     "مَا مِهْنَتُهُ؟",
+     "هُوَ مُهَنْدِسٌ."
+    ]
+   },
+   "tuzak": [
+    [
+     "Amca ile dayıya aynı kelime denir.",
+     "Ayrı kelimeler: عَمٌّ amca, خَالٌ dayı."
+    ],
+    [
+     "أَخٌ kelimesinin dişili أَخَةٌ'dir.",
+     "Dişili أُخْتٌ'tür (düzensiz)."
+    ],
+    [
+     "Bazı mesleklerin kadın biçimi yoktur.",
+     "Her mesleğin vardır: kadın doktor طَبِيبَةٌ."
+    ],
+    [
+     "هَذِهِ جَدِّي.",
+     "Doğrusu هَذَا جَدِّي. (dede erkek)"
+    ]
+   ],
+   "ipucu": "Kadın akraba **هَذِهِ**, erkek akraba **هَذَا**; meslek adı da kişiye uyar.",
+   "ezber": "**Baba** عَمٌّ · عَمَّةٌ, **anne** خَالٌ · خَالَةٌ. **Kadın** = ـَةٌ."
+  },
+  {
+   "id": "t2",
+   "no": "2. Tema",
+   "ad": "Haydi Okula!",
+   "ikon": "kalem",
+   "hap": [
+    "**Okul** مَدْرَسَةٌ. Bölümler: فَصْلٌ sınıf, مَكْتَبَةٌ kütüphane, مَقْصَفٌ kantin, سَاحَةٌ bahçe, مُخْتَبَرٌ laboratuvar.",
+    "**Nerede?** أَيْنَ؟ Cevap: الْمُعَلِّمُ فِي الْفَصْلِ.",
+    "**Biz** = fiilin başında نَـ: نَقْرَأُ فِي الْمَكْتَبَةِ.",
+    "**Eşya:** eril هَذَا قَلَمٌ. · dişil هَذِهِ حَقِيبَةٌ.",
+    "**Yer-yön:** فِي içinde, عَلَى üzerinde, تَحْتَ altında, فَوْقَ üstünde, أَمَامَ önünde, خَلْفَ arkasında, بَيْنَ arasında.",
+    "Yer-yön kelimesinden sonra **esre (i)**: عَلَى الطَّاوِلَةِ.",
+    "**Sıra sayısı** isme uyar: الطَّابَقُ الْأَوَّلُ · الْحِصَّةُ الْأُولَى."
+   ],
+   "tablo": {
+    "b": "Sıra sayıları",
+    "h": [
+     "",
+     "Eril",
+     "Dişil"
+    ],
+    "s": [
+     [
+      "1.",
+      "الْأَوَّلُ",
+      "الْأُولَى"
+     ],
+     [
+      "2.",
+      "الثَّانِي",
+      "الثَّانِيَةُ"
+     ],
+     [
+      "3.",
+      "الثَّالِثُ",
+      "الثَّالِثَةُ"
+     ],
+     [
+      "6.",
+      "السَّادِسُ",
+      "السَّادِسَةُ"
+     ]
+    ]
+   },
+   "tuzak": [
+    [
+     "عَلَى ile فَوْقَ aynıdır.",
+     "عَلَى değerek üzerinde, فَوْقَ boşlukla yukarıda."
+    ],
+    [
+     "Birinci kat: الطَّابَقُ الْأُولَى",
+     "طَابَقٌ eril: الطَّابَقُ الْأَوَّلُ"
+    ]
+   ],
+   "ipucu": "Eşya dişilse هَذِهِ, sıra sayısı da dişil gelir.",
+   "ezber": "**مَـ ile başlayan** kelime çoğu zaman bir **yer** bildirir."
+  },
+  {
+   "id": "t3",
+   "no": "3. Tema",
+   "ad": "Vücudum",
+   "ikon": "insan",
+   "hap": [
+    "**Organlar:** رَأْسٌ baş, عَيْنٌ göz, أُذُنٌ kulak, أَنْفٌ burun, فَمٌ ağız, يَدٌ el, رِجْلٌ ayak.",
+    "**Benim** = sona ـِي: رَأْسِي başım, يَدِي elim.",
+    "**Çift organ dişil:** هَذِهِ عَيْنِي. · هَذِهِ يَدِي.",
+    "**Ağrı:** عِنْدِي أَلَمٌ فِي رَأْسِي. (Başım ağrıyor.)",
+    "**Beş duyu:** أَرَى بِعَيْنِي، أَسْمَعُ بِأُذُنِي، أَشُمُّ بِأَنْفِي، أَذُوقُ بِلِسَانِي، أَلْمِسُ بِيَدِي.",
+    "**Duygu:** أَنَا سَعِيدٌ (erkek) · أَنَا سَعِيدَةٌ (kız).",
+    "**Nasılsın?** erkeğe كَيْفَ حَالُكَ؟ kıza كَيْفَ حَالُكِ؟"
+   ],
+   "tablo": {
+    "b": "Duygular",
+    "h": [
+     "",
+     "Erkek",
+     "Kız"
+    ],
+    "s": [
+     [
+      "mutlu",
+      "سَعِيدٌ",
+      "سَعِيدَةٌ"
+     ],
+     [
+      "üzgün",
+      "حَزِينٌ",
+      "حَزِينَةٌ"
+     ],
+     [
+      "kızgın",
+      "غَاضِبٌ",
+      "غَاضِبَةٌ"
+     ],
+     [
+      "yorgun",
+      "مُتْعَبٌ",
+      "مُتْعَبَةٌ"
+     ]
+    ]
+   },
+   "tuzak": [
+    [
+     "هَذَا عَيْنِي.",
+     "عَيْنٌ dişil: هَذِهِ عَيْنِي."
+    ],
+    [
+     "Kız da أَنَا حَزِينٌ der.",
+     "Kız: أَنَا حَزِينَةٌ."
+    ]
+   ],
+   "ipucu": "Ağrı sorusunda kalıp sabit: عِنْدِي أَلَمٌ فِي + organ.",
+   "ezber": "**Çift olan organ dişildir:** göz, kulak, el, ayak."
+  },
+  {
+   "id": "t4",
+   "no": "4. Tema",
+   "ad": "Bu Hafta Hava Nasıl?",
+   "ikon": "bulut",
+   "hap": [
+    "**Hava nasıl?** كَيْفَ الْجَوُّ؟ → الْجَوُّ مُشْمِسٌ.",
+    "**Hava:** حَارٌّ sıcak, بَارِدٌ soğuk, مُعْتَدِلٌ ılık, مُمْطِرٌ yağmurlu, مُثْلِجٌ karlı, غَائِمٌ bulutlu.",
+    "**Zaman:** الْيَوْمَ bugün, غَدًا yarın, نَهَارًا gündüz, لَيْلًا gece.",
+    "**Giyerim** أَلْبَسُ الْمِعْطَفَ. · **Alırım** آخُذُ الْمِظَلَّةَ.",
+    "**Kıyafet:** قَمِيصٌ gömlek, بِنْطَالٌ pantolon, مِعْطَفٌ palto, قُبَّعَةٌ şapka, وِشَاحٌ atkı.",
+    "**Renk** لَوْنٌ: مَا لَوْنُهُ؟ لَوْنُهُ أَزْرَقُ.",
+    "Renk eşyaya uyar: قَمِيصٌ أَحْمَرُ · قُبَّعَةٌ حَمْرَاءُ."
+   ],
+   "zincir": {
+    "b": "Hava → kıyafet",
+    "m": [
+     "الْجَوُّ مُمْطِرٌ.",
+     "آخُذُ الْمِظَلَّةَ.",
+     "الْجَوُّ بَارِدٌ.",
+     "أَلْبَسُ الْمِعْطَفَ."
+    ]
+   },
+   "tuzak": [
+    [
+     "Kırmızı etek: تَنُّورَةٌ أَحْمَرُ",
+     "Dişil: تَنُّورَةٌ حَمْرَاءُ"
+    ],
+    [
+     "أَلْبَسُ alırım demektir.",
+     "أَلْبَسُ giyerim, آخُذُ alırım."
+    ]
+   ],
+   "ipucu": "Önce havayı oku, sonra eşyayı seç: yağmur → مِظَلَّةٌ.",
+   "ezber": "**Eril renk** أَفْعَلُ, **dişil renk** فَعْلَاءُ: أَحْمَرُ → حَمْرَاءُ."
+  }
+ ]
+}

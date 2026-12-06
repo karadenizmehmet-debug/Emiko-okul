@@ -7,8 +7,8 @@
      doldur; dersin etkileşimli parçaları varsa parcalar:true yap.
    - Her güncellemede SURUM'u değiştir (tarayıcı önbelleğini temizler).
    ===================================================================== */
-const SURUM = "2026-12-06-v1.24";
-const VERSIYON = "v1.24";   // görünen sürüm: düzeltme +0.0.1, yeni tema/ders +0.1
+const SURUM = "2026-12-06-v1.25";
+const VERSIYON = "v1.25";   // görünen sürüm: düzeltme +0.0.1, yeni tema/ders +0.1
 
 const DERSLER = [
 {id:"deneme",ad:"Deneme Sınavı",kisa:"⚡",renk:"var(--d-den)",detAd:"Deneme Dedektifi",acik:"Deneme sınavı kazanımları: Fen, Türkçe, Matematik, Sosyal, İngilizce, Din. Hap konu anlatımı, mini deneme ve istasyonlar; her derste Express PDF.",
@@ -34,8 +34,8 @@ const DERSLER = [
 {id:"din",ad:"Din Kültürü ve Ahlak Bilgisi",kisa:"DK",renk:"var(--d-din)",detAd:"İnanç Dedektifi",acik:"Vahiy, ilahi kitaplar, Felak suresi, Ramazan ve oruç, iftar duası, doğruluk, merhamet, adap, vatan sevgisi, Kunut duaları, peygamberlik öncesi Hz. Muhammed, Fil suresi, kültürümüzdeki dinî motifler.",
  parcalar:true, temalar:["t1","t2","t3","t4","t5"],
  hap:{pdf:"pdf/din-hap.pdf",ad:"DinKulturu6_Hap_Notlar_ve_Ipuclari.pdf"}},
-{id:"ar",ad:"Arapça",kisa:"ع",renk:"var(--d-ar)",detAd:"Kelime Dedektifi",acik:"Aile ve akrabalar, meslekler, kendini ve ailesini tanıtma.",
- parcalar:true, temalar:["t1"],
+{id:"ar",ad:"Arapça",kisa:"ع",renk:"var(--d-ar)",detAd:"Kelime Dedektifi",acik:"Akrabalar ve meslekler, okul ve yer-yön, vücut ve duygular, hava durumu, kıyafetler ve renkler.",
+ parcalar:true, temalar:["t1","t2","t3","t4"],
  hap:{pdf:"pdf/ar-hap.pdf",ad:"Arapca6_Hap_Notlar_ve_Ipuclari.pdf"}},
 {id:"ph",ad:"Peygamberimizin Hayatı",kisa:"PH",renk:"var(--d-ph)",detAd:"Siyer Dedektifi",acik:"Gençlik yılları, Hilfülfudul, Kâbe hakemliği, Hira ve ilk vahiy, Peygamberimizin çevresindeki gençler, Allah'a bağlılık, namaz ve şükür.",
  parcalar:true, temalar:["t1","t2","t3"],

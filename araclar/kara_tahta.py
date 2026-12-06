@@ -64,7 +64,7 @@ def uret(ad):
 
     def yaz(govde, baslik, cikti):
         doc = (f'<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="author" content="{YAZAR}"><title>{html.escape(baslik)}</title>'
-               f'<style>{CSS % {"f": FONT.as_uri()}}{EK_CSS}</style></head><body>{govde}</body></html>')
+               f'<style>{CSS % {"f": FONT.as_uri()}}{EK_CSS}{getattr(M, "EK_CSS", "")}</style></head><body>{govde}</body></html>')
         with tempfile.TemporaryDirectory() as tmp:
             h = Path(tmp) / "kt.html"; h.write_text(doc, encoding="utf-8")
             subprocess.run([CHROME, "--headless=new", "--no-sandbox", "--disable-gpu", "--allow-file-access-from-files", "--no-pdf-header-footer",

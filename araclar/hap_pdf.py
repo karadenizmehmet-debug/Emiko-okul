@@ -39,7 +39,8 @@ def ar_okunus(s):
         "نَجَّارٌ":"neccârun", "خَبَّازٌ":"hebbâzun", "خَيَّاطٌ":"hayyâtun",
         "فَلَّاحٌ":"fellâhun", "سَائِقٌ":"sâikun", "بَائِعٌ":"bâiun"
     }
-    return " ".join(sozluk.get(w.strip(".,،؛؟:!؟"), w.strip(".,،؛؟:!؟")) for w in s.split())
+    from ar_okunus import ar_oto, SOZ
+    return " ".join(sozluk.get(w) or SOZ.get(w) or ar_oto(w) for w in (x.strip(".,،؛؟:!?") for x in s.split()) if w)
 
 def m(s, renkli=True):
     """HTML kaçışı + **kalın** -> renkli tebeşir vurgusu."""
@@ -51,6 +52,8 @@ def m(s, renkli=True):
     return ARAP.sub(lambda mo: '<span class="ab">' + mo.group(1) + '</span> <span class="ar-pron">(' + ar_okunus(mo.group(1)) + ')</span>', out)
 
 IKON = {
+ "insan": '<circle cx="30" cy="12" r="7" fill="#f7d95e"/><path d="M20 50V30a10 10 0 0 1 20 0v20" fill="#8ed1f2"/><path d="M20 30 11 40M40 30l9 10" stroke="#f5f2e7" stroke-width="3" stroke-linecap="round"/>',
+ "bulut": '<circle cx="22" cy="20" r="9" fill="#f7d95e"/><path d="M18 44a8 8 0 0 1 1-16 11 11 0 0 1 21 3 7 7 0 0 1 0 13z" fill="#8ed1f2"/><path d="M22 48l-2 5M30 48l-2 5M38 48l-2 5" stroke="#f5f2e7" stroke-width="2.5" stroke-linecap="round"/>',
  "gunes": '<circle cx="22" cy="30" r="14" fill="#f7d95e"/><circle cx="32" cy="27" r="13" fill="#1d3a2c"/><circle cx="46" cy="14" r="2.2" fill="#f5f2e7"/><circle cx="12" cy="10" r="1.6" fill="#f5f2e7"/>',
  "kuvvet": '<rect x="8" y="26" width="20" height="16" rx="2" fill="none" stroke="#8ed1f2" stroke-width="3"/><path d="M30 34h22M45 26l9 8-9 8" fill="none" stroke="#f7d95e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>',
  "carpan": '<g fill="#8ed1f2"><rect x="6" y="10" width="11" height="11" rx="2"/><rect x="20" y="10" width="11" height="11" rx="2"/><rect x="34" y="10" width="11" height="11" rx="2"/></g><g fill="#f4a6c0"><rect x="6" y="24" width="11" height="11" rx="2"/><rect x="20" y="24" width="11" height="11" rx="2"/><rect x="34" y="24" width="11" height="11" rx="2"/></g><g fill="#f7d95e"><rect x="6" y="38" width="11" height="11" rx="2"/><rect x="20" y="38" width="11" height="11" rx="2"/><rect x="34" y="38" width="11" height="11" rx="2"/></g>',
