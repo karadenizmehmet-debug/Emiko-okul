@@ -1,92 +1,104 @@
-"""Sosyal Bilgiler 6 · Express (deneme hazırlık, hap sürüm) · Mehmet Karadeniz, 2026-2027"""
-from express_pdf import bolum, kutu, ul, tablo
-
+"""Sosyal Bilgiler 6 · Deneme Sınavı içeriği (uygulama + Express PDF) · Mehmet Karadeniz, 2026-2027"""
 AD = "Sosyal Bilgiler"
 KAPAK_AD = "SOSYAL"
-BASLIK = "Sosyal Bilgiler 6 · EXPRESS · Deneme Sınavına Hazırlık Hap Notu"
 SURE = 20
-KAPAK_P = ('<b style="color:#fff">Deneme sınavı için hap not.</b> Sadece can alıcı bilgiler, ⚡ ipuçları ve ⚠ tuzaklar. '
-           'Sonda 10 soruluk mini deneme ve cevap anahtarı.')
+OZET = "Gruplar ve roller, kültürel bağlar, müzakere, konum, doğal-beşerî çevre, Türk dünyası, ilk Türk devletleri"
+KAPAK_P = "Gruplar-roller, müzakere, konum, çevre, Türk dünyası ve ilk Türk devletleri."
+NASIL = "En çok soru <b>gruplar ve roller</b>den (3), sonra <b>konum</b>dan (2). Soru metin, şema ya da tabloyla gelirse cevabı <b>verilen kaynaktan</b> doğrula."
 HARITA = [
-    ("SB.6.2.1", "Ülkemizin, kıtaların ve okyanusların konumu", 4),
-    ("SB.6.2.2", "Doğal ve beşerî çevre ilişkisi", 2),
-    ("SB.6.1.2", "Kültürel bağlar ve millî değerler", 2),
-    ("SB.6.1.1", "Gruplar ve roller", 1),
-    ("SB.6.1.3", "Toplumsal sorunlar, müzakere", 1),
+    ("44060111", "Dâhil olduğu grupların ve bu gruplardaki rollerinin zaman içerisinde değişebileceğine ilişkin çıkarım yapabilme", 3),
+    ("44060211", "Ülkemizin, kıtaların ve okyanusların konum özelliklerini belirleyebilme", 2),
+    ("44060112", "Kültürel bağlarımızın toplumsal birliğe etkisini yorumlayabilme", 1),
+    ("44060113", "Toplumsal hayatta karşılaşılan sorunlara yönelik çözüm önerilerini müzakere edebilme", 1),
+    ("44060212", "Ülkemizin doğal ve beşerî çevre özellikleri arasındaki ilişkiyi çözümleyebilme", 1),
+    ("44060213", "Ülkemizin Türk dünyasıyla kültürel iş birliklerini yorumlayabilme", 1),
+    ("44060311", "Türkistan’da kurulan ilk Türk devletlerinin medeniyetimize katkılarını sorgulayabilme", 1)]
+
+BOLUMLER = [
+ {"id": "ds1", "nav": "Gruplar, bağlar, müzakere", "renk": "mor", "baslik": "Gruplar ve roller, kültürel bağlar, müzakere", "sn": 5, "blok": [
+  ("ez", "GRUP: ortak amaç · ROL: gruptaki görev = HAK + SORUMLULUK · ikisi de ZAMANLA DEĞİŞİR"),
+  ("tb", ["Grup", "Nasıl girilir?", "Örnek roller"], [
+    ["Aile, akraba", "<b>doğuştan</b>", "evlat, kardeş, torun"],
+    ["Okul, sınıf", "zamanla", "öğrenci, sınıf başkanı"],
+    ["Takım, kulüp", "<b>kendi isteğiyle</b>", "oyuncu, kaptan, üye"]]),
+  ("ul", ["Bir kişinin <b>aynı anda birçok rolü</b> olur: evde kardeş, okulda öğrenci, takımda kaleci.",
+          "<b>Değişme sebepleri:</b> yaş, okul bitirme, taşınma, meslek, evlenme. Öğrenci → öğretmen → emekli.",
+          "Bazı roller <b>sona erer</b> (öğrencilik), bazısı <b>sürer</b> (evlatlık), yenisi <b>eklenir</b> (abla olmak)."]),
+  ("tb", ["Kültürel bağ", "Birliğe etkisi"], [
+    ["Ortak dil, tarih, bayrak, İstiklal Marşı", "aynı millete ait olma duygusu"],
+    ["Millî ve dinî bayramlar, düğün, asker uğurlama", "bir araya gelme, sevinci paylaşma"],
+    ["İmece, Ahilik, vakıf, askıda ekmek", "yardımlaşma ve dayanışma"]]),
+  ("ez", "MÜZAKERE: sorunu tanımla → herkesi dinle → seçenek üret → ORTAK KARAR → uygula"),
+  ("tz", "Tuzak", ["“Güçlü olan karar verdi” ya da “tartışıp küstüler” müzakere <b>değildir</b>.", "Rol değişince grup hep değişmez: oyuncu, <b>aynı takımda</b> kaptan olabilir."])]},
+ {"id": "ds2", "nav": "Konum", "renk": "mavi", "baslik": "Ülkemizin, kıtaların ve okyanusların konumu", "sn": 2, "blok": [
+  ("ez", "PARALEL → ENLEM → SICAKLIK, MEVSİM · MERİDYEN → BOYLAM → SAAT"),
+  ("tb", ["", "Paralel", "Meridyen"], [["Uzanış", "doğu-batı", "kuzey-güney"], ["Başlangıç", "Ekvator 0° (Kuzey-Güney)", "Greenwich 0° (Doğu-Batı)"], ["Boy", "kutuplara doğru <b>küçülür</b>", "hepsi <b>eşit</b>"]]),
+  ("tb", ["", "Mutlak konum", "Göreceli konum"], [["Nedir?", "<b>derece</b> ile; değişmez", "<b>çevresine</b> göre; önemi değişebilir"],
+    ["Türkiye", "36°-42° K · 26°-45° D", "Asya-Avrupa köprüsü, üç yanı deniz, boğazlar"],
+    ["Sonuç", "4 mevsim · <b>76 dk</b> yerel saat farkı", "ticaret, turizm, enerji yolları"]]),
+  ("tb", ["", "En büyük", "En küçük"], [["7 kıta", "<b>Asya</b>", "<b>Okyanusya</b>"], ["5 okyanus", "<b>Büyük (Pasifik)</b>", "<b>Kuzey Buz Denizi</b>"]]),
+  ("ul", ["<b>Atlas:</b> Avrupa-Afrika ile Amerika arası · <b>Hint:</b> Afrika-Asya-Okyanusya arası · <b>Güney:</b> Antarktika çevresi."]),
+  ("tz", "Tuzak", ["Saat farkını <b>meridyen</b> belirler, paralel değil.", "Akdeniz okyanus değil, denizdir."])]},
+ {"id": "ds3", "nav": "Çevre ve Türk dünyası", "renk": "yesil", "baslik": "Doğal-beşerî çevre, Türk dünyası, ilk Türk devletleri", "sn": 3, "blok": [
+  ("tb", ["Doğa → İnsan", "İnsan → Doğa"], [
+    ["Düz, verimli ova → tarım, <b>yoğun</b> nüfus", "Baraj → akarsu ve çevre değişir"],
+    ["Dağlık, soğuk yer → <b>seyrek</b> nüfus, hayvancılık", "Orman kesme → <b>erozyon</b>, sel"],
+    ["Bol yağış (Karadeniz) → <b>dik çatı</b>, çay", "Teraslama, ağaçlandırma → erozyon azalır"]]),
+  ("tb", ["Türk dünyası kurumu", "Ne yapar?"], [
+    ["<b>TÜRKSOY</b>", "ortak <b>kültür ve sanat</b> etkinlikleri"],
+    ["<b>TİKA</b>", "kalkınma yardımı, <b>tarihî eser onarımı</b>"],
+    ["<b>Türk Devletleri Teşkilatı</b>", "devletler arası siyaset, ekonomi, kültür iş birliği"],
+    ["<b>Yunus Emre Enstitüsü</b>", "<b>Türkçe</b> ve Türk kültürünü öğretir"],
+    ["<b>Türkiye Bursları</b>", "yabancı öğrencilere üniversite bursu"]]),
+  ("ul", ["Ortak değerler: <b>Nevruz</b> (21 Mart), Dede Korkut, Manas Destanı, Nasreddin Hoca, benzer dil."]),
+  ("tb", ["Devlet", "Medeniyetimize katkısı"], [
+    ["<b>Asya Hun</b>", "Mete Han: <b>onlu sistem</b> (bugünkü ordu düzeni), kurultay"],
+    ["<b>Göktürk</b>", "“Türk” adıyla kurulan ilk devlet, <b>Orhun Yazıtları</b>, kendi alfabesi"],
+    ["<b>Uygur</b>", "<b>yerleşik hayat</b>, şehir ve tapınaklar, kâğıt, tahta kalıpla <b>baskı</b>"]]),
+  ("ul", ["<b>Töre:</b> yazısız hukuk · <b>Kurultay:</b> devlet meclisi · <b>Kut:</b> yönetme yetkisinin Tanrı'dan geldiği inancı."]),
+  ("tz", "Tuzak", ["Baraj gölü, yol, fabrika <b>beşerî</b>dir.", "Orhun Yazıtları <b>Göktürk</b>, onlu sistem <b>Hun</b>, baskı <b>Uygur</b>."])]},
 ]
-NASIL = "Denemenin yarısı <b>konum</b>. Soru metin, harita ya da tabloyla gelirse cevabı <b>verilen kaynaktan</b> doğrula."
-
-
-def konum():
-    return (bolum("mavi", "SB.6.2.1", "Konum: Türkiye, kıtalar, okyanuslar", "Denemede 4 soru")
-            + '<div class="mavi">'
-            + '<div class="ezber">PARALEL → ENLEM → SICAKLIK, MEVSİM · MERİDYEN → BOYLAM → SAAT</div>'
-            + tablo(["", "Paralel", "Meridyen"], [
-                ["Uzanış", "doğu-batı", "kuzey-güney"], ["Başlangıç", "Ekvator 0° (Kuzey-Güney yarım küre)", "Greenwich 0° (Doğu-Batı yarım küre)"],
-                ["Boy", "kutuplara doğru <b>küçülür</b>", "hepsi <b>eşit</b>"]])
-            + tablo(["", "Mutlak konum", "Göreceli konum"], [
-                ["Nedir?", "<b>Derece</b> ile (koordinat); <b>değişmez</b>", "<b>Çevresine</b> göre; önemi değişebilir"],
-                ["Türkiye", "36°-42° K paralelleri, 26°-45° D meridyenleri", "Asya-Avrupa köprüsü, üç yanı deniz, boğazlar, enerji yolları"],
-                ["Sonuç", "4 mevsim · ışık güneyden · <b>76 dk</b> saat farkı, güneş önce Kars'ta doğar", "ticaret, turizm, stratejik önem"]])
-            + tablo(["En büyük", "En küçük", "Hap"], [
-                ["Kıta: <b>Asya</b>", "Kıta: <b>Okyanusya</b>", "7 kıta · Antarktika buzla kaplı"],
-                ["Okyanus: <b>Büyük (Pasifik)</b>", "Okyanus: <b>Kuzey Buz Denizi</b>", "5 okyanus · Atlas: Avrupa-Afrika ile Amerika arası · Güney Ok.: Antarktika çevresi"]])
-            + kutu("tuzak", "Tuzak", "Küçülen <b>paraleller</b>, meridyen değil. Saat farkını <b>meridyen</b> belirler. Akdeniz okyanus değil, denizdir. Mutlak konum değişmez.")
-            + '</div>')
-
-
-def cevre():
-    return (bolum("yesil", "SB.6.2.2", "Doğal ve beşerî çevre ilişkisi", "Denemede 2 soru")
-            + '<div class="yesil">'
-            + tablo(["Doğa → İnsan", "İnsan → Doğa"], [
-                ["Düz, verimli ova → tarım, <b>yoğun</b> nüfus", "Baraj → akarsu ve çevre değişir"],
-                ["Dağlık, soğuk Doğu Anadolu → <b>seyrek</b> nüfus, hayvancılık", "Orman kesme → <b>erozyon</b>, sel"],
-                ["Bol yağış (Karadeniz) → <b>dik çatı</b>, çay, fındık", "Ağaçlandırma, teraslama → erozyon azalır"],
-                ["Güneşli kıyı → turizm, seracılık", "Bataklık kurutma, tünel, yol → doğa değişir"]])
-            + kutu("tuzak", "Tuzak", "Baraj gölü, fabrika, yol <b>beşerî</b>dir. Nüfus sadece doğaya bağlı değil: sanayi ve iş imkânı da etkiler (İstanbul).")
-            + '</div>')
-
-
-def toplum():
-    return (bolum("mor", "SB.6.1.1 · 6.1.2 · 6.1.3", "Gruplar-roller, millî değerler, müzakere", "Denemede 4 soru")
-            + '<div class="mor">'
-            + ul("<b>Rol</b> = grupta üstlenilen görev, <b>hak + sorumluluk</b> getirir. Gruplar ve roller <b>zamanla değişir</b> (yaş, okul, taşınma): oyuncu → kaptan.",
-                 "<b>Birliği güçlendiren bağlar:</b> ortak dil, tarih, bayrak, İstiklal Marşı, millî-dinî bayramlar, gelenekler.",
-                 "<b>Dayanışma:</b> imece (köyde ortak iş), Ahilik (esnaf dayanışması), vakıflar, askıda ekmek, afet yardımları.",
-                 "<b>Maddi kültür:</b> halı, ev, yemek · <b>manevi kültür:</b> dil, inanç, gelenek, misafirperverlik.",
-                 "<b>Müzakere:</b> taraflar dinlenir, seçenek üretilir, <b>ortak karar</b> verilir. “Çoğunluk / güçlü olan karar verdi” müzakere değildir.")
-            + '</div>')
-
-
-def govde():
-    return konum() + cevre() + toplum()
-
 
 SORULAR = [
-    ("Paraleller için aşağıdakilerden hangisi <b>yanlıştır</b>?",
-     ["Doğu-batı yönünde uzanırlar.", "En büyüğü Ekvator'dur.", "Kutuplara doğru boyları uzar.", "Enlemi belirlemede kullanılır."], 2, "Paraleller kutuplara doğru küçülür."),
-    ("“Türkiye 26°-45° doğu meridyenleri arasındadır.” Bu bilginin sonucu hangisidir?",
-     ["Dört mevsim belirgin yaşanır.", "Doğu ile batı uçları arasında 76 dakika yerel saat farkı vardır.", "Üç tarafı denizlerle çevrilidir.", "Asya ile Avrupa arasında köprüdür."], 1, "Meridyen → boylam → saat farkı. 19 meridyen × 4 dk = 76 dk."),
-    ("Aşağıdakilerden hangisi Türkiye'nin <b>göreceli</b> konumuna örnektir?",
-     ["36°-42° kuzey paralelleri arasında olması", "Kuzey Yarım Küre'de olması", "Boğazlara sahip olması", "Doğu Yarım Küre'de olması"], 2, "Boğazlar çevresiyle ilgili özellik → göreceli. Diğerleri derece/yarım küre → mutlak."),
-    ("Antarktika kıtasını çevreleyen okyanus hangisidir?", ["Hint Okyanusu", "Güney Okyanusu", "Atlas Okyanusu", "Kuzey Buz Denizi"], 1, "Güney Okyanusu Antarktika'yı çevreler."),
-    ("Doğu Karadeniz'de evlerin çatılarının dik yapılması en çok hangi doğal etkenle ilgilidir?",
-     ["Yer altı kaynakları", "Bol yağış", "Düz ovalar", "Güneşlenme süresinin uzunluğu"], 1, "Yağmur ve kar suyu kolay aksın diye çatı diktir."),
-    ("Aşağıdakilerden hangisi insanın doğal çevreyi etkilemesine örnektir?",
-     ["Doğu Anadolu'da nüfusun seyrek olması", "Akdeniz kıyılarında turizmin gelişmesi", "Bir akarsu üzerine baraj yapılması", "Karadeniz'de çay tarımı yapılması"], 2, "Baraj insan etkinliği, akarsuyu ve çevreyi değiştirir. Diğerleri doğanın insanı etkilemesi."),
-    ("Mahalle sakinleri parkın temizliği için bir araya gelip sırayla nöbet tutmaya karar verdi. Bu durum hangisiyle <b>ilgisizdir</b>?",
-     ["Müzakere", "Dayanışma", "Ortak sorun", "Bireysel çıkarı öne çıkarma"], 3, "Herkesin katıldığı ortak karar: bireysel çıkar değil, ortak yarar."),
-    ("Kerem ilkokulda futbol takımında oyuncuydu; ortaokulda takım kaptanı oldu. Bu durum neyi gösterir?",
-     ["Grupların hiç değişmediğini", "Rollerin zaman içinde değişebileceğini", "Her grubun tek bir rolü olduğunu", "Rollerin hak getirmediğini"], 1, "Aynı grupta rolü değişti."),
-    ("Aşağıdakilerden hangisi toplumsal birliği güçlendiren kültürel bağlarımızdan <b>değildir</b>?",
-     ["Ortak dil", "Millî bayramlar", "İmece geleneği", "Herkesin farklı bayrak kullanması"], 3, "Bayrak ortak millî semboldür."),
-    ("Hangisi manevi kültür ögesidir?", ["Halı", "Kilim", "Misafirperverlik", "Ahşap ev"], 2, "Gelenek, değer, inanç manevi; eşyalar maddi kültür."),
+ ("Bir apartmanda bahçenin otopark mı oyun alanı mı olacağı tartışılıyor. Hangi davranış <b>müzakereye</b> uygundur?", ["Yöneticinin tek başına karar vermesi", "En çok aracı olanın sözünün geçmesi", "Herkesin dinlenip bahçenin ortak kararla bölünmesi", "Konunun bir daha açılmaması"], 2, "Müzakere: dinle, seçenek üret, ortak karar ver."),
+ ("TÜRKSOY'un Türk cumhuriyetlerinden sanatçılarla ortak konserler düzenlemesi en çok neyi güçlendirir?", ["Kültürel bağları", "Askerî gücü", "Sınır güvenliğini", "Yer altı kaynaklarını"], 0, "Ortak sanat etkinliği kültürel iş birliğidir."),
+ ("I. Karadeniz'de çatıların dik yapılması<br>II. Akarsu üzerine baraj kurulması<br>III. Soğuk ve dağlık yerlerde nüfusun az olması<br>Hangileri doğanın <b>insanı etkilemesine</b> örnektir?", ["Yalnız II", "I ve II", "II ve III", "I ve III"], 3, "II'de insan doğayı değiştiriyor; I ve III'te doğa insanı etkiliyor."),
+ ("Bayramda mahalleli büyükleri ziyaret eder, küsler barışır, ikramlar paylaşılır. Bu gelenek toplumu nasıl etkiler?", ["İnsanları birbirinden uzaklaştırır.", "Birlik ve beraberliği güçlendirir.", "Yalnızca çocukları ilgilendirir.", "Kültürün unutulmasına yol açar."], 1, "Kültürel bağlar insanları bir araya getirir."),
+ ("“Bilge Kağan bu taşlara milletine öğütlerini yazdırdı. Türk adının geçtiği ilk Türkçe yazılı belgelerdir.” Bu bilgi hangi devletin medeniyetimize katkısıdır?", ["Asya Hun", "Uygur", "Göktürk", "Karahanlı"], 2, "Orhun Yazıtları → Göktürk."),
+ ("Türkiye'nin en doğusunda güneş, en batısından 76 dakika önce doğar. Bunun nedeni hangisidir?", ["36°-42° kuzey paralelleri arasında olması", "Farklı meridyenler üzerinde uzanması", "Üç tarafının denizlerle çevrili olması", "Dağlık bir ülke olması"], 1, "Yerel saat farkını meridyen belirler: 19 × 4 = 76 dk."),
+ ("Avrupa ve Afrika kıtaları ile Amerika kıtaları <b>arasında</b> yer alan okyanus hangisidir?", ["Hint Okyanusu", "Büyük Okyanus", "Güney Okyanusu", "Atlas Okyanusu"], 3, "Atlas: doğusunda Avrupa-Afrika, batısında Amerika."),
+ ("Aşağıdaki gruplardan hangisine <b>doğuştan</b> dâhil oluruz?", ["Aile", "Satranç kulübü", "Futbol takımı", "Okul korosu"], 0, "Aileye doğuştan, kulübe ve takıma isteğimizle katılırız."),
+ ('<div class="metin"><span class="bas">Zeynep\'in yaşam şeridi</span>2020: Anaokulu öğrencisi → 2022: Abla oldu → 2024: Halk oyunları üyesi → 2026: Halk oyunları ekip başı</div>Bu şemaya göre hangisi <b>söylenemez</b>?', ["Zamanla yeni roller kazanmıştır.", "Ailesindeki rolüne yenisi eklenmiştir.", "2026'da halk oyunları grubundan ayrılmıştır.", "Aynı grupta rolü değişmiştir."], 2, "Gruptan ayrılmadı; üyelikten ekip başılığına geçti."),
+ ("Eskiden öğrenci olan Murat Bey, bugün aynı okulda öğretmendir. Buradan hangi sonuca ulaşılır?", ["Roller hiç değişmez.", "Kişinin rolleri ve sorumlulukları zamanla değişebilir.", "Bir kişinin tek bir rolü olur.", "Rollerin sorumluluğu yoktur."], 1, "Öğrenci → öğretmen: rol ve sorumluluk değişti."),
 ]
-
-
-
-SON5 = ["Paralel → enlem → sıcaklık; meridyen → boylam → saat.",
-        "Derece varsa mutlak, çevre varsa göreceli konum.",
-        "7 kıta, 5 okyanus; en büyükler Asya ve Büyük Okyanus.",
-        "Doğa insanı etkiler (ev, tarım, nüfus), insan doğayı değiştirir (baraj, tünel, orman).",
-        "Müzakere: herkes dinlenir, ortak karar verilir."]
+SON5 = ["Rol = hak + sorumluluk; zamanla değişir.", "Müzakere = herkes dinlenir, ortak karar verilir.", "Paralel → mevsim, meridyen → saat.", "Hun: onlu sistem · Göktürk: Orhun Yazıtları · Uygur: yerleşik hayat, baskı.", "TÜRKSOY kültür-sanat, TİKA yardım-onarım, Yunus Emre Enstitüsü Türkçe."]
+Q = {
+ "det": [
+  {"title": "Erken uyanan şehir", "story": "Iğdır'daki Ali ile Edirne'deki Can aynı anda telefonda konuşuyor. Ali'de güneş doğmuş, Can'da hava hâlâ karanlık.", "clues": ["Iğdır doğuda, Edirne batıda.", "Yerel saat farkını meridyenler belirler."], "q": "Bu durumun nedeni nedir?", "o": ["Türkiye'nin üç yanının deniz olması", "İki şehrin farklı meridyenlerde olması", "Edirne'nin Avrupa'da olması", "Iğdır'ın daha sıcak olması"], "a": 1, "ex": "Doğudaki meridyende güneş daha erken doğar."},
+  {"title": "Gizemli devlet", "story": "Kazıda duvar resimli tapınaklar, şehir kalıntıları ve tahta harf kalıpları bulundu.", "clues": ["Şehir ve tapınak: yerleşik hayat.", "Tahta kalıp: baskı."], "q": "Kalıntılar hangi Türk devletine aittir?", "o": ["Asya Hun", "Göktürk", "Uygur", "Avrupa Hun"], "a": 2, "ex": "Yerleşik hayat + baskı = Uygur."}],
+ "dy": [
+  {"q": "Bir kişinin aynı anda birden fazla rolü olabilir.", "a": 0, "ex": "Doğru."},
+  {"q": "Aileye kendi isteğimizle sonradan katılırız.", "a": 1, "ex": "Yanlış. Doğuştan dâhil oluruz."},
+  {"q": "Müzakerede herkesin görüşü dinlenir.", "a": 0, "ex": "Doğru."},
+  {"q": "Meridyenlerin boyları kutuplara doğru küçülür.", "a": 1, "ex": "Yanlış. Küçülen paralellerdir."},
+  {"q": "En büyük okyanus Büyük (Pasifik) Okyanus'tur.", "a": 0, "ex": "Doğru."},
+  {"q": "Baraj gölü doğal çevre unsurudur.", "a": 1, "ex": "Yanlış. Beşerîdir."},
+  {"q": "Onlu sistemi Mete Han kurmuştur.", "a": 0, "ex": "Doğru. Asya Hun."},
+  {"q": "Orhun Yazıtları Uygurlara aittir.", "a": 1, "ex": "Yanlış. Göktürklere aittir."}],
+ "match": [
+  {"title": "Kurumlar", "p": [["TÜRKSOY", "Ortak kültür ve sanat"], ["TİKA", "Kalkınma yardımı, eser onarımı"], ["Yunus Emre Enstitüsü", "Türkçe öğretimi"], ["Türkiye Bursları", "Üniversite bursu"]]},
+  {"title": "Türk tarihinden kavramlar", "p": [["Töre", "Yazısız hukuk"], ["Kurultay", "Devlet meclisi"], ["Onlu sistem", "Asya Hun ordusu"], ["Orhun Yazıtları", "Göktürk"], ["Tahta kalıpla baskı", "Uygur"]]}],
+ "fill": {"items": [
+  {"t": "Grupta üstlendiğimiz göreve ___ denir.", "a": "rol"},
+  {"t": "Sorunu konuşarak ortak karara varmaya ___ denir.", "a": "müzakere"},
+  {"t": "Türkiye 36°-42° ___ paralelleri arasındadır.", "a": "kuzey"},
+  {"t": "Bir yerin derece ile verilen konumuna ___ konum denir.", "a": "mutlak"},
+  {"t": "Türk dünyasında baharın gelişi ___ ile kutlanır.", "a": "Nevruz"},
+  {"t": "Köyde ortak işin birlikte yapılmasına ___ denir.", "a": "imece"}], "extra": ["göreceli", "güney", "kurultay", "Ahilik"]},
+ "sira": [
+  {"title": "Müzakere adımları", "i": ["Sorunu tanımla", "Tarafları dinle", "Seçenek üret", "Ortak karar ver", "Uygula ve değerlendir"]},
+  {"title": "İlk Türk devletlerini kuruluş sırasına koy.", "i": ["Asya Hun Devleti", "Göktürk Devleti", "Uygur Devleti"]}],
+ "klasik": [
+  {"q": "Beş yıl önceki ve bugünkü rollerinden birer örnek yaz, neden değiştiğini açıkla.", "s": "Beş yıl önce ilkokula yeni başlayan öğrenciydim; bugün ortaokul öğrencisi ve takım kaptanıyım. Yaşım ve okulum değişti.", "p": [{"t": "Rol örneği", "k": ["öğrenci", "abi", "abla", "kardeş", "üye", "kaptan", "başkan"]}, {"t": "Sebep", "k": ["yaş", "büyü", "okul", "taşın"]}]},
+  {"q": "Türkiye'nin mutlak ve göreceli konumuna birer örnek yaz.", "s": "Mutlak: 36°-42° kuzey paralelleri arasındadır. Göreceli: Asya ile Avrupa arasında köprüdür.", "p": [{"t": "Mutlak", "k": ["36", "42", "26", "45", "paralel", "meridyen"]}, {"t": "Göreceli", "k": ["köprü", "asya", "avrupa", "deniz", "boğaz"]}]},
+  {"q": "Asya Hun, Göktürk ve Uygur devletlerinin medeniyetimize birer katkısını yaz.", "s": "Hunlar onlu sistemi kurdu, Göktürkler Orhun Yazıtlarını bıraktı, Uygurlar baskı tekniğini kullandı.", "p": [{"t": "Hun", "k": ["onlu", "ordu"]}, {"t": "Göktürk", "k": ["orhun", "yazıt", "alfabe"]}, {"t": "Uygur", "k": ["baskı", "yerleşik", "kâğıt", "matbaa"]}]}]}

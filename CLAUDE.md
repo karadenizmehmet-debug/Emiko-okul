@@ -66,7 +66,9 @@ Hap not = **en can alıcı, olmazsa olmaz** bilgi. Kısa tut. Bir A4 sayfaya **2
 ## Deneme Sınavı dersi + Express notları
 - `dersler/deneme/<ders>.js` — "Deneme Sınavı" dersinin temaları (fen, tr, mat, sos, ing, din): hap konu anlatımı + 7 istasyon. Test istasyonu = mini deneme soruları.
 - Temada `express:{pdf,ad,baslik,acik,kaz}` varsa konu ve istasyon başında "Express notu indir" çıkar (`exOf()` önce temaya, sonra derse bakar).
-- Express PDF: Fen `python3 araclar/express_pdf.py`; diğerleri içerik `araclar/express_icerik/<ders>.py`, üretim `python3 araclar/express_ders.py <ders|hepsi>` → `pdf/<ders>-express.pdf`.
+- **Tek kaynak:** `araclar/express_icerik/<ders>.py` (HARITA = kazanım ve soru sayısı, BOLUMLER = hap not, SORULAR = mini deneme, Q = diğer istasyonlar). `dersler/deneme/<ders>.js` elle düzenlenmez.
+- Üretim: `python3 araclar/express_ders.py <ders|hepsi>` → hem `dersler/deneme/<ders>.js` hem `pdf/<ders>-express.pdf` (`--js` yalnızca uygulama dosyası). `express_pdf.py` ortak tasarım ve çizimleri tutar.
+- Kapsam (Aralık 2026): Paraf 6. Sınıf İnteraktif Deneme 1 kazanımları, 75 soru; mini deneme soru sırası denemedeki kazanım sırasıyla aynıdır.
 
 ## Test
 `python3 -m http.server` ile kökten aç; ders → tema → tüm konu sayfaları → 7 istasyon konsol hatası vermemeli.

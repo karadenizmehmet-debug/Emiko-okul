@@ -7,8 +7,8 @@
      doldur; dersin etkileşimli parçaları varsa parcalar:true yap.
    - Her güncellemede SURUM'u değiştir (tarayıcı önbelleğini temizler).
    ===================================================================== */
-const SURUM = "2026-12-06-v1.26";
-const VERSIYON = "v1.26";   // görünen sürüm: düzeltme +0.0.1, yeni tema/ders +0.1
+const SURUM = "2026-12-21-v1.27";
+const VERSIYON = "v1.27";   // görünen sürüm: düzeltme +0.0.1, yeni tema/ders +0.1
 
 const DERSLER = [
 {id:"deneme",ad:"Deneme Sınavı",kisa:"⚡",renk:"var(--d-den)",detAd:"Deneme Dedektifi",acik:"Deneme sınavı kazanımları: Fen, Türkçe, Matematik, Sosyal, İngilizce, Din. Hap konu anlatımı, mini deneme ve istasyonlar; her derste Express PDF.",
@@ -16,9 +16,9 @@ const DERSLER = [
 {id:"fen",ad:"Fen Bilimleri",kisa:"Fen",renk:"var(--amber)",acik:"Güneş sistemi, tutulmalar, kuvvet ve hareket, canlılarda üreme, sinir ve iç salgı sistemi, ışığın yansıması ve renkler, maddenin ayırt edici özellikleri, elektriğin iletimi ve direnç, sürdürülebilir yaşam.",
  parcalar:true, temalar:["t1","t2","t3","t4","t5","t6","t7"],
  hap:{pdf:"pdf/fen-hap.pdf",ad:"Fen6_Hap_Notlar_ve_Ipuclari.pdf"},
- express:{pdf:"pdf/fen-express.pdf",ad:"Fen6_Express_Deneme_Hazirlik.pdf",baslik:"Fen Express · deneme sınavına hazırlık",
-  acik:"Denemedeki kazanımlara göre 11 sayfa A4 ders notu: bol örnek, vurucu ipuçları, tuzaklar; üreme konusu ekstra örnekli. Sonda 15 soruluk mini deneme, üreme D/Y turu ve cevap anahtarı.",
-  kaz:["FB.6.1.1","FB.6.1.3","FB.6.2.1.1","FB.6.2.1","FB.6.2.2","FB.6.2.3","FB.6.3.1","FB.6.3.2"]}},
+ express:{pdf:"pdf/fen-express.pdf",ad:"Fen6_Express_Deneme_Hazirlik.pdf",baslik:"Fen Express · deneme hap notu",
+  acik:"Yalnızca denemedeki kazanımlar: 6 sayfa A4 hap not, ipuçları, tuzaklar; sonda 15 soruluk mini deneme ve cevap anahtarı.",
+  kaz:["Denetleyici ve Düzenleyici Sistemler","Bitki ve Hayvanlarda Üreme, Büyüme ve Gelişme","Güneş Sistemi","Güneş ve Ay Tutulmaları","Bileşke Kuvvet","Sabit Süratli ve Sabit Hızlı Hareket"]}},
 {id:"tr",ad:"Türkçe",kisa:"Tr",renk:"var(--d-tr)",detAd:"Dil Dedektifi",acik:"Bağlamdan anlam, yüzey anlam, söz varlığı, görsel okuma, derin anlam, karşılaştırma, şiirin biçimi, düşünceyi geliştirme yolları, iletişim ve metin yapıları, hikâye unsurları ve söz sanatları, eleştiri ve büyük harfler.",
  parcalar:true, temalar:["t1","t2","t3","t4","t5"],
  hap:{pdf:"pdf/tr-hap.pdf",ad:"Turkce6_Hap_Notlar_ve_Ipuclari.pdf"}},

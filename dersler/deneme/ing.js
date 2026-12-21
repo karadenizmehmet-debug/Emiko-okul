@@ -1,92 +1,21 @@
 /* Ders Rotası 6 · Deneme Sınavı · İngilizce · Hazırlayan: Mehmet Karadeniz, 2026-2027 */
+/* Otomatik üretilir: araclar/express_icerik/ing.py dosyasını düzenle, sonra: python3 araclar/express_ders.py ing */
 tema("deneme",{
-id:"ing",no:"Deneme · 10 soru",ad:"İngilizce",ozet:"School roles, national days, present simple, present continuous, restaurant, ordinal numbers",
-express:{pdf:"pdf/ing-express.pdf",ad:"Ingilizce6_Express_Deneme_Hazirlik.pdf",baslik:"English Express · deneme hap notu",acik:"3 sayfa A4 hap not: anahtar kelimeler, kalıplar, tuzaklar; sonda 10 soruluk mini deneme ve cevap anahtarı.",kaz:["ENG.6.1.1","ENG.6.1.3","ENG.6.1.6","ENG.5.R1.10","ENG.5.R2.4","ENG.6.2.4","ENG.6.2.5"]},
+id:"ing",no:"Deneme · 10 soru",ad:"İngilizce",ozet:"Routines, classroom activities, school roles, frequency adverbs, ordinals, wh- questions, personal life, comparatives",
+express:{"pdf": "pdf/ing-express.pdf", "ad": "Ingilizce6_Express_Deneme_Hazirlik.pdf", "baslik": "İngilizce Express · deneme hap notu", "acik": "Yalnızca denemedeki kazanımlar: A4 hap not, ipuçları, tuzaklar; sonda 10 soruluk mini deneme ve cevap anahtarı.", "kaz": ["Personal Life", "Daily and study routines", "Activities in the classroom", "Roles and responsibilities at school", "Adverbs of frequency to talk about school routines", "Ordinal numbers from 1st to 50th", "Wh- questions with who, when, what and where", "Body parts, physical appearance and clothes", "Comparative adjectives"]},
 ic:'<svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="26" rx="6" fill="#fff1e6" stroke="#e4572e" stroke-width="2.5"/><path d="M16 36l-4 6 10-6" fill="#fff1e6" stroke="#e4572e" stroke-width="2.5" stroke-linejoin="round"/><text x="24" y="28" font-size="12" font-weight="700" text-anchor="middle" fill="#e4572e">EN</text></svg>',
 konu:[
-{id:"di1",nav:"School and national days",html:`
-<div class="eyebrow">ENG.6.1.1 · 6.1.3 · Denemede 4 soru</div>
-<h2>Who does what? When do we celebrate?</h2>
-<div class="tbl"><table><thead><tr><th>Anahtar kelime</th><th>Kim?</th></tr></thead><tbody>
-<tr><td>advice, listens to students</td><td><b>counsellor</b> (rehber öğretmen)</td></tr>
-<tr><td>sick, first aid</td><td><b>school nurse</b></td></tr>
-<tr><td>clean, fix the doors</td><td><b>caretaker</b></td></tr>
-<tr><td>meals, canteen</td><td><b>cook</b></td></tr>
-<tr><td>books</td><td><b>librarian</b></td></tr>
-<tr><td>manages the school</td><td><b>principal</b></td></tr>
-</tbody></table></div>
-<div class="tbl"><table><thead><tr><th>Date</th><th>Day</th></tr></thead><tbody>
-<tr><td>23rd April</td><td>National Sovereignty and Children's Day</td></tr>
-<tr><td>19th May</td><td>Commemoration of Atatürk, Youth and Sports Day</td></tr>
-<tr><td>30th August</td><td>Victory Day</td></tr>
-<tr><td>29th October</td><td>Republic Day</td></tr>
-<tr><td>10th November</td><td>Atatürk Commemoration Day</td></tr>
-<tr><td>24th November</td><td>Teachers' Day</td></tr>
-</tbody></table></div>
-<div class="rule">on + tarih (on 29th October) · in + ay (in October) · at + saat (at 09.05)</div>`},
-{id:"di2",nav:"Present simple / continuous",html:`
-<div class="eyebrow">ENG.6.1.6 · 5.R1.10 · 6.2.5 · Denemede 4 soru</div>
-<h2>Her zaman mı, şu an mı?</h2>
-<div class="tbl"><table><thead><tr><th></th><th>Present simple</th><th>Present continuous</th></tr></thead><tbody>
-<tr><td>İpucu</td><td>every day, always, usually, never</td><td>now, at the moment, Look!, Listen!</td></tr>
-<tr><td>(+)</td><td>She <b>plays</b> chess.</td><td>She <b>is playing</b> chess.</td></tr>
-<tr><td>(−)</td><td>He <b>doesn't</b> play.</td><td>He <b>isn't</b> playing.</td></tr>
-<tr><td>(?)</td><td><b>Does</b> she play?</td><td><b>Is</b> she playing?</td></tr>
-</tbody></table></div>
-<div class="cards4">
- <div class="mini"><h4>-s / -es / -ies</h4><p>watches, goes, studies, has</p></div>
- <div class="mini"><h4>-ing</h4><p>writing, sitting, swimming</p></div>
- <div class="mini"><h4>Hobi</h4><p>like / love / enjoy + <b>-ing</b>: likes fishing</p></div>
- <div class="mini"><h4>am / is / are</h4><p>I am · he, she, it is · you, we, they are</p></div>
-</div>
-<div class="box myth"><span class="bt">Tuzak</span><p>She don't ✗ → doesn't · Does he plays ✗ → play · She reading ✗ → is reading · They is ✗ → are</p></div>`},
-{id:"di3",nav:"Restaurant and ordinals",html:`
-<div class="eyebrow">ENG.5.R2.4 · 6.2.4 · Denemede 2 soru</div>
-<h2>Ordering food · 1st, 2nd, 3rd…</h2>
-<div class="tbl"><table><thead><tr><th>Waiter</th><th>Customer</th></tr></thead><tbody>
-<tr><td>What would you like to eat / drink?</td><td><b>I'd like</b> a pizza / a glass of water, please.</td></tr>
-<tr><td>Anything else?</td><td>No, thanks.</td></tr>
-<tr><td>Here you are. Enjoy your meal!</td><td>Can I have <b>the bill</b>, please?</td></tr>
-<tr><td>It's 80 liras.</td><td><b>How much</b> is it?</td></tr>
-</tbody></table></div>
-<div class="rule">1st first · 2nd second · 3rd third · 5th fifth · 8th eighth · 9th ninth · 12th twelfth · 21st, 22nd, 23rd</div>
-<div class="box myth"><span class="bt">Tuzak</span><p>11th, 12th, 13th istisnadır (11st değil). “Here you are” garsonun sözüdür.</p></div>`}
+{"id": "di1", "nav": "School and routines", "html": "<div class=\"eyebrow\">Denemede 4 soru</div><h2>School roles, routines, frequency, wh- questions</h2><div class=\"tbl sm\"><table><thead><tr><th>Anahtar kelime</th><th>Kim?</th><th>Anahtar kelime</th><th>Kim?</th></tr></thead><tbody><tr><td>gives advice</td><td><b>counsellor</b></td><td>books</td><td><b>librarian</b></td></tr><tr><td>sick, first aid</td><td><b>school nurse</b></td><td>manages the school</td><td><b>principal</b></td></tr><tr><td>cleans, fixes</td><td><b>caretaker</b></td><td>cooks meals</td><td><b>cook</b></td></tr></tbody></table></div><div class=\"tbl sm\"><table><thead><tr><th>Routine</th><th>Türkçesi</th><th>Routine</th><th>Türkçesi</th></tr></thead><tbody><tr><td>get up</td><td>kalkmak</td><td>do homework</td><td>ödev yapmak</td></tr><tr><td>have breakfast</td><td>kahvaltı etmek</td><td>review my notes</td><td>notlarını gözden geçirmek</td></tr><tr><td>brush my teeth</td><td>diş fırçalamak</td><td>revise for a test</td><td>sınava tekrar yapmak</td></tr></tbody></table></div><div class=\"rule\">always %100 → usually → often → sometimes → rarely → never %0</div><ul><li>Yeri: <b>fiilden önce</b> (She <b>always</b> does her homework.), <b>am/is/are'dan sonra</b> (He is <b>never</b> late.)</li><li>he / she / it → fiile <b>-s</b>: studies, goes, watches, has</li></ul><div class=\"tbl sm\"><table><thead><tr><th>Soru</th><th>Ne sorar?</th><th>Cevap örneği</th></tr></thead><tbody><tr><td><b>Who</b></td><td>kim</td><td>the librarian</td></tr><tr><td><b>What</b></td><td>ne</td><td>maths</td></tr><tr><td><b>Where</b></td><td>nerede</td><td>in the lab</td></tr><tr><td><b>When</b></td><td>ne zaman</td><td>on Monday, at 9.00</td></tr></tbody></table></div><div class=\"box myth\"><span class=\"bt\">Tuzak</span><p>She always <b>do</b> ✗ → does · He <b>never doesn't</b> ✗ → never + olumlu fiil</p><p><b>When</b> do / <b>Where</b> does: he-she-it → does, fiil yalın</p></div>"},
+{"id": "di2", "nav": "Classroom and ordinals", "html": "<div class=\"eyebrow\">Denemede 2 soru</div><h2>Activities in the classroom, ordinal numbers 1st-50th</h2><div class=\"rule\">now · at the moment · Look! · Listen! → AM / IS / ARE + FİİL-ING</div><ul><li>work in pairs / groups (ikili / grup çalışmak), read aloud (sesli okumak), share ideas (fikir paylaşmak), take notes (not almak), do an experiment (deney yapmak)</li><li>-ing yazımı: write → <b>writing</b>, share → <b>sharing</b>, sit → <b>sitting</b></li></ul><div class=\"tbl sm\"><table><thead><tr><th></th><th></th><th></th><th></th></tr></thead><tbody><tr><td>1st first</td><td>2nd second</td><td>3rd third</td><td>5th <b>fifth</b></td></tr><tr><td>8th <b>eighth</b></td><td>9th <b>ninth</b></td><td>12th <b>twelfth</b></td><td>20th twent<b>ieth</b></td></tr><tr><td>21st twenty-first</td><td>32nd thirty-second</td><td>43rd forty-third</td><td>50th fift<b>ieth</b></td></tr></tbody></table></div><div class=\"box myth\"><span class=\"bt\">Tuzak</span><p>11<b>th</b>, 12<b>th</b>, 13<b>th</b> istisnadır (11st ✗).</p><p>She reading ✗ → She <b>is</b> reading.</p></div>"},
+{"id": "di3", "nav": "Personal life", "html": "<div class=\"eyebrow\">Denemede 4 soru</div><h2>Appearance, clothes, personality, comparatives</h2><div class=\"tbl sm\"><table><thead><tr><th>Konu</th><th>Kelimeler</th></tr></thead><tbody><tr><td>Body</td><td>shoulder omuz · knee diz · back sırt · neck boyun · stomach karın</td></tr><tr><td>Looks</td><td>tall, short, slim · curly / straight / wavy hair · beard, moustache, glasses</td></tr><tr><td>Clothes</td><td>trainers spor ayakkabı · swimsuit mayo · tights külotlu çorap · necklace kolye · bracelet bilezik</td></tr><tr><td>Personality</td><td>helpful, patient, polite, organised, caring ↔ rude, lazy</td></tr></tbody></table></div><div class=\"rule\">I / you / we / they HAVE GOT · he / she / it HAS GOT · What is she like? → KİŞİLİK · What does she look like? → GÖRÜNÜŞ</div><div class=\"tbl sm\"><table><thead><tr><th>Sıfat</th><th>Karşılaştırma + than</th></tr></thead><tbody><tr><td>kısa: tall, old</td><td>tall<b>er</b>, old<b>er</b> than</td></tr><tr><td>big, thin</td><td>bi<b>gg</b>er, thi<b>nn</b>er than</td></tr><tr><td>-y: tidy, lazy</td><td>tid<b>ier</b>, laz<b>ier</b> than</td></tr><tr><td>uzun: patient, helpful</td><td><b>more</b> patient than</td></tr><tr><td>good · bad</td><td><b>better</b> · <b>worse</b> than</td></tr></tbody></table></div><div class=\"box myth\"><span class=\"bt\">Tuzak</span><p>more taller ✗ → taller · gooder ✗ → better</p><p>She have got ✗ → has got</p><p>Saç sırası: uzunluk → şekil → renk: <b>long curly black</b> hair</p></div>"}
 ],
 q:{
-det:[
-{title:"Mystery job",story:"She works in a small room at school. When a student falls down in the garden, she cleans the wound and gives first aid.",clues:["first aid","helps students who are hurt or sick"],q:"Who is she?",o:["the cook","the school nurse","the librarian","the principal"],a:1,ex:"first aid → school nurse."},
-{title:"What's happening?",story:"Look! The students are in the garden. Ali is watering the flowers and Elif is painting the bench.",clues:["Look! → şu an","is + -ing"],q:"Which sentence is correct?",o:["Ali waters the flowers now.","Ali is watering the flowers.","Ali water the flowers.","Ali are watering the flowers."],a:1,ex:"Şu an → is watering."}
-],
-dy:[
-{q:"The counsellor listens to students and gives advice.",a:0,ex:"Doğru."},
-{q:"Republic Day is on 30th August.",a:1,ex:"Yanlış. 29th October."},
-{q:"Teachers' Day is on 24th November.",a:0,ex:"Doğru."},
-{q:"“She don't like coffee.” is correct.",a:1,ex:"Yanlış. doesn't."},
-{q:"“Look! They are playing football.” is present continuous.",a:0,ex:"Doğru."},
-{q:"The ordinal number of 12 is “twelveth”.",a:1,ex:"Yanlış. twelfth."},
-{q:"“I'd like a glass of water.” is a polite request.",a:0,ex:"Doğru."},
-{q:"We use “in” before dates: in 23rd April.",a:1,ex:"Yanlış. on 23rd April."}
-],
-test:[{"q": "“He listens to students and gives them advice.” Who is he?", "o": ["the cook", "the counsellor", "the caretaker", "the librarian"], "a": 1, "ex": "advice (tavsiye) → counsellor (rehber öğretmen)."}, {"q": "Ali: My father loves ___. He goes to the lake every Sunday.", "o": ["fishing", "fish", "fishes", "to fishing"], "a": 0, "ex": "love + fiil-ing; göl ipucu → fishing."}, {"q": "Which sentence is about a <b>routine</b>?", "o": ["Look! It is raining.", "She usually gets up at 7 o'clock.", "They are watching TV now.", "I am drawing a picture."], "a": 1, "ex": "usually → rutin → present simple."}, {"q": "We celebrate Republic Day ___ 29th October.", "o": ["in", "at", "on", "for"], "a": 2, "ex": "Tarih → on."}, {"q": "Waiter: What would you like to drink? Customer: ___", "o": ["I'd like a glass of water, please.", "Here you are.", "It's 80 liras.", "Enjoy your meal!"], "a": 0, "ex": "İçecek sorusuna kibar istek: I'd like…"}, {"q": "On ___ students give flowers to their teachers.", "o": ["23rd April", "24th November", "30th August", "10th November"], "a": 1, "ex": "24 November = Teachers' Day."}, {"q": "“She keeps the school clean and fixes the broken doors.” Who is she?", "o": ["the principal", "the school nurse", "the caretaker", "the class president"], "a": 2, "ex": "clean + fix → caretaker."}, {"q": "Our classroom is on the ___ floor. (3)", "o": ["three", "third", "thirth", "threeth"], "a": 1, "ex": "3 → third."}, {"q": "Look! Ayşe ___ the plants.", "o": ["water", "waters", "is watering", "are watering"], "a": 2, "ex": "Look! → şu an → is + -ing (Ayşe = she)."}, {"q": "A: What are the students doing? B: ___", "o": ["They are writing a story.", "They write stories every day.", "Yes, they are.", "They is reading."], "a": 0, "ex": "What … doing? → are + -ing."}],
-match:[
-{title:"School roles",p:[["counsellor","gives advice"],["caretaker","fixes the doors"],["cook","cooks meals"],["librarian","looks after the books"],["principal","manages the school"]]},
-{title:"Ordinal numbers",p:[["1","first"],["2","second"],["3","third"],["5","fifth"],["9","ninth"]]}
-],
-fill:{items:[
-{t:"Republic Day is ___ 29th October.",a:"on"},
-{t:"My sister ___ English every evening. (study)",a:"studies"},
-{t:"Look! The teacher ___ on the board.",a:"is writing"},
-{t:"___ your father like fishing?",a:"Does"},
-{t:"Can I have the ___, please? (hesap)",a:"bill"},
-{t:"I sit in the ___ row. (3)",a:"third"}],extra:["in","study","writes","Do","menu"]},
-sira:[
-{title:"Restoran konuşmasını sırala.",i:["Are you ready to order?","I'd like a pizza, please.","What would you like to drink?","A glass of orange juice, please.","Can I have the bill, please?"]},
-{title:"Bayramları yıl içindeki sırasına koy.",i:["23rd April · Children's Day","19th May · Youth and Sports Day","30th August · Victory Day","29th October · Republic Day","24th November · Teachers' Day"]}
-],
-klasik:[
-{q:"Write two responsibilities of a student at school.",s:"I clean the board. I water the plants.",p:[{t:"Responsibility",k:["clean","water","open","collect","tidy"]},{t:"Sentence",k:["i "]}]},
-{q:"Write what you do on Republic Day.",s:"We decorate the school and read poems on Republic Day.",p:[{t:"Activity",k:["decorate","poem","flag","sing","ceremony"]},{t:"Day",k:["republic"]}]},
-{q:"Look at your classroom now. Write two sentences with present continuous.",s:"My teacher is writing on the board. My friends are reading books.",p:[{t:"am/is/are",k:["is ","are ","am "]},{t:"-ing",k:["ing"]}]}
-]
+det:[{"title": "Mystery job", "story": "She works in a small room at school. When a student falls down, she cleans the wound and gives first aid.", "clues": ["first aid", "helps students who are hurt"], "q": "Who is she?", "o": ["the cook", "the school nurse", "the librarian", "the principal"], "a": 1, "ex": "first aid → school nurse."}, {"title": "Who is it?", "story": "Three friends: Ada has got curly hair and glasses. Ece has got straight hair and glasses. Su has got curly hair, but no glasses.", "clues": ["The person has got curly hair.", "The person has got glasses."], "q": "Who is it?", "o": ["Ece", "Su", "Ada", "Nobody"], "a": 2, "ex": "curly hair + glasses → Ada."}],
+dy:[{"q": "The counsellor gives advice to students.", "a": 0, "ex": "Doğru."}, {"q": "“She always do her homework.” is correct.", "a": 1, "ex": "Yanlış. does."}, {"q": "“Never” means %0.", "a": 0, "ex": "Doğru."}, {"q": "12th is written “twelveth”.", "a": 1, "ex": "Yanlış. twelfth."}, {"q": "We use “where” to ask about a place.", "a": 0, "ex": "Doğru."}, {"q": "“They are reading aloud now.” is correct.", "a": 0, "ex": "Doğru."}, {"q": "“Gooder” is the comparative of “good”.", "a": 1, "ex": "Yanlış. better."}, {"q": "“What is she like?” asks about personality.", "a": 0, "ex": "Doğru."}],
+test:[{"q": "“Before an exam, Elif <b>reviews her notes</b> and repeats the new words.” What does Elif do?", "o": ["She revises for the exam.", "She cooks dinner.", "She plays outside.", "She goes to bed early."], "a": 0, "ex": "reviews her notes = notlarını gözden geçiriyor → revise."}, {"q": "Look! The students ___ in groups at the moment.", "o": ["work", "works", "are working", "is working"], "a": 2, "ex": "Look! / at the moment → are + -ing (students = they)."}, {"q": "“She helps us find books and keeps the library quiet.” Who is she?", "o": ["the principal", "the librarian", "the school nurse", "the cook"], "a": 1, "ex": "books, library → librarian."}, {"q": "Which sentence is <b>correct</b>?", "o": ["He goes always to school on foot.", "He always go to school on foot.", "Always he go to school on foot.", "He always goes to school on foot."], "a": 3, "ex": "Sıklık zarfı fiilden önce; he → goes."}, {"q": "Our classroom is on the 3rd floor and Can is the 12th student on the list. How do we write <b>3rd</b> and <b>12th</b>?", "o": ["third – twelfth", "three – twelve", "thirth – twelveth", "third – twelveth"], "a": 0, "ex": "3rd = third, 12th = twelfth."}, {"q": "My sister ___ long curly hair and brown eyes.", "o": ["have got", "are got", "has got", "having"], "a": 2, "ex": "My sister = she → has got."}, {"q": "“Ece always shares her food and helps her friends.” What is Ece like?", "o": ["She is rude.", "She is helpful.", "She is lazy.", "She is tall."], "a": 1, "ex": "What is she like? → kişilik: helpful."}, {"q": "A: ___ is the science lesson?<br>B: It's on Tuesday at 10.00.", "o": ["Who", "Where", "What", "When"], "a": 3, "ex": "Cevap gün ve saat → When."}, {"q": "<div class=\"box life\"><p>Kerem is tall and slim. He has got short, straight hair and glasses. Today he is wearing a blue T-shirt and white trainers.</p></div>Which one is <b>true</b> about Kerem?", "o": ["He has got curly hair.", "He is wearing a swimsuit.", "He has got glasses.", "He is short."], "a": 2, "ex": "Metinde: glasses. Saç düz, boy uzun."}, {"q": "Ali is 150 cm. Mert is 162 cm. Which sentence is correct?", "o": ["Mert is taller than Ali.", "Ali is taller than Mert.", "Mert is more tall than Ali.", "Mert is tall than Ali."], "a": 0, "ex": "162 > 150; tall → taller than."}],
+match:[{"title": "Wh- questions", "p": [["Who", "the principal"], ["What", "a story book"], ["Where", "in the canteen"], ["When", "on Friday"]]}, {"title": "Comparatives", "p": [["big", "bigger"], ["tidy", "tidier"], ["patient", "more patient"], ["good", "better"], ["bad", "worse"]]}],
+fill:{"items": [{"t": "Listen! The teacher ___ a story.", "a": "is reading"}, {"t": "He ___ late for school. (%0)", "a": "is never"}, {"t": "My brother ___ blue eyes.", "a": "has got"}, {"t": "May is the ___ month of the year. (5)", "a": "fifth"}, {"t": "___ is your English teacher? — Ms Kaya.", "a": "Who"}, {"t": "My bag is ___ than your bag. (big)", "a": "bigger"}], "extra": ["reads", "have got", "fiveth", "more big"]},
+sira:[{"title": "Sıklığı çoktan aza sırala.", "i": ["always", "usually", "often", "sometimes", "never"]}, {"title": "Put the ordinals in order.", "i": ["fifth", "ninth", "twelfth", "twentieth", "thirty-first"]}],
+klasik:[{"q": "Write two sentences about your study routine. Use “always” or “usually”.", "s": "I always do my homework after school. I usually review my notes in the evening.", "p": [{"t": "Frequency adverb", "k": ["always", "usually"]}, {"t": "Routine", "k": ["homework", "notes", "study", "read", "revise"]}]}, {"q": "Describe your best friend: appearance and personality.", "s": "My best friend is tall. She has got long black hair. She is helpful.", "p": [{"t": "Appearance", "k": ["tall", "short", "hair", "eyes"]}, {"t": "Personality", "k": ["helpful", "patient", "polite", "kind", "funny", "clever"]}]}, {"q": "Compare two people in your family. Use “than”.", "s": "My father is taller than my mother.", "p": [{"t": "than", "k": ["than"]}, {"t": "Comparative", "k": ["er ", "more"]}]}]
 }
 });
