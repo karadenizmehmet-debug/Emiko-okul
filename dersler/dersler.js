@@ -7,10 +7,12 @@
      doldur; dersin etkileşimli parçaları varsa parcalar:true yap.
    - Her güncellemede SURUM'u değiştir (tarayıcı önbelleğini temizler).
    ===================================================================== */
-const SURUM = "2026-12-21-v1.27";
-const VERSIYON = "v1.27";   // görünen sürüm: düzeltme +0.0.1, yeni tema/ders +0.1
+const SURUM = "2026-12-23-v1.28";
+const VERSIYON = "v1.28";   // görünen sürüm: düzeltme +0.0.1, yeni tema/ders +0.1
 
 const DERSLER = [
+{id:"y2",ad:"2. Yazılı Hazırlık",kisa:"📝",renk:"var(--know)",detAd:"Soru Dedektifi",acik:"Yazılı için gereken önemli bilgiler: düzenli konu anlatımı, örnekler ve etkileşimli parçalar. Matematik yazılısı 4 Ocak 2027 Pazartesi.",
+ parcalar:true, temalar:["mat"]},
 {id:"deneme",ad:"Deneme Sınavı",kisa:"⚡",renk:"var(--d-den)",detAd:"Deneme Dedektifi",acik:"Deneme sınavı kazanımları: Fen, Türkçe, Matematik, Sosyal, İngilizce, Din. Hap konu anlatımı, mini deneme ve istasyonlar; her derste Express PDF.",
  parcalar:false, temalar:["fen","tr","mat","sos","ing","din"]},
 {id:"fen",ad:"Fen Bilimleri",kisa:"Fen",renk:"var(--amber)",acik:"Güneş sistemi, tutulmalar, kuvvet ve hareket, canlılarda üreme, sinir ve iç salgı sistemi, ışığın yansıması ve renkler, maddenin ayırt edici özellikleri, elektriğin iletimi ve direnç, sürdürülebilir yaşam.",
