@@ -21,54 +21,15 @@ W.y2nobet=el=>{
   secili(el,"y2nS",ciz);ciz(1);
 };
 
-/* boyalı bölme kesri sonlu mu, devirli mi? */
-W.y2devir=el=>{
-  const S=[6,8,15,20];let n=15,b=10;
-  el.innerHTML=`<div class="ctrls"><span>Eş bölme:</span>${segm("y2dS",S,2)}<label>Boyalı <input type="range" id="y2dB" min="1" max="14" value="10"><span class="pill accp" id="y2dN"></span></label></div><div class="svgbox"><svg viewBox="0 0 380 200" id="y2dV" role="img" aria-label="Eş bölmeli şekil"></svg></div><div class="readout" id="y2dR"></div><div class="say" id="y2dY"></div>`;
-  const ciz=()=>{const P=k=>[190+88*Math.sin(2*Math.PI*k/n),100-88*Math.cos(2*Math.PI*k/n)].map(v=>v.toFixed(1)).join(",");let s="";
-    for(let k=0;k<n;k++)s+=`<polygon points="190,100 ${P(k)} ${P(k+1)}" fill="${k<b?"var(--disp)":"var(--surface)"}" stroke="var(--ink)" stroke-width="1.6"/>`;
-    $("#y2dV",el).innerHTML=s;$("#y2dN",el).textContent=b;
-    const g=ebob(b,n),p=b/g,q=n/g;let r=q;while(r%2===0)r/=2;while(r%5===0)r/=5;const son=r===1;
-    $("#y2dR",el).innerHTML=`<span class="pill">${b}/${n}${g>1?` = ${p}/${q}`:""}</span><span class="pill">${p} ÷ ${q} = ${son?vir(p/q):String((p/q).toFixed(6)).slice(0,-1).replace(".",",")+"…"}</span><span class="pill ${son?"okp":"badp"}">${son?"sonlu":"devirli"}</span>`;
-    $("#y2dY",el).innerHTML=(g>1?`Önce sadeleştirdik: payda <b>${q}</b> oldu. `:`Sadeleşmiyor, payda <b>${q}</b>. `)+(son?"Paydanın asal çarpanları yalnız 2 ve 5 → bölme <b>biter</b>.":`Paydada <b>${r===3||r===9?3:r}</b> kaldı → bölme <b>bitmez</b>, rakam tekrar eder.`)};
-  secili(el,"y2dS",i=>{n=S[i];b=Math.min(b,n-1);const r=$("#y2dB",el);r.max=n-1;r.value=b;ciz()});
-  $("#y2dB",el).oninput=e=>{b=+e.target.value;ciz()};ciz();
-};
-
-/* onluk ve yüzlük kart çarpımı */
-W.y2kart=el=>{
-  let a=6,b=25;
-  el.innerHTML=`<div class="ctrls"><label>Onluk kart <input type="range" id="y2kA" min="1" max="9" value="6"></label><label>Yüzlük kart <input type="range" id="y2kB" min="1" max="99" value="25"></label></div><div class="svgbox"><svg viewBox="0 0 380 180" id="y2kV" role="img" aria-label="Onluk ve yüzlük kart"></svg></div><div class="readout" id="y2kR"></div><div class="say" id="y2kY"></div>`;
-  const ciz=()=>{let s="";
-    for(let k=0;k<10;k++)s+=`<rect x="${20+k*15}" y="12" width="15" height="150" fill="${k<a?"var(--acc)":"var(--surface)"}" stroke="var(--ink)"/>`;
-    for(let k=0;k<100;k++)s+=`<rect x="${210+k%10*15}" y="${12+Math.floor(k/10)*15}" width="15" height="15" fill="${k<b?"var(--acc)":"var(--surface)"}" stroke="var(--ink)"/>`;
-    $("#y2kV",el).innerHTML=s;const c=a*b,ham="0,"+String(c).padStart(3,"0");
-    $("#y2kR",el).innerHTML=`<span class="pill">${a}/10</span><span class="pill">${b}/100</span><span class="pill accp">${c}/1000 = ${vir(c/1000)}</span>`;
-    $("#y2kY",el).innerHTML=`Yüzlük kartı say: ${Math.floor(b/10)} dolu sıra + ${b%10} kare = ${b}. Çarp: ${a} × ${b} = ${c}. Payda 10 × 100 = 1000 → <b>3 basamak</b>: ${ham}${ham!==vir(c/1000)?` = <b>${vir(c/1000)}</b> (sondaki sıfır silinir)`:""}.`};
-  $("#y2kA",el).oninput=e=>{a=+e.target.value;ciz()};$("#y2kB",el).oninput=e=>{b=+e.target.value;ciz()};ciz();
-};
-
 /* yuvarlayınca artar mı, azalır mı? */
 W.y2yuvarla=el=>{
-  let k=28;
-  el.innerHTML=`<div class="ctrls"><label>149, <input type="range" id="y2yK" min="1" max="99" value="28"><span class="pill accp" id="y2yN"></span></label></div><div class="svgbox"><svg viewBox="0 0 380 110" id="y2yV" role="img" aria-label="Sayı doğrusunda yuvarlama"></svg></div><div class="say" id="y2yY"></div>`;
-  const ciz=()=>{const x=40+3*k,up=k>=50,o=Math.floor(k/10),t="149,"+String(k).padStart(2,"0");
-    $("#y2yN",el).textContent=t+" TL";
-    $("#y2yV",el).innerHTML=`<line x1="40" y1="70" x2="340" y2="70" stroke="var(--ink)" stroke-width="3"/>`+[[40,"149"],[190,"149,50"],[340,"150"]].map(([a,b])=>`<line x1="${a}" y1="61" x2="${a}" y2="79" stroke="var(--ink)" stroke-width="3"/><text x="${a}" y="99" text-anchor="middle" font-size="14" fill="var(--ink)" ${F}>${b}</text>`).join("")+arrowPath(x,40,up?340:40,40,up?"var(--ok)":"var(--force)",4)+`<circle cx="${x}" cy="70" r="8" fill="var(--acc)"/>`;
-    $("#y2yY",el).innerHTML=`Virgülden sonraki <b>ilk rakam ${o}</b>. ${up?"5 ve üstü → 150'ye çıkar, fiyat <b>artar</b>.":"4 ve altı → 149'da kalır, fiyat <b>azalır</b>."}`};
+  let k=30;
+  el.innerHTML=`<div class="ctrls"><label>12, <input type="range" id="y2yK" min="1" max="99" value="28"><span class="pill accp" id="y2yN"></span></label></div><div class="svgbox"><svg viewBox="0 0 380 110" id="y2yV" role="img" aria-label="Sayı doğrusunda yuvarlama"></svg></div><div class="say" id="y2yY"></div>`;
+  const ciz=()=>{const x=40+3*k,up=k>=50,o=Math.floor(k/10),t="12,"+String(k).padStart(2,"0");
+    $("#y2yN",el).textContent=t+" km";
+    $("#y2yV",el).innerHTML=`<line x1="40" y1="70" x2="340" y2="70" stroke="var(--ink)" stroke-width="3"/>`+[[40,"12"],[190,"12,50"],[340,"13"]].map(([a,b])=>`<line x1="${a}" y1="61" x2="${a}" y2="79" stroke="var(--ink)" stroke-width="3"/><text x="${a}" y="99" text-anchor="middle" font-size="14" fill="var(--ink)" ${F}>${b}</text>`).join("")+arrowPath(x,40,up?340:40,40,up?"var(--ok)":"var(--force)",4)+`<circle cx="${x}" cy="70" r="8" fill="var(--acc)"/>`;
+    $("#y2yY",el).innerHTML=`Virgülden sonraki <b>ilk rakam ${o}</b>. ${up?"5 ve üstü → 13'e çıkar, sayı <b>büyür</b>.":"4 ve altı → 12'de kalır, sayı <b>küçülür</b>."}`};
   $("#y2yK",el).oninput=e=>{k=+e.target.value;ciz()};ciz();
-};
-
-/* nokta grafiğinden deneysel olasılık */
-W.y2nokta=el=>{
-  const R=[["Kırmızı","#d1433a"],["Mavi","#2f7fd6"],["Sarı","#d9a514"],["Yeşil","#3a9a5c"],["Turuncu","#e07b2e"]],B=[7,5,4,3,1];let v=B.slice(),s=1;
-  el.innerHTML=`<p>Bir renge dokun: oraya bir atış daha eklenir, olasılıklar değişir.</p><div class="seg" id="y2oS">${R.map((r,i)=>`<button type="button" data-i="${i}">+ ${r[0]}</button>`).join("")}<button type="button" id="y2oB">Başa dön</button></div><div class="svgbox"><svg viewBox="0 0 380 215" id="y2oV" role="img" aria-label="Nokta grafiği"></svg></div><div class="readout" id="y2oR"></div><div class="say" id="y2oY"></div>`;
-  const ciz=()=>{const T=v.reduce((a,b)=>a+b,0);
-    $("#y2oV",el).innerHTML=`<line x1="20" y1="184" x2="360" y2="184" stroke="var(--ink)" stroke-width="2.5"/>`+R.map(([ad,c],i)=>Array.from({length:v[i]},(_,k)=>`<circle cx="${54+i*68}" cy="${174-k*17}" r="7.5" fill="${c}" stroke="var(--ink)"/>`).join("")+`<text x="${54+i*68}" y="204" text-anchor="middle" font-size="13" fill="var(--ink)" ${F}>${ad}</text>`).join("");
-    const g=ebob(v[s],T);
-    $("#y2oR",el).innerHTML=`<span class="pill">Toplam atış: ${T}</span><span class="pill">${R[s][0]}: ${v[s]} atış</span><span class="pill accp">${v[s]}/${T}${g>1?` = ${v[s]/g}/${T/g}`:""} ≈ ${vir(Math.round(v[s]/T*100)/100)} ≈ %${Math.round(v[s]/T*100)}</span>`.replace(/≈/g,(v[s]*100)%T?"≈":"=");
-    $("#y2oY",el).innerHTML=`${R[s][0]} bölgenin deneysel olasılığı = <b>${v[s]} ÷ ${T}</b>.`};
-  $$("#y2oS [data-i]",el).forEach(b=>b.onclick=()=>{s=+b.dataset.i;if(v[s]<10)v[s]++;ciz()});$("#y2oB",el).onclick=()=>{v=B.slice();ciz()};ciz();
 };
 
 /* Paydaları eşitle: iki kesri aynı büyüklükte parçalara bölüp topla / çıkar */
@@ -85,8 +46,8 @@ W.y2topla=el=>{
 
 /* Kesir 0'a mı, yarıma mı, 1'e mi yakın? */
 W.y2tahmin=el=>{
-  let p=6,q=11;
-  el.innerHTML=`<div class="ctrls"><label>Pay <input type="range" id="y2hP" min="1" max="10" value="6"></label><label>Payda <input type="range" id="y2hQ" min="5" max="20" value="11"></label></div><div class="svgbox"><svg viewBox="0 0 380 120" id="y2hV" role="img" aria-label="Sayı doğrusunda kesir"></svg></div><div class="say" id="y2hY"></div>`;
+  let p=4,q=9;
+  el.innerHTML=`<div class="ctrls"><label>Pay <input type="range" id="y2hP" min="1" max="8" value="4"></label><label>Payda <input type="range" id="y2hQ" min="5" max="20" value="9"></label></div><div class="svgbox"><svg viewBox="0 0 380 120" id="y2hV" role="img" aria-label="Sayı doğrusunda kesir"></svg></div><div class="say" id="y2hY"></div>`;
   const ciz=()=>{const v=p/q,X=x=>40+300*x,u=[[0,"0"],[.5,"yarım"],[1,"1"]].map(([h,t])=>[Math.abs(v-h),h,t]).sort((a,b)=>a[0]-b[0]),es=Math.abs(u[0][0]-u[1][0])<1e-9;
     $("#y2hV",el).innerHTML=`<rect x="40" y="62" width="75" height="16" fill="var(--force)" opacity=".28"/><rect x="115" y="62" width="150" height="16" fill="var(--amber)" opacity=".32"/><rect x="265" y="62" width="75" height="16" fill="var(--ok)" opacity=".3"/><line x1="40" y1="70" x2="340" y2="70" stroke="var(--ink)" stroke-width="3"/>`+[[0,"0"],[.5,"1/2"],[1,"1"]].map(([x,t])=>`<line x1="${X(x)}" y1="58" x2="${X(x)}" y2="82" stroke="var(--ink)" stroke-width="3"/><text x="${X(x)}" y="104" text-anchor="middle" font-size="15" fill="var(--ink)" ${F}>${t}</text>`).join("")+`<circle cx="${X(v)}" cy="70" r="8" fill="var(--disp)"/><text x="${X(v)}" y="42" text-anchor="middle" font-size="18" font-weight="700" fill="var(--disp)" ${F}>${p}/${q}</text>`;
     $("#y2hY",el).innerHTML=`Paydanın yarısı ${vir(q/2)}, pay ${p}. `+(es?`<b>Tam ortada</b>, iki tarafa da eşit uzaklıkta.`:`${p}/${q} en çok <b>${u[0][2]}</b> değerine yakın.`)};
@@ -118,5 +79,40 @@ W.y2sigar=el=>{
     $("#y2sV",el).innerHTML=s+no+`<text x="190" y="120" text-anchor="middle" font-size="13" fill="var(--ink)" ${F}>her renkli parça ${p}/${q}</text>`;
     $("#y2sY",el).innerHTML=`${n} bütünün içinde <b>${N} tane</b> ${p}/${q} var. İşlemle: ${n} × ${q}/${p} = <b>${N}</b>.`};
   secili(el,"y2sS",ciz);ciz(0);
+};
+
+/* Bölmede kalanları izle: sonlu mu, devirli mi? */
+W.y2kalan=el=>{
+  const S=[[1,3],[3,8],[5,6],[4,11],[7,20]];
+  el.innerHTML=`${segm("y2lS",S,0,x=>x[0]+" ÷ "+x[1])}<div class="svgbox"><svg viewBox="0 0 380 150" id="y2lV" role="img" aria-label="Bölme adımlarındaki kalanlar"></svg></div><div class="say" id="y2lY"></div>`;
+  const ciz=i=>{const [p,q]=S[i],R=[p],D=[];let k=p,tek=-1;
+    while(D.length<5){D.push(Math.floor(k*10/q));k=k*10%q;if(k===0){R.push(0);break}if(tek<0&&R.includes(k))tek=R.indexOf(k);R.push(k);if(tek>=0&&D.length>=4)break}
+    const son=R[R.length-1]===0,w=340/R.length;
+    $("#y2lV",el).innerHTML=R.map((x,j)=>{const cx=20+w*(j+.5),t=x===0?"var(--ok)":tek>=0&&x===R[tek]?"var(--force)":"var(--disp)";
+      return `<circle cx="${cx}" cy="96" r="19" fill="${t}"/><text x="${cx}" y="102" text-anchor="middle" font-size="16" font-weight="700" fill="var(--surface)" ${F}>${x}</text>`+(j<D.length?arrowPath(cx+22,96,cx+w-22,96,"var(--ink)",2.5)+`<text x="${cx+w/2}" y="50" text-anchor="middle" font-size="22" font-weight="700" fill="var(--acc)" ${F}>${D[j]}</text>`:"")}).join("")
+      +`<text x="20" y="22" font-size="12" fill="var(--muted)" ${F}>virgülden sonraki rakamlar</text><text x="20" y="140" font-size="12" fill="var(--muted)" ${F}>dairelerde: kalanlar</text>`;
+    $("#y2lY",el).innerHTML=`${p} ÷ ${q} = 0,${D.join("")}${son?"":"…"} `+(son?"→ kalan <b>0</b> oldu, bölme bitti: <b>sonlu</b>.":`→ kalan <b>${R[tek]}</b> yeniden çıktı, rakamlar tekrar ediyor: <b>devirli</b>.`)};
+  secili(el,"y2lS",ciz);ciz(0);
+};
+
+/* Onda birlerle çarpma: birim karede kesişim */
+W.y2ondalan=el=>{
+  let a=3,b=7;
+  el.innerHTML=`<div class="ctrls"><label>Yandan <input type="range" id="y2oA" min="1" max="9" value="3"></label><label>Üstten <input type="range" id="y2oB" min="1" max="9" value="7"></label></div><div class="svgbox"><svg viewBox="0 0 380 200" id="y2oV" role="img" aria-label="Birim karede çarpma"></svg></div><div class="say" id="y2oY"></div>`;
+  const ciz=()=>{let s="";
+    for(let y=0;y<10;y++)for(let x=0;x<10;x++)s+=`<rect x="${110+x*16}" y="${28+y*16}" width="16" height="16" fill="${y<a&&x<b?"var(--acc)":y<a||x<b?"var(--acc-soft)":"var(--surface)"}" stroke="var(--ink)" stroke-width=".8"/>`;
+    $("#y2oV",el).innerHTML=s+`<text x="${110+b*8}" y="20" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)" ${F}>0,${b}</text><text x="100" y="${33+a*8}" text-anchor="end" font-size="15" font-weight="700" fill="var(--ink)" ${F}>0,${a}</text>`;
+    $("#y2oY",el).innerHTML=`Koyu kareler: ${a} × ${b} = ${a*b}. 100 kareden ${a*b} tanesi → 0,${a} × 0,${b} = <b>${vir(a*b/100)}</b>`};
+  $("#y2oA",el).oninput=e=>{a=+e.target.value;ciz()};$("#y2oB",el).oninput=e=>{b=+e.target.value;ciz()};ciz();
+};
+
+/* Zar deneyi: nokta grafiği */
+W.y2zar=el=>{
+  const B=[3,5,2,4,1,5];let v=B.slice(),s=3;
+  el.innerHTML=`<div class="row" style="justify-content:flex-start"><button type="button" class="btn" id="y2zA">🎲 Zarı at</button><button type="button" class="btn ghost" id="y2zB">Başa dön</button></div><div class="svgbox"><svg viewBox="0 0 380 200" id="y2zV" role="img" aria-label="Zar atışlarının nokta grafiği"></svg></div><div class="say" id="y2zY"></div>`;
+  const ciz=()=>{const T=v.reduce((x,y)=>x+y,0),h=Math.min(17,150/Math.max(...v));
+    $("#y2zV",el).innerHTML=`<line x1="30" y1="168" x2="350" y2="168" stroke="var(--ink)" stroke-width="2.5"/>`+v.map((n,i)=>Array.from({length:n},(_,k)=>`<circle cx="${60+i*52}" cy="${158-k*h}" r="${h*.42}" fill="${i===s?"var(--acc)":"var(--disp)"}"/>`).join("")+`<text x="${60+i*52}" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)" ${F}>${i+1}</text>`).join("");
+    $("#y2zY",el).innerHTML=`Toplam ${T} atış. Zar ${v[s]} kez <b>${s+1}</b> geldi. Deneysel olasılık: ${v[s]} ÷ ${T} = <b>${v[s]}/${T}</b>`};
+  $("#y2zA",el).onclick=()=>{if(v.reduce((x,y)=>x+y,0)>=60)return;s=Math.floor(Math.random()*6);v[s]++;ciz()};$("#y2zB",el).onclick=()=>{v=B.slice();s=3;ciz()};ciz();
 };
 })();

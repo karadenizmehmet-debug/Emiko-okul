@@ -72,7 +72,7 @@ Hap not = **en can alıcı, olmazsa olmaz** bilgi. Kısa tut. Bir A4 sayfaya **2
 
 ## 2. Yazılı Hazırlık bölümü (`y2`)
 - Mehmet'in fotoğrafla gönderdiği sorular yalnız **kapsamı belirler**; bölüm düz konu anlatımıdır. Ders başına bir tema: `dersler/y2/<ders>.js`, parçalar `dersler/y2/parcalar.js` (`W.y2...`), PDF aynı metinden: `python3 araclar/y2_pdf.py <ders>` → `pdf/y2-<ders>.pdf` (metin değişince yeniden çalıştır).
-- Kural: **gönderilen soruları çözme, soru tipi anlatma, konu-soru tablosu ekleme.** Çocuğun tek başına okuyup anlayacağı düz ders metni yaz. Her konu aynı sırayla: “Bu konuda ne öğreneceksin?”, günlük bir örnek durum, kavram nedir, nasıl yapılır (adım adım), Dikkat, Kısaca. Kopuk madde ve kart yok.
+- Kural: **gönderilen soruları çözme, soru tipi anlatma, konu-soru tablosu ekleme.** Çocuğun tek başına okuyup anlayacağı düz ders metni yaz. Her konu aynı sırayla: “Bu konuda ne öğreneceksin?”, günlük bir örnek durum, kavram nedir, nasıl yapılır (adım adım), Dikkat, Kısaca. Kopuk madde ve kart yok. Örnekler kitapçıktaki sorulara **benzemesin**: durum, sayı ve görsel farklı olsun.
 
 ## Test
 `python3 -m http.server` ile kökten aç; ders → tema → tüm konu sayfaları → 7 istasyon konsol hatası vermemeli.
