@@ -115,4 +115,98 @@ W.y2zar=el=>{
     $("#y2zY",el).innerHTML=`Toplam ${T} atış. Zar ${v[s]} kez <b>${s+1}</b> geldi. Deneysel olasılık: ${v[s]} ÷ ${T} = <b>${v[s]}/${T}</b>`};
   $("#y2zA",el).onclick=()=>{if(v.reduce((x,y)=>x+y,0)>=60)return;s=Math.floor(Math.random()*6);v[s]++;ciz()};$("#y2zB",el).onclick=()=>{v=B.slice();s=3;ciz()};ciz();
 };
+
+/* ---------- FEN ---------- */
+/* Gezegenler: yakından uzağa, büyüklükleri kabaca orantılı */
+W.y2gezegen=el=>{
+  const G=[["Merkür",4,"#9a9186","Karasal. En küçük gezegen. Uydusu ve halkası yok."],["Venüs",8,"#d9a441","Karasal. En sıcak gezegen. Uydusu ve halkası yok."],["Dünya",9,"#2f7fd6","Karasal. Uydusu Ay. Halkası yok."],["Mars",6,"#c8502f","Karasal. Uydusu var, halkası yok."],["Jüpiter",26,"#c79a6b","Gazsal. En büyük gezegen. Uydusu ve halkası var."],["Satürn",22,"#dcbf7a","Gazsal. Halkaları en belirgin gezegen. Uydusu var."],["Uranüs",16,"#7cc7cf","Gazsal. Uydusu ve halkası var."],["Neptün",15,"#3f63c9","Gazsal. Güneş'e en uzak gezegen. Uydusu ve halkası var."]],X=[44,74,107,140,188,254,307,350];let s=2;
+  el.innerHTML=`<div class="seg" id="y2gS">${G.map((g,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===s}">${g[0]}</button>`).join("")}</div><div class="svgbox"><svg viewBox="0 0 380 150" id="y2gV" role="img" aria-label="Güneş ve sekiz gezegen"></svg></div><div class="say" id="y2gY"></div>`;
+  const ciz=i=>{s=i;$("#y2gV",el).innerHTML=`<circle cx="-22" cy="70" r="48" fill="#f2b51d"/><rect x="29" y="22" width="128" height="122" rx="8" fill="none" stroke="var(--force)" stroke-dasharray="5 4"/><rect x="${160}" y="22" width="212" height="122" rx="8" fill="none" stroke="var(--disp)" stroke-dasharray="5 4"/><text x="93" y="15" text-anchor="middle" font-size="12" font-weight="700" fill="var(--force)" ${F}>karasal</text><text x="266" y="15" text-anchor="middle" font-size="12" font-weight="700" fill="var(--disp)" ${F}>gazsal</text>`
+    +G.map((g,k)=>(k===5?`<ellipse cx="${X[k]}" cy="70" rx="34" ry="8" fill="none" stroke="#a88a4a" stroke-width="3"/>`:"")+`<circle cx="${X[k]}" cy="70" r="${g[1]}" fill="${g[2]}" stroke="${k===i?"var(--ink)":"none"}" stroke-width="3"/><text x="${X[k]}" y="${k<4?(k%2?134:120):124}" text-anchor="middle" font-size="10.5" font-weight="${k===i?700:400}" fill="var(--ink)" ${F}>${g[0]}</text>`).join("");
+    $("#y2gY",el).innerHTML=`<b>${G[i][0]}</b>: ${G[i][3]}`};
+  secili(el,"y2gS",ciz);ciz(2);
+};
+/* Tutulmalar: iki ayrı şekil */
+const tutulma=(el,gunes)=>{
+  const mx=gunes?205:338,ex=gunes?315:235;
+  el.innerHTML=`<div class="svgbox"><svg viewBox="0 0 380 170" role="img" aria-label="${gunes?"Güneş":"Ay"} tutulması"><rect width="380" height="170" fill="#121a30"/>`
+   +(gunes?`<polygon points="205,73 205,97 292,87 292,83" fill="#000" opacity=".75"/>`:`<polygon points="235,51 235,119 380,103 380,67" fill="#000" opacity=".75"/>`)
+   +`<path d="M66 85H${(gunes?mx:ex)-(gunes?14:36)}M62 58L${(gunes?mx:ex)-12} ${gunes?73:50}M62 112L${(gunes?mx:ex)-12} ${gunes?97:120}" stroke="#f7d95e" stroke-width="2" stroke-dasharray="6 5"/><circle cx="24" cy="85" r="46" fill="#f2b51d"/><circle cx="${ex}" cy="85" r="34" fill="#2f7fd6"/>`
+   +(gunes?`<ellipse cx="${ex-29}" cy="85" rx="4" ry="8" fill="#0a1020"/>`:`<path d="M${ex} 51a34 34 0 0 1 0 68z" fill="#0a1020" opacity=".55"/>`)
+   +`<circle cx="${mx}" cy="85" r="12" fill="${gunes?"#d8d8d8":"#a4512f"}"/>`
+   +[[30,"Güneş"],[mx,"Ay"],[ex,"Dünya"]].map(([x,t])=>`<text x="${x}" y="155" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" ${F}>${t}</text>`).join("")
+   +`</svg></div><div class="say">${gunes?"Ay ortada. Ay'ın gölgesi Dünya'nın küçük bir bölgesine düşüyor.":"Dünya ortada. Ay, Dünya'nın gölgesine giriyor."} Büyüklükler ve uzaklıklar gerçek ölçekte değildir.</div>`;
+};
+W.y2gunesT=el=>tutulma(el,true);W.y2ayT=el=>tutulma(el,false);
+/* Bileşke kuvvet */
+W.y2kuvvet=el=>{
+  let a=7,b=3;
+  el.innerHTML=`<div class="ctrls"><label>Sağa <input type="range" id="y2fA" min="0" max="10" value="7"></label><label>Sola <input type="range" id="y2fB" min="0" max="10" value="3"></label></div><div class="svgbox"><svg viewBox="0 0 380 170" id="y2fV" role="img" aria-label="Zıt yönlü iki kuvvet ve bileşkesi"></svg></div><div class="say" id="y2fY"></div>`;
+  const ciz=()=>{const d=a-b,t=(x,y,m,c)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="14" font-weight="700" fill="${c}" ${F}>${m}</text>`;
+    $("#y2fV",el).innerHTML=`<line x1="10" y1="92" x2="370" y2="92" stroke="var(--ink)" stroke-width="3"/><rect x="165" y="42" width="50" height="50" rx="5" fill="var(--acc)"/>`+(a?arrowPath(215,67,215+a*13,67,"var(--disp)",5)+t(228+a*6,55,a+" N","var(--disp)"):"")+(b?arrowPath(165,67,165-b*13,67,"var(--force)",5)+t(152-b*6,55,b+" N","var(--force)"):"")
+     +(d?arrowPath(190,132,190+d*13,132,"var(--ok)",7)+t(190+d*6.5,160,`bileşke ${Math.abs(d)} N`,"var(--ok)"):t(190,137,"bileşke 0","var(--ok)"));
+    $("#y2fY",el).innerHTML=d?`${Math.max(a,b)} − ${Math.min(a,b)} = ${Math.abs(d)}. Bileşke kuvvet <b>${d>0?"sağa":"sola"} ${Math.abs(d)} N</b>. Kuvvetler dengelenmemiş, duran cisim ${d>0?"sağa":"sola"} doğru harekete başlar.`:"Kuvvetler eşit ve zıt yönlü. Bileşke <b>sıfır</b>, kuvvetler <b>dengelenmiş</b>. Duran cisim durmaya devam eder."};
+  $("#y2fA",el).oninput=e=>{a=+e.target.value;ciz()};$("#y2fB",el).oninput=e=>{b=+e.target.value;ciz()};ciz();
+};
+/* Göl: alınan yol ve yer değiştirme */
+W.y2gol=el=>{
+  const S=[["Kıyıdan yürü","M50 90C60 5 320 5 330 90",520],["Diğer kıyıdan yürü","M50 90C40 190 340 190 330 90",610],["Kayıkla düz geç","M50 90L330 90",300]];
+  el.innerHTML=`${segm("y2gol",S,0,x=>x[0])}<div class="svgbox"><svg viewBox="0 0 380 185" id="y2golV" role="img" aria-label="Göl ve iki iskele"></svg></div><div class="say" id="y2golY"></div>`;
+  const ciz=i=>{$("#y2golV",el).innerHTML=`<ellipse cx="190" cy="91" rx="128" ry="50" fill="#8ec8ea" opacity=".6"/><path d="${S[i][1]}" fill="none" stroke="var(--acc)" stroke-width="7" stroke-linecap="round"/>`+arrowPath(58,90,320,90,"var(--disp)",3.5)+[[50,"A"],[330,"B"]].map(([x,t])=>`<circle cx="${x}" cy="90" r="14" fill="var(--ink)"/><text x="${x}" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="var(--surface)" ${F}>${t}</text>`).join("")+`<text x="190" y="110" text-anchor="middle" font-size="13" fill="var(--ink)" ${F}>yer değiştirme (mavi ok)</text>`;
+    $("#y2golY",el).innerHTML=`Alınan yol (turuncu): <b>${S[i][2]} m</b>. Yer değiştirme (mavi ok): <b>300 m, A'dan B'ye</b>.${i===2?" Düz gidince ikisinin uzunluğu eşit oldu.":""}`};
+  secili(el,"y2gol",ciz);ciz(0);
+};
+/* Damla izleri: her saniye bir damla */
+W.y2damla=el=>{
+  const S=[["Sabit sürat",[0,60,120,180,240,300]],["Hızlanan",[0,20,60,120,200,300]],["Yavaşlayan",[0,100,180,240,280,300]]];
+  const iz=(x,y,c)=>`<path d="M${x} ${y-13}C${x+3} ${y-6} ${x+7} ${y-3} ${x+7} ${y+2}a7 7 0 0 1-14 0C${x-7} ${y-3} ${x-3} ${y-6} ${x} ${y-13}z" fill="${c}"/>`;
+  el.innerHTML=`<div class="svgbox"><svg viewBox="0 0 380 210" role="img" aria-label="Üç bisikletin damla izleri">${S.map(([ad,v],i)=>{const y=52+i*66;return `<text x="20" y="${y-24}" font-size="13" font-weight="700" fill="var(--ink)" ${F}>${ad}</text><line x1="15" y1="${y+12}" x2="365" y2="${y+12}" stroke="var(--line)" stroke-width="4"/>`+v.map(x=>iz(35+x,y,"var(--disp)")).join("")}).join("")}</svg></div><div class="say">Bisikletler soldan sağa gidiyor. Her damla 1 saniye arayla düştü. Aralıklara bak: eşitse sürat sabittir.</div>`;
+};
+/* Merkezî sinir sistemi */
+W.y2beyin=el=>{
+  const S=[["Beyin","Düşünme, öğrenme, hafıza, konuşma, istemli hareketler."],["Beyincik","Denge ve hareketlerin uyumu."],["Omurilik soğanı","Kalp atışı, solunum, çiğneme, yutma, öksürme, hapşırma."],["Omurilik","Refleksler; beyin ile vücut arasında haber taşıma."]],C=["var(--force)","var(--amber)","var(--ok)","var(--disp)"];
+  el.innerHTML=`${segm("y2bS",S,0,x=>x[0])}<div class="svgbox"><svg viewBox="0 0 380 230" id="y2bV" role="img" aria-label="Merkezî sinir sisteminin bölümleri"></svg></div><div class="say" id="y2bY"></div>`;
+  const ciz=i=>{const o=k=>`stroke="var(--ink)" stroke-width="${k===i?4:1.5}"`,et=(k,x1,y1,y)=>`<path d="M${x1} ${y1}L236 ${y}" stroke="${C[k]}" stroke-width="1.8"/><text x="242" y="${y+5}" font-size="14" font-weight="700" fill="${C[k]}" ${F}>${S[k][0]}</text>`;
+    $("#y2bV",el).innerHTML=`<path d="M62 150C30 128 24 60 74 28C128-4 208 20 206 88C205 118 196 134 178 146L178 226L104 226L104 168C88 168 74 162 62 150z" fill="var(--acc-soft)" opacity=".6" stroke="var(--line)" stroke-width="2"/>`
+     +`<path d="M56 88C52 48 92 26 128 28C168 30 190 56 184 86C180 106 160 110 138 108L88 112C68 112 58 104 56 88z" fill="${C[0]}" ${o(0)}/><ellipse cx="164" cy="122" rx="22" ry="14" fill="${C[1]}" ${o(1)}/><path d="M124 110h20l-3 36h-14z" fill="${C[2]}" ${o(2)}/><path d="M128 148h12l2 76h-16z" fill="${C[3]}" ${o(3)}/>`
+     +et(0,180,66,50)+et(1,186,122,102)+et(2,142,134,152)+et(3,141,196,202);
+    $("#y2bY",el).innerHTML=`<b>${S[i][0]}:</b> ${S[i][1]}`};
+  secili(el,"y2bS",ciz);ciz(0);
+};
+/* Kan şekeri dengesi */
+W.y2seker=el=>{
+  const t=(x,y,m,c,b=700,a="middle")=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="12.5" font-weight="${b}" fill="${c}" ${F}>${m}</text>`;
+  el.innerHTML=`<div class="svgbox"><svg viewBox="0 0 380 200" role="img" aria-label="Kan şekerinin yükselip düşmesi"><rect x="20" y="78" width="345" height="44" fill="var(--ok-soft)"/><path d="M20 180V14M20 180H370" stroke="var(--ink)" stroke-width="2.5" fill="none"/>${t(26,117,"normal aralık","var(--ok)",700,"start")}<path d="M22 100C50 100 60 100 75 85S105 30 125 32S155 96 185 100S235 165 258 166S290 104 320 100L364 100" fill="none" stroke="var(--force)" stroke-width="4"/>${t(125,24,"yemekten sonra yükseldi","var(--ink)")}${t(200,62,"insülin düşürür","var(--disp)")}${t(250,194,"uzun açlıkta düştü","var(--ink)")}${t(322,146,"glukagon","var(--acc)")}${t(322,161,"yükseltir","var(--acc)")}</svg></div><div class="say">Yüksekse insülin, düşükse glukagon. İkisi de kan şekerini normal aralığa geri getirir.</div>`;
+};
+/* Zigottan bebeğe */
+W.y2bebek=el=>{
+  const t=(x,y,m,c="var(--ink)",z=12.5)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="700" fill="${c}" ${F}>${m}</text>`,h=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#f0a35c" stroke="#a85a1c" stroke-width="1.6"/>`;
+  el.innerHTML=`<div class="svgbox"><svg viewBox="0 0 380 160" role="img" aria-label="Zigottan fetüse gelişme"><rect x="6" y="28" width="172" height="124" rx="10" fill="var(--know-soft)"/><rect x="184" y="28" width="190" height="124" rx="10" fill="var(--bad-soft)"/>${t(92,20,"yumurta kanalı","var(--know)",13)}${t(279,20,"döl yatağı","var(--bad)",13)}`
+   +h(36,82,17)+h(84,82,11)+h(102,82,11)+[[-8,-8],[8,-8],[-8,8],[8,8]].map(([x,y])=>h(150+x,82+y,8.5)).join("")
+   +`<path d="M224 62c20-8 32 12 22 28c-6 12-18 18-24 10c10-2 12-10 6-14c-14-2-16-20-4-24z" fill="#f0a35c" stroke="#a85a1c" stroke-width="1.6"/><g fill="#f0a35c" stroke="#a85a1c" stroke-width="1.6"><circle cx="318" cy="62" r="17"/><path d="M310 78c-14 14-10 36 8 38c22 2 30-14 24-28c-4-10-18-16-32-10z"/><path d="M322 88c-10 2-16 8-20 16" fill="none"/></g>`
+   +t(36,132,"zigot")+t(92,132,"2 hücre")+t(150,132,"4 hücre")+t(232,132,"embriyo")+t(322,140,"fetüs")
+   +`</svg></div><div class="say">Döllenme ve ilk bölünmeler yumurta kanalında, embriyo ve fetüs dönemleri döl yatağında geçer.</div>`;
+};
+/* Tohum: hangi koşul şart? */
+W.y2tohum=el=>{
+  const A=["Su","Hava","Ilık ortam","Toprak","Işık"];let v=[1,1,1,0,0];
+  el.innerHTML=`<div class="seg" id="y2hS">${A.map((a,i)=>`<button type="button" data-i="${i}" aria-pressed="${!!v[i]}">${a}</button>`).join("")}</div><div class="svgbox"><svg viewBox="0 0 380 160" id="y2toV" role="img" aria-label="Tohum ve koşullar"></svg></div><div class="say" id="y2toY"></div>`;
+  const ciz=()=>{const ok=v[0]&&v[1]&&v[2];
+    $("#y2toV",el).innerHTML=A.map((a,i)=>`<text x="20" y="${30+i*28}" font-size="14" font-weight="700" fill="${v[i]?"var(--ok)":"var(--muted)"}" ${F}>${v[i]?"✓":"✗"} ${a}</text><text x="118" y="${30+i*28}" font-size="11.5" fill="var(--muted)" ${F}>${i<3?"şart":"şart değil"}</text>`).join("")
+     +`<path d="M210 122h150l-10 26H220z" fill="var(--line)"/><ellipse cx="285" cy="122" rx="70" ry="10" fill="${v[3]?"#7a5230":"var(--surface)"}" stroke="var(--muted)"/>`
+     +(ok?`<path d="M285 112C284 90 288 76 284 52" fill="none" stroke="var(--ok)" stroke-width="5" stroke-linecap="round"/><path d="M284 56C262 56 254 40 256 32C274 32 284 42 284 56zM284 56C306 56 314 40 312 32C294 32 284 42 284 56z" fill="var(--ok)"/><path d="M280 122c-6 6-10 8-16 9M288 122c4 6 8 8 14 9" stroke="#c9a877" stroke-width="2.5" fill="none"/>`:"")
+     +`<ellipse cx="285" cy="115" rx="16" ry="10" fill="#b5793a" stroke="#6d431b" stroke-width="2"/>`;
+    const y=A.slice(0,3).filter((_,i)=>!v[i]);
+    $("#y2toY",el).innerHTML=ok?`Su, hava ve uygun sıcaklık var: tohum <b>çimlendi</b>.${v[3]&&v[4]?"":` ${!v[3]&&!v[4]?"Toprak ve ışık":v[3]?"Işık":"Toprak"} olmadan da oldu.`}`:`Eksik: <b>${y.join(", ").toLocaleLowerCase("tr")}</b>. Tohum <b>çimlenmez</b>.`};
+  $$("#y2hS button",el).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;v[i]=v[i]?0:1;b.setAttribute("aria-pressed",!!v[i]);ciz()});ciz();
+};
+/* Yaşam döngüsü: başkalaşım var / yok */
+W.y2dongu=el=>{
+  const S=[["Kelebek",["yumurta","tırtıl","pupa (koza)","kelebek"],1],["Kurbağa",["yumurta","iribaş","bacaklı iribaş","kurbağa"],1],["Leylek",["yumurta","yavru leylek","genç leylek","leylek"],0]];
+  el.innerHTML=`${segm("y2cS",S,0,x=>x[0])}<div class="svgbox"><svg viewBox="0 0 380 190" id="y2cV" role="img" aria-label="Yaşam döngüsü"></svg></div><div class="say" id="y2cY"></div>`;
+  const ciz=i=>{const [ad,e,b]=S[i],N=[[190,28],[300,95],[190,162],[80,95]];
+    $("#y2cV",el).innerHTML=arrowPath(238,42,276,72,"var(--muted)",3)+arrowPath(276,118,238,148,"var(--muted)",3)+arrowPath(140,148,104,118,"var(--muted)",3)+arrowPath(104,72,140,42,"var(--muted)",3)+N.map(([x,y],k)=>`<rect x="${x-62}" y="${y-19}" width="124" height="38" rx="19" fill="${["var(--surface2)","var(--acc-soft)","var(--know-soft)","var(--ok-soft)"][k]}" stroke="var(--ink)" stroke-width="1.6"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)" ${F}>${k+1}. ${e[k]}</text>`).join("");
+    $("#y2cY",el).innerHTML=b?`${ad}: yavru ergine benzemiyor, şekil değiştirerek gelişiyor. <b>Başkalaşım var.</b>`:`${ad}: yavru baştan erginin küçük hâline benziyor. <b>Başkalaşım yok.</b>`};
+  secili(el,"y2cS",ciz);ciz(0);
+};
 })();
