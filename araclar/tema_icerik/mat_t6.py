@@ -45,3 +45,26 @@ def s2():
 
 
 SAYFALAR = [s1, s2]
+
+
+# --- derinleştirme: çözümlü örnekler ve ek sayfalar ---
+def e1():
+    sek = '<svg viewBox="0 0 360 180" style="width:100%;max-height:52mm"><path d="M20 60H340M20 130H340" stroke="#f5f2e7" stroke-width="3"/><path d="M110 178L250 10" stroke="#ffb066" stroke-width="3"/><g font-size="17" font-weight="700" fill="#f7d95e"><text x="184" y="50">1</text><text x="226" y="50">2</text><text x="178" y="80">3</text><text x="214" y="80">4</text><text x="126" y="120">5</text><text x="168" y="120">6</text><text x="120" y="150">7</text><text x="156" y="150">8</text></g></svg>'
+    k1 = kart("Sekiz açı", "sar", sek, "hap")
+    k2 = kart("Çiftler", "mav", TBL(None, [["Yöndeş", "1-5, 2-6, 3-7, 4-8"], ["İç ters", "3-6, 4-5"], ["Dış ters", "1-8, 2-7"], ["Ters", "1-4, 2-3, 5-8, 6-7"]]))
+    k3 = kart("2 numara 50° ise", "pem", ul(["Tersi <b>3 = 50°</b>.", "Yanı 1 ve 4: 180 − 50 = <b>130°</b>.", "Alt köşeye <b>kopyala</b>: 6 ve 7 = 50°, 5 ve 8 = 130°.", "Kontrol: toplam <b>720°</b>."]))
+    k4 = kart("Üçgen türleri", "tur", TBL(None, [["Eşkenar", "60°, 60°, 60°"], ["İkizkenar, tepe 40°", "taban 70°, 70°"], ["Dik", "dar açılar toplamı 90°"], ["x, x + 20, 2x", "40°, 60°, 80°"]]))
+    k5 = sert("BÖYLE HATIRLA", "Bir köşeyi bul, diğerine <b>kopyala</b>. Yöndeş açılar eşitse doğrular <b>paraleldir</b>.")
+    return ("AÇI PROBLEMLERİ", "MAT.6.3.1 · MAT.6.3.2 · Çözümlü örnekler", "Ters: eşit<br>Yan: 180°", "Köprüde üçgen:<br>şekli bozulmaz", [satir("k2", k1, k2), satir("k2", k3, k4), satir("k1", k5)])
+
+
+def e2():
+    k1 = kart("Adını bul", "sar", ul(["Karşılıklı kenarlar paralel → <b>paralelkenar</b>.", "+ açılar 90° → <b>dikdörtgen</b>.", "+ dört kenar eş → <b>eşkenar dörtgen</b>.", "İkisi birden → <b>kare</b>.", "Yalnız bir çift paralel → <b>yamuk</b>."]), "hap")
+    sek = '<svg viewBox="0 0 360 140" style="width:100%;max-height:44mm"><g fill="none" stroke-width="3"><path d="M20 30H150V110H20Z" stroke="#f5f2e7"/><path d="M20 30L150 110M150 30L20 110" stroke="#ffb066"/><path d="M260 15L330 70L260 125L190 70Z" stroke="#f5f2e7"/><path d="M260 15V125M190 70H330" stroke="#ffb066"/></g></svg>'
+    k2 = kart("Köşegen: eş mi, dik mi?", "mav", sek + '<div class="kural">dikdörtgende <b>eş</b> · eşkenar dörtgende <b>dik</b></div>')
+    k3 = kart("Soru ve cevap", "pem", TBL(["Soru", "Cevap"], [["Dikdörtgenin bir köşegeni 14 cm, diğeri?", "14 cm"], ["Kesişme noktasından köşeye?", "7 cm"], ["Eşkenar dörtgende açı 64°, yanındaki?", "116°"], ["Paralelkenar: çevre 30, kenar 9, komşu?", "6 cm"], ["Yamukta alt köşe 65°, aynı yan kenarda üst köşe?", "115°"]]))
+    k5 = sert("SINAV İPUCU", "Köşegen <b>eş</b> → dikdörtgen, <b>dik</b> → eşkenar dörtgen, <b>ikisi de</b> → kare (hepsinde köşegenler birbirini ortalar).")
+    return ("DÖRTGEN DEDEKTİFİ", "MAT.6.3.3 · Çözümlü örnekler", "İç açılar<br>360°", "Kare: iki ailenin<br>de üyesi", [satir("k2", k1, k2), satir("k1", k3), satir("k1", k5)])
+
+
+SAYFALAR += [e1, e2]

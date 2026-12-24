@@ -44,3 +44,24 @@ def s2():
 
 
 SAYFALAR = [s1, s2]
+
+
+# --- derinleştirme: çözümlü örnekler ve ek sayfalar ---
+def e1():
+    k1 = kart("Benzer terim", "sar", ul(["Değişkeni <b>aynı</b> olan terimler.", "Yalnız <b>katsayılar</b> toplanır: 3e + 2e = <b>5e</b>.", "3x + 2 kısalmaz! x = 10 → <b>32</b>, 5x ise <b>50</b>.", "6k + 4 + 2k − 1 = <b>8k + 3</b>."]), "hap")
+    k2 = kart("Problemi çevir", "mav", ul(["1) Bilmediğine <b>harf</b> ver.", "2) Cümleyi <b>parça parça</b> yaz.", "3) Önce toplama/çıkarma, sonra çarpma/bölme varsa <b>parantez</b>.", "z çıkartma, 8 verdi, ikiye böldü: <b>(z − 8)/2</b>."]))
+    k3 = kart("Durumdan ifadeye", "pem", TBL(["Durum", "İfade", "Değer"], [["x cm fidan 15 cm uzadı", "x + 15", "x = 40 → 55"], ["b TL'lik 3 bilet, 200 TL verdim", "200 − 3b", "b = 45 → 65"], ["kenarlar n ve 12, çevre", "2(n + 12)", "n = 5 → 34"], ["yaşımın 3 katından 2 küçük", "3y − 2", "y = 12 → 34"]]))
+    k5 = sert("DİKKAT", "“Bir sayının 7 eksiği” <b>x − 7</b>'dir, 7 − x değil. Çıkarmada sıra sonucu değiştirir.")
+    return ("TERİMLER VE PROBLEM", "MAT.6.2.1 · Çözümlü örnekler", "Elma + armut<br>toplanmaz", "k'ya 5 zam, 6 tane<br>6(k + 5)", [satir("k2", k1, k2), satir("k1", k3), satir("k1", k5)])
+
+
+def e2():
+    k1 = kart("Koltuk örüntüsü: 6, 10, 14", "sar", TBL(["Adım", "Sonuç"], [["Fark: 10 − 6", "4"], ["n ile çarp", "4n"], ["4·1 = 4, ilk terim 6", "+ 2"], ["Kural", "<b>4n + 2</b>"], ["15. sıra: 4·15 + 2", "<b>62</b>"]]), "hap")
+    k2 = kart("Bu sayı örüntüde mi?", "mav", ul(["Kural 4n + 2, sayı <b>50</b>:", "50 − 2 = 48, 48 ÷ 4 = <b>12</b> → 12. terim.", "Sayı <b>45</b>: 43 ÷ 4 kalanlı → <b>yok</b>.", "5, 11, 17, 23 → <b>6n − 1</b>."]))
+    k3 = kart("Sıra değişirse", "pem", TBL(["Girdi", "3x − 2", "3(x − 2)"], [["2", "4", "0"], ["5", "13", "9"], ["10", "28", "24"]]))
+    k4 = kart("Geri sar", "tur", ul(["<b>Son</b> işlemden başla.", "Her işlemin <b>tersini</b> yap.", "4x + 6 = 34 → 34 − 6 = 28 → 28 ÷ 4 = <b>7</b>.", "Kontrol: 4·7 + 6 = 34 ✓"]))
+    k5 = sert("BÖYLE HATIRLA", "Önce çorap, sonra ayakkabı; çıkarırken <b>önce ayakkabı</b>. Algoritma da böyle geri sarılır.")
+    return ("ÇÖZÜMLÜ ÖRNEKLER", "MAT.6.2.2 · MAT.6.2.3", "Kumbara:<br>15n + 20", "Kural varsa<br>1000. terim kolay", [satir("k2", k1, k2), satir("k2", k3, k4), satir("k1", k5)])
+
+
+SAYFALAR += [e1, e2]
