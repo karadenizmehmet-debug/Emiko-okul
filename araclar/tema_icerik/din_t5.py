@@ -23,3 +23,24 @@ def s1():
 
 
 SAYFALAR = [s1]
+
+
+# --- derinleştirme: çözümlü örnekler ve ek sayfalar ---
+def e1():
+    k1 = kart("Dilimizdeki izler", "sar", TBL(None, [["İnşallah", "Allah dilerse"], ["Maşallah", "ne güzel, Allah'ın dilediği gibi"], ["Hayırlı olsun", "iyilik getirsin"], ["Allah rahmet eylesin", "vefat eden için"]]), "hap")
+    k2 = kart("İbadet mi, gelenek mi?", "mav", TBL(["İbadet", "Gelenek"], [["oruç", "mahya"], ["zekât", "diş kirası"], ["namaz", "aşure"]]) + '<div class="kural">İbadet <b>emirdir</b>, gelenek <b>kültürdür</b></div>')
+    k3 = kart("Sınıflandır", "pem", TBL(["Örnek", "Alan"], [["Bebeğin kulağına ezan", "gelenek"], ["Mesnevî", "edebiyat"], ["Segâh Tekbir (Itrî)", "musiki"], ["Yunus'un bestelenmiş ilahisi", "edebiyat <b>ve</b> musiki"]]))
+    k5 = sert("BÖYLE HATIRLA", "Gelenek <b>yaşanır</b>, edebiyat <b>yazılır</b>, musiki <b>söylenir</b>.")
+    return ("İZLERİ AYIR", "DKAB.6.5.1 · Örnekler", "Aşure kabı<br>boş dönmez", "Yaşatan<br>sensin", [satir("k2", k1, k2), satir("k1", k3), satir("k1", k5)])
+
+
+def e2():
+    k1 = kart("Şair kartları", "sar", TBL(None, [["Ahmed Yesevî", "12. yy, Türkistan"], ["Mevlânâ", "13. yy, Konya, Şebiarus 17 Aralık"], ["Hacı Bektaş Velî", "13. yy, “İncinsen de incitme”"], ["Yunus Emre", "13-14. yy, sade Türkçe"], ["Süleyman Çelebi", "Bursa, Mevlid 1409"]]), "hap")
+    k2 = kart("Şiir türü: kime sesleniyor?", "mav", TBL(None, [["Allah'ın birliği", "tevhit"], ["Allah'a yakarış", "münacat"], ["Peygamber'e övgü", "na't"]]))
+    k3 = kart("Musiki", "pem", ul(["<b>Makam:</b> ezginin izlediği yol.", "Sabah ezanı çoğunlukla <b>sabâ</b>, akşam <b>segâh</b>.", "Ney: “Dinle neyden”, <b>özlemin</b> sesi."]))
+    k4 = kart("Dizeden değere", "tur", ul(["Kime sesleniyor?", "Benden ne istiyor?", "Hangi <b>değeri</b> anlatıyor?"]))
+    k5 = sert("BÖYLE HATIRLA", "Yesevî <b>Türkistan'da</b> yaktı, Mevlânâ, Hacı Bektaş ve Yunus <b>Anadolu'da</b> büyüttü.")
+    return ("ŞİİR VE SES", "DKAB.6.5.1 · Edebiyat ve musiki", "Söz + beste<br>= ilahi", "Mesnevî<br>Mevlânâ'nın", [satir("k2", k1, k2), satir("k2", k3, k4), satir("k1", k5)])
+
+
+SAYFALAR += [e1, e2]

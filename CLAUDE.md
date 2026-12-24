@@ -74,6 +74,9 @@ Hap not = **en can alıcı, olmazsa olmaz** bilgi. Kısa tut. Bir A4 sayfaya **2
 - Mehmet'in fotoğrafla gönderdiği sorular yalnız **kapsamı belirler**; bölüm düz konu anlatımıdır. Ders başına bir tema: `dersler/y2/<ders>.js`, parçalar `dersler/y2/parcalar.js` (`W.y2...`), PDF aynı metinden: `python3 araclar/y2_pdf.py <ders>` → `pdf/y2-<ders>.pdf` (metin değişince yeniden çalıştır).
 - Kural: **gönderilen soruları çözme, soru tipi anlatma, konu-soru tablosu ekleme.** Çocuğun tek başına okuyup anlayacağı düz ders metni yaz. Her konu aynı sırayla: “Bu konuda ne öğreneceksin?”, günlük bir örnek durum, kavram nedir, nasıl yapılır (adım adım), Dikkat, Kısaca. Kopuk madde ve kart yok. Örnekler kitapçıktaki sorulara **benzemesin**: durum, sayı ve görsel farklı olsun.
 
+## Derinlik ölçütü (Aralık 2026)
+2. dönem temaları 1. dönem seviyesine çıkarıldı. Yeni tema yazarken alt sınır: her bölümde çözümlü örnek sayfası ve “Kısaca” kutusu, 16 doğru-yanlış, 16 test, 5 dedektif, 3 eşleştirme, 3 sıralama, 5 klasik, en az 3 sayfa kara tahta PDF. Tablolar telefonda (390 px) yatay kaydırma istememeli.
+
 ## Test
 `python3 -m http.server` ile kökten aç; ders → tema → tüm konu sayfaları → 7 istasyon konsol hatası vermemeli.
 

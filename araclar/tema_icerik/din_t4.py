@@ -36,3 +36,23 @@ def s2():
 
 
 SAYFALAR = [s1, s2]
+
+
+# --- derinleştirme: çözümlü örnekler ve ek sayfalar ---
+def e1():
+    k1 = kart("Çocukluk çizgisi", "sar", TBL(["Yaş", "Olay", "Yanında"], [["571", "doğum, babası yok", "Âmine"], ["ilk yıllar", "çölde büyür", "Halime"], ["6", "annesi Ebvâ'da vefat eder", "Ümmü Eymen"], ["6-8", "dedesinin yanında", "Abdülmuttalib"], ["8 +", "amcasının yanında", "Ebû Tâlib"]]), "hap")
+    k2 = kart("İslam neyi korudu?", "mav", ul(["misafirperverlik", "cömertlik", "sözünde durma", "komşuyu koruma"]))
+    k3 = kart("Neyi kaldırdı?", "pem", ul(["putlara tapma", "kan davası", "kız çocuklarını hor görme", "yoksulu ezme"]))
+    k5 = sert("VEFA", "Sütannesi Halime'ye hırkasını serdi, Ümmü Eymen'e “annem” dedi: <b>iyiliği unutmadı</b>.")
+    return ("YETİM BÜYÜDÜ", "DKAB.6.4.1 · DKAB.6.4.2", "Hakkı güç değil<br>adalet belirler", "Yetimi<br>korudu", [satir("k1", k1), satir("k2", k2, k3), satir("k1", k5)])
+
+
+def e2():
+    k1 = kart("Üç olay, üç değer", "sar", TBL(["Olay", "Değer", "Bugün"], [["Hilfulfudul: Yemenli tüccarın hakkı alındı", "<b>adalet</b>", "dışlananın yanında dur"], ["Hz. Hatice'nin kervanı, Meysere anlattı", "<b>dürüstlük</b>", "fazla para üstünü ver"], ["Hacerülesved, örtü çözümü", "<b>barış</b>", "iki tarafı da dinle"]]), "hap")
+    k2 = kart("Fil suresi (anlam)", "mav", ul(["1) Fil sahiplerine ne yaptığını görmedin mi?", "2) Planlarını boşa çıkarmadı mı?", "3) Sürü sürü kuşlar gönderdi.", "4) Pişmiş çamurdan taşlar attılar.", "5) Yenilmiş ekin gibi oldular."]))
+    k3 = kart("Neden → sonuç", "pem", ul(["Ebrehe büyük kilise yaptırdı.", "İnsanlar yine Kâbe'ye gitti.", "Yıkmak için fillerle yürüdü.", "Ordusu <b>yok oldu</b>."]))
+    k5 = sert("SÖZÜN ANLAMI", "“Ben develerin sahibiyim, <b>Kâbe'nin de sahibi var</b>.” Abdülmuttalib'in Allah'a güveni.")
+    return ("DEĞERLER VE FİL SURESİ", "DKAB.6.4.3 · DKAB.6.4.4", "el-Emin<br>= güvenilir", "5 ayet<br>Mekke", [satir("k1", k1), satir("k2", k2, k3), satir("k1", k5)])
+
+
+SAYFALAR += [e1, e2]
