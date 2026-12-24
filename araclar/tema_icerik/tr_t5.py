@@ -23,3 +23,24 @@ def s1():
 
 
 SAYFALAR = [s1]
+
+
+# --- derinleştirme: çözümlü örnekler ve ek sayfalar ---
+def e1():
+    k1 = kart("Nesnel mi, öznel mi?", "sar", TBL(None, [["Kahraman on iki yaşındadır.", "nesnel"], ["Cesareti hayran bırakıyor.", "öznel"], ["Kitap 2019'da basıldı.", "nesnel"], ["Kapağı yakışmamış.", "öznel"]]) + '<div class="kural">Nesnel = <b>kontrol edilebilir</b></div>', "hap")
+    k2 = kart("Yapıcı eleştiri", "mav", ul(["<b>Bilgi:</b> Oyun 40 dakika sürdü.", "<b>Olumlu:</b> Oyuncular çok doğaldı.", "<b>Eksik + gerekçe:</b> Ses duyulmadı, çünkü mikrofon yoktu.", "<b>Öneri:</b> İki mikrofon konulabilir."]))
+    k3 = kart("Davranıştan özelliğe", "pem", TBL(None, [["17. kez denedi", "kararlılık"], ["hedef koydu", "vizyon"], ["arkadaşını dinledi", "empati"], ["hatasını kabul etti", "sorumluluk"]]))
+    k4 = kart("Çözüm seç", "tur", ul(["Önce <b>nedeni</b> bul: unutuyorlar mı, kaybediyorlar mı?", "En az <b>üç çözüm</b> yaz.", "Kolaylık, masraf, sonuç: <b>karşılaştır</b>.", "Seçimini <b>çünkü</b> ile açıkla."]))
+    k5 = sert("BÖYLE HATIRLA", "Nesnel <b>ölçülür</b>, öznel <b>hissedilir</b>.")
+    return ("ELEŞTİRİ VE ÇÖZÜM", "T.O.6.24-26 · T.Y.6.13 · Çözümlü örnekler", "Liderlik unvan<br>değil davranış", "Çıkarımı metinle<br>destekle", [satir("k2", k1, k2), satir("k2", k3, k4), satir("k1", k5)])
+
+
+def e2():
+    k1 = kart("-ma eki", "sar", ul(["Sakın geç kal<b>ma</b>! → <b>olumsuzluk</b>", "Yüz<b>me</b> kursu → işin <b>adı</b>, olumsuzluk yok.", "Tuz<b>suz</b> çorba → olumsuzluk", "deniz<b>imsi</b> renk → benzerlik"]), "hap")
+    k2 = kart("Benzerlik sözleri", "mav", ul(["âdeta, sanki, gibi, aynı şekilde", "-mış gibi: uyuyor<b>muş gibi</b> yaptı", "-msı/-msi: deniz<b>imsi</b>"]))
+    k3 = kart("Büyük harf hataları", "pem", TBL(["Yanlış", "Doğru"], [["Türkçe Dersi", "Türkçe dersi"], ["Van gölü", "Van Gölü"], ["geçen Ekim ayında", "geçen ekim ayında"], ["Ayşe Teyze", "Ayşe teyze"], ["23 nisan 1920", "23 Nisan 1920"]]))
+    k5 = sert("BÖYLE HATIRLA", "Unvan adla büyük: <b>Doktor Ayşe Hanım</b>. Akrabalık küçük: <b>Ayşe teyze</b>. Ay adı yalnız <b>belirli tarihte</b> büyük.")
+    return ("EK VE BÜYÜK HARF", "T.Y.6.21 · Çözümlü örnekler", "Her pazartesi<br>küçük", "Ağrı Dağı'na<br>kesme işareti", [satir("k2", k1, k2), satir("k1", k3), satir("k1", k5)])
+
+
+SAYFALAR += [e1, e2]

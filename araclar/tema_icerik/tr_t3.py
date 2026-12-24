@@ -34,3 +34,24 @@ def s2():
 
 
 SAYFALAR = [s1, s2]
+
+
+# --- derinleştirme: çözümlü örnekler ve ek sayfalar ---
+def e1():
+    k1 = kart("Mesajın yolculuğu", "sar", TBL(None, [["Gönderici", "Kerem"], ["İleti", "Yarın 3'te parktayız"], ["Kanal", "telefon mesajı"], ["Alıcı", "Aslı"], ["Geri bildirim", "Tamam, top getiririm"]]), "hap")
+    k2 = kart("Ben dili kalıbı", "mav", ul(["<b>Davranış:</b> Kalemim sorulmadan alınınca", "<b>Duygu:</b> üzülüyorum.", "<b>İstek:</b> Önce sorarsan sevinirim."]) + '<div class="kural">“<b>Ben</b> senin bencil olduğunu…” hâlâ sen dili!</div>')
+    k3 = kart("Örnekten yapıya", "pem", TBL(["Örnek", "Yapı"], [["Basılı kitap pil istemez; e-kitap <b>ise</b> şarj edilir.", "karşılaştırma"], ["Her gün okuduğu <b>için</b> dağarcığı gelişti.", "neden-sonuç"], ["Kitap yoktu, <b>bunun için</b> kitaplık kuruldu.", "sorun-çözüm"], ["<b>Önce</b> seç, <b>sonra</b> oku.", "sıralama"], ["Roman, uzun yazı <b>türüdür</b>.", "tanımlama"]]))
+    k5 = sert("AYIR", "Yalnız sebep varsa <b>neden-sonuç</b>; istenmeyen durum + yapılan iş varsa <b>sorun-çözüm</b>.")
+    return ("ÖRNEKLERLE İLETİŞİM", "T.O.6.13 · T.O.6.15", "Baş sallamak da<br>geri bildirimdir", "Metnin tamamına<br>bak", [satir("k2", k1, k2), satir("k1", k3), satir("k1", k5)])
+
+
+def e2():
+    k1 = kart("“İçin”i çöz", "sar", ul(["Yerine <b>amacıyla</b> koy.", "Kazanmak için çalıştı → uyar → <b>amaç</b>.", "Çalıştığı için kazandı → uymaz → <b>neden</b>.", "Amaç henüz olmamıştır, neden yaşanmıştır."]), "hap")
+    k2 = kart("Koşul yalnız -sa değil", "mav", TBL(None, [["Güneş çıktı <b>mı</b> kar erir.", "mı"], ["Getirmek <b>üzere</b> al.", "üzere"], ["Çalış<b>madan</b> başaramazsın.", "-madan"], ["Oku<b>dukça</b> anlarsın.", "-dıkça"]]))
+    k3 = kart("Özet örneği", "pem", ul(["Metin: arılar çiçeklere konar, toz taşır, elma-kiraz oluşur, dedemin bahçesi…", "Çıkar: <b>örnek adlar, anı</b>.", "Özet: <b>Arılar toz taşıyarak meyve oluşturur; olmasalar besin azalır.</b>"]))
+    k4 = kart("Konuşma iskeleti", "tur", ul(["<b>Öncelikle</b> …", "<b>Bunun yanında</b> …", "<b>Ancak</b> …", "<b>Örneğin</b> …", "<b>Sonuç olarak</b> …"]))
+    k5 = sert("SINAV İPUCU", "Özette “bence”, örnek ve yeni bilgi <b>olmaz</b>.")
+    return ("AMAÇ, KOŞUL, ÖZET", "Çözümlü örnekler", "Ne için? → amaç<br>Niçin oldu? → neden", "Kendi<br>cümlelerinle", [satir("k2", k1, k2), satir("k2", k3, k4), satir("k1", k5)])
+
+
+SAYFALAR += [e1, e2]

@@ -7,8 +7,8 @@
      doldur; dersin etkileşimli parçaları varsa parcalar:true yap.
    - Her güncellemede SURUM'u değiştir (tarayıcı önbelleğini temizler).
    ===================================================================== */
-const SURUM = "2026-12-25-v1.31";
-const VERSIYON = "v1.31";   // görünen sürüm: düzeltme +0.0.1, yeni tema/ders +0.1
+const SURUM = "2026-12-25-v1.32";
+const VERSIYON = "v1.32";   // görünen sürüm: düzeltme +0.0.1, yeni tema/ders +0.1
 
 const DERSLER = [
 {id:"y2",ad:"2. Yazılı Hazırlık",kisa:"📝",renk:"var(--know)",detAd:"Soru Dedektifi",acik:"Yazılı için gereken önemli bilgiler: düzenli konu anlatımı, örnekler ve etkileşimli parçalar. Matematik 4 Ocak, Fen Bilimleri 7 Ocak 2027.",

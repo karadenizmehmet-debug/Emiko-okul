@@ -33,3 +33,25 @@ def s2():
 
 
 SAYFALAR = [s1, s2]
+
+
+# --- derinleştirme: çözümlü örnekler ve ek sayfalar ---
+def e1():
+    k1 = kart("Köprüdeki Robot", "sar", TBL(None, [["Olay", "kedinin robotla kurtarılması"], ["Kişiler", "Defne (başkişi), kedi"], ["Yer", "dere üstündeki köprü"], ["Zaman", "sonbaharın ilk sabahı"], ["Anlatıcı", "3. kişi"]]), "hap")
+    k2 = kart("Bölümleri", "mav", ul(["<b>Giriş:</b> Defne robotuyla yola çıkar.", "<b>Gelişme:</b> kediyi görür, yetişemez.", "<b>Sonuç:</b> robot kediyi kurtarır."]))
+    k3 = kart("Anlatıcıyı bul", "pem", ul(["Fiilin ekine bak: uzattı<b>m</b> → 1. kişi.", "uzattı → 3. kişi.", "Tırnak içindeki “ben” <b>kişinin sözüdür</b>, anlatıcıyı göstermez."]))
+    k4 = kart("Benzetmenin parçaları", "tur", TBL(None, [["Benzeyen", "bilgisayar"], ["Benzetilen", "kaplumbağa"], ["Yön", "yavaş"], ["Edat", "gibi"]]))
+    k5 = sert("DİKKAT", "“Saat beş <b>gibi</b> geldi.” Benzetme <b>yok</b>, yaklaşıklık var.")
+    return ("HİKÂYE ÇÖZÜMÜ", "T.O.6.14 · T.O.6.20", "Merak nerede<br>artıyor? Düğüm!", "Defne<br>başkişi", [satir("k2", k1, k2), satir("k2", k3, k4), satir("k1", k5)])
+
+
+def e2():
+    k1 = kart("Hangi sanat?", "sar", ul(["Konuşuyor mu? → <b>konuşturma</b>", "İnsan gibi mi davranıyor? → <b>kişileştirme</b>", "Bir şeye mi benziyor? → <b>benzetme</b>", "Olamayacak kadar mı büyük? → <b>abartma</b>"]), "hap")
+    k2 = kart("Örnekler", "mav", TBL(None, [["Ay saklandı.", "kişileştirme"], ["Ağaç “Kırmayın!” dedi.", "konuşturma"], ["Bir fırın ekmek yerim.", "abartma"], ["Melek gibi uyuyor.", "benzetme"]]))
+    k3 = kart("Satır arası", "pem", TBL(["Söz", "Örtük anlam"], [["“Vakit epey geçmiş.”", "kalkmak istiyor"], ["Ali <b>bile</b> çözdü.", "beklemiyorduk"], ["<b>Artık</b> geç kalmıyor.", "eskiden kalıyordu"]]))
+    k4 = kart("Tartışma", "tur", ul(["<b>Bence</b> … (görüş)", "<b>Çünkü</b> … (gerekçe)", "<b>Örneğin</b> … (kanıt)", "<b>Ancak</b> … (karşı görüş)"]))
+    k5 = sert("KURAL", "<b>Düşünceye</b> cevap ver, kişiye saldırma. “Saçmalıyorsun!” karşı görüş değildir.")
+    return ("SANAT VE ÖRTÜK ANLAM", "T.O.6.20 · T.K.6.23 · T.Y.6.14", "bile, artık, yine:<br>gizli anlam", "Gerekçe +<br>örnek", [satir("k2", k1, k2), satir("k2", k3, k4), satir("k1", k5)])
+
+
+SAYFALAR += [e1, e2]
