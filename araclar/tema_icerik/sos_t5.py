@@ -35,3 +35,24 @@ def s2():
 
 
 SAYFALAR = [s1, s2]
+
+
+# --- derinleştirme: çözümlü örnekler ve ek sayfalar ---
+def e1():
+    k1 = kart("Yer · kaynak · faaliyet", "sar", TBL(None, [["Giresun, Ordu", "fındık"], ["Malatya", "kayısı"], ["Harran", "GAP suyu, pamuk"], ["Batman", "petrol"], ["Denizli", "dokuma, travertenler"], ["Bursa, İzmit", "otomotiv"], ["Konya", "tahıl, un, makarna"]]), "hap")
+    k2 = kart("Üç grup", "mav", TBL(None, [["Tarım", "doğadan elde eder"], ["Sanayi", "ham maddeyi işler"], ["Hizmet", "iş görür: öğretmen, şoför"]]) + '<div class="kural">ova → buğday → fabrika → kamyon</div>')
+    k3 = kart("Çiftçilik değişti", "pem", TBL(None, [["Dün", "saban, gökyüzüne bakmak"], ["Bugün", "traktör, hava uygulaması"], ["Yarın", "sensör, dron, sürücüsüz traktör"]]))
+    k4 = kart("Meslek seçerken", "tur", ul(["Neyi <b>seviyorum</b>?", "Neyi <b>iyi yapıyorum</b>?", "Toplumun neye <b>ihtiyacı</b> var?"]))
+    k5 = sert("BÖYLE HATIRLA", "Kaynak faaliyeti doğurur, bir faaliyet <b>diğerini</b> doğurur. Fazla kullanım kaynağı <b>tüketir</b>.")
+    return ("EKONOMİ HARİTASI", "SB.6.5.1 · SB.6.5.2", "Haritaya bak,<br>işi tahmin et", "Meslek kaybolur,<br>değişir, doğar", [satir("k2", k1, k2), satir("k2", k3, k4), satir("k1", k5)])
+
+
+def e2():
+    k1 = kart("Bez çanta hesabı", "sar", TBL(None, [["Gider (yatırım)", "400 TL"], ["20 çanta × 45 TL", "900 TL gelir"], ["<b>Kâr = gelir − gider</b>", "<b>500 TL</b>"], ["Masraf kaçıncıda çıkar?", "9. çanta (405 TL)"]]), "hap")
+    k2 = kart("Pazarlama", "mav", TBL(None, [["Ürün", "ne satıyoruz?"], ["Fiyat", "kaça?"], ["Yer", "nerede?"], ["Tanıtım", "nasıl duyuruyoruz?"]]))
+    k3 = kart("GZFT", "pem", TBL(["", "Olumlu", "Olumsuz"], [["<b>İçeriden</b>", "Güçlü: ham madde bedava", "Zayıf: dikişi iki kişi biliyor"], ["<b>Dışarıdan</b>", "Fırsat: velilerin çevre ilgisi", "Tehdit: yağmur yağabilir"]]))
+    k5 = sert("TÜKETİCİ OLARAK", "İhtiyacını isteğinden ayır, fiyat karşılaştır, son kullanma tarihine bak, <b>fişini al</b>. GZFT <b>önlem almak</b> için yapılır.")
+    return ("KERMES PROJESİ", "SB.6.5.3 · Çözümlü örnek", "Poşete son!", "Kâr ≠ gelir", [satir("k2", k1, k2), satir("k1", k3), satir("k1", k5)])
+
+
+SAYFALAR += [e1, e2]
