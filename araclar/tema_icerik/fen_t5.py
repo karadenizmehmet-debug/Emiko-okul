@@ -71,3 +71,16 @@ def s3():
 
 
 SAYFALAR = [s1, s2, s3]
+
+
+# --- derinleştirme: çözümlü örnekler ve ek sayfalar ---
+def e1():
+    k1 = kart("Hangi hâlde?", "sar", ul(["Sıcaklık &lt; erime noktası → <b>katı</b>", "Erime ile kaynama arası → <b>sıvı</b>", "Sıcaklık &gt; kaynama noktası → <b>gaz</b>", "Karışımların belirli kaynama noktası <b>yoktur</b>."]), "hap")
+    k2 = kart("25 °C'de", "mav", TBL(["Madde", "Erime / kaynama", "Hâl"], [["Alkol", "−114 / 78", "sıvı"], ["Demir", "1538 / 2862", "katı"], ["Oksijen", "−219 / −183", "gaz"], ["Cıva", "−39 / 357", "sıvı"]]))
+    k3 = kart("Kulede kim nerede?", "pem", TBL(["Cisim (g/cm³)", "Yeri"], [["Mantar 0,24", "en üstte"], ["Boncuk 1,1", "su ile bal arasında"], ["Demir 7,9", "en dipte"]]))
+    k4 = kart("Gemi ve yumurta", "tur", ul(["Gemi: içi hava dolu, <b>ortalama yoğunluk</b> sudan küçük → yüzer.", "Yumurta: suya tuz → suyun yoğunluğu <b>artar</b> → yumurta yükselir."]))
+    k5 = sert("BÖYLE HATIRLA", "Az yoğun <b>üstte</b>, çok yoğun <b>altta</b>, eşit yoğun <b>askıda</b>.")
+    return ("ÇÖZÜMLÜ ÖRNEKLER", "FB.6.5.2 · FB.6.5.6", "Bal 1,4 · su 1<br>yağ 0,92", "Deniz tuzlu:<br>kolay yüzersin", [satir("k2", k1, k2), satir("k2", k3, k4), satir("k1", k5)])
+
+
+SAYFALAR += [e1]

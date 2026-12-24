@@ -43,3 +43,24 @@ def s2():
 
 
 SAYFALAR = [s1, s2]
+
+
+# --- derinleştirme: çözümlü örnekler ve ek sayfalar ---
+def e1():
+    k1 = kart("Ağdan bir ip çekersek", "sar", ul(["Küçük balık azalır →", "onu <b>yiyen</b> büyük balık azalır,", "onun <b>yediği</b> su bitkisi çoğalır.", "Çeşit çoksa ekosistem <b>dayanıklıdır</b>."]), "hap")
+    k2 = kart("Neden → sonuç", "mav", TBL(None, [["Sulak alan kurutulur", "kuşlar habitatsız"], ["Orman yanar", "erozyon"], ["Fazla tarım ilacı", "arı azalır, meyve azalır"], ["Denize plastik", "kaplumbağa zarar görür"]]))
+    k3 = kart("Koruma", "pem", ul(["<b>Yerinde:</b> millî park, av yasağı.", "<b>Başka yerde:</b> üretme istasyonu, tohum gen bankası.", "Caretta kumsalı: gece <b>ışık sınırı</b>."]))
+    k4 = kart("Ülkemizden", "tur", TBL(None, [["Manyas Kuş Cenneti", "göçmen kuşlar"], ["Tuz Gölü", "flamingo"], ["Birecik", "kelaynak"], ["Kaçkarlar", "boz ayı, yaban keçisi"]]))
+    k5 = sert("BÖYLE HATIRLA", "Biyoçeşitlilik doğanın <b>sigortasıdır</b>.")
+    return ("NEDEN VE SONUÇ", "FB.6.7.1 · FB.6.7.2", "Neden önce,<br>sonuç sonra", "Tehditlerin çoğu<br>insan kaynaklı", [satir("k2", k1, k2), satir("k2", k3, k4), satir("k1", k5)])
+
+
+def e2():
+    k1 = kart("Isınma", "sar", ul(["Önce ısı kaybını azalt: <b>yalıtım</b>.", "Kömür: çok is · doğal gaz: az is ama <b>CO₂ var</b>.", "Güneş, jeotermal: <b>yenilenebilir</b>.", "Sera etkisi gerekli; <b>fazlası</b> sorun."]), "hap")
+    k2 = kart("Karbonmonoksit", "mav", ul(["Renksiz, <b>kokusuz</b>, ölümcül.", "Belirti: baş ağrısı, bulantı, uyku hâli.", "Pencereyi aç, <b>dışarı çık</b>, 112'yi ara.", "Baca her yıl temizlenir."]))
+    k3 = kart("Örnek proje: damlayan musluk", "pem", TBL(["Adım", "Ne yaptık?"], [["Ölçme", "10 dakikada 50 mL"], ["Hesap", "1 saat 300 mL → 1 gün <b>7,2 L</b> → 30 gün <b>216 L</b>"], ["Çözüm", "conta değişti"], ["Değerlendirme", "yeniden ölçüldü: 0 mL"]]))
+    k5 = sert("ÖNERİNİ SINA", "Yapılabilir mi? Ucuz mu? Kalıcı mı? <b>Ölçülebilir mi?</b> Atıkta sıra: azalt → yeniden kullan → geri dönüştür.")
+    return ("ISINMA VE PROJE", "FB.6.7.3 · FB.6.7.4", "Delik kovaya su<br>doldurma", "Sayıyla anlat:<br>216 litre", [satir("k2", k1, k2), satir("k1", k3), satir("k1", k5)])
+
+
+SAYFALAR += [e1, e2]

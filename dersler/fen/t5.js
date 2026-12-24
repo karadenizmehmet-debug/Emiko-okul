@@ -1,6 +1,6 @@
 /* Ders Rotası 6 · Hazırlayan: Mehmet Karadeniz, 2026-2027 */
-tema("fen",{
-id:"t5",no:"5. Tema · 32 ders saati",ad:"Maddenin Ayırt Edici Özellikleri",ozet:"Genleşme ve büzülme, erime-donma-kaynama noktası, yoğunluk hesabı, suyun katı ve sıvı yoğunluğu, yoğunluk modeli",pdf:"pdf/fen-tema5.pdf",pdfAd:"Fen6_Tema5_Maddenin_Ayirt_Edici_Ozellikleri.pdf",pdfSayfa:3,ic:'<svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><path d="M16 6h16M18 6v12L8 40a3 3 0 0 0 3 4h26a3 3 0 0 0 3-4L30 18V6" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 32h24l3 8H9z" fill="var(--amber)"/><circle cx="20" cy="26" r="2.5" fill="var(--amber)"/><circle cx="27" cy="22" r="1.8" fill="var(--amber)"/></svg>',
+/*derin*/tema("fen",{
+id:"t5",no:"5. Tema · 32 ders saati",ad:"Maddenin Ayırt Edici Özellikleri",ozet:"Genleşme ve büzülme, erime-donma-kaynama noktası, yoğunluk hesabı, suyun katı ve sıvı yoğunluğu, yoğunluk modeli",pdf:"pdf/fen-tema5.pdf",pdfAd:"Fen6_Tema5_Maddenin_Ayirt_Edici_Ozellikleri.pdf",pdfSayfa:4,ic:'<svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><path d="M16 6h16M18 6v12L8 40a3 3 0 0 0 3 4h26a3 3 0 0 0 3-4L30 18V6" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 32h24l3 8H9z" fill="var(--amber)"/><circle cx="20" cy="26" r="2.5" fill="var(--amber)"/><circle cx="27" cy="22" r="1.8" fill="var(--amber)"/></svg>',
 konu:[
 {id:"t5s1",nav:"Genleşme ve büzülme",html:`
 <div class="eyebrow">1. Bölüm · Isı ve hacim (FB.6.5.1)</div>
@@ -43,7 +43,14 @@ konu:[
 <tr><td>Altın</td><td>1064 °C</td><td>2856 °C</td></tr></table></div>
 <div class="box know"><span class="bt">Biliyor muydun?</span><p>Kuyumcular altının erime noktasından yararlanır. Bir bileziğin saf altın olup olmadığı, eridiği sıcaklık ve yoğunluğu ölçülerek anlaşılabilir.</p></div>
 <div class="box teach"><span class="bt">Deney · Değişkenleri ayır</span><p>Aynı ocakta 100 mL ve 200 mL suyu ısıt. 200 mL su <b>daha geç</b> kaynar ama yine <b>100 °C'de</b> kaynar. <b>Miktar</b> kaynama süresini değiştirir, kaynama sıcaklığını değiştirmez. Yani kaynama noktası maddenin miktarına bağlı değildir.</p></div>
-<div class="box myth"><span class="bt">Yanlış bilinen</span><p><b>“Ocağı kısarsak su daha düşük sıcaklıkta kaynar.”</b> Hayır. Ocak, suyun ne kadar <b>sürede</b> kaynayacağını değiştirir. Saf su deniz seviyesinde yine 100 °C'de kaynar.</p></div>`},
+<div class="box myth"><span class="bt">Yanlış bilinen</span><p><b>“Ocağı kısarsak su daha düşük sıcaklıkta kaynar.”</b> Hayır. Ocak, suyun ne kadar <b>sürede</b> kaynayacağını değiştirir. Saf su deniz seviyesinde yine 100 °C'de kaynar.</p></div>
+<!--PAGE--><h2>Kimlik kartından maddeyi bul</h2>
+<p>Bir laboratuvarda etiketsiz üç renksiz sıvı var. Tadına bakmak ya da koklamak tehlikelidir. Onları tanımanın güvenli yolu, ısıtıp <b>kaynama noktalarını</b> ölçmektir. 78 °C’de kaynayan sıvı etil alkol, 100 °C’de kaynayan saf su olabilir.</p>
+<p>Erime ve kaynama noktası bize maddenin belli bir sıcaklıkta <b>hangi hâlde</b> olduğunu da söyler. Sıcaklık erime noktasının altındaysa madde <b>katı</b>, iki nokta arasındaysa <b>sıvı</b>, kaynama noktasının üstündeyse <b>gazdır</b>.</p>
+<div class="tbl"><table><tr><th>Madde</th><th>Erime</th><th>Kaynama</th><th>25 °C’de hâli</th></tr><tr><td>Etil alkol</td><td>−114 °C</td><td>78 °C</td><td>sıvı</td></tr><tr><td>Demir</td><td>1538 °C</td><td>2862 °C</td><td>katı</td></tr><tr><td>Oksijen</td><td>−219 °C</td><td>−183 °C</td><td>gaz</td></tr><tr><td>Cıva</td><td>−39 °C</td><td>357 °C</td><td>sıvı</td></tr></table></div>
+<div class="box teach"><span class="bt">Adım adım: cıva −50 °C’de hangi hâlde?</span><p>1) Erime noktasına bak: −39 °C.<br>2) −50, −39’dan <b>daha soğuk</b>.<br>3) Demek ki henüz erimedi: <b>katı</b>. Çok soğuk yerlerde cıvalı termometre bu yüzden işe yaramaz.</p></div>
+<div class="box myth"><span class="bt">Dikkat</span><p>Tuzlu su gibi <b>karışımların</b> belirli bir kaynama noktası yoktur; kaynarken sıcaklıkları değişmeye devam eder. Sabit sıcaklık <b>saf maddelere</b> özgüdür.</p></div>
+<div class="box know"><span class="bt">Kısaca</span><p>Erime noktasının altında katı, arada sıvı, kaynama noktasının üstünde gaz. Bu noktalar miktara değil, maddenin cinsine bağlıdır.</p></div>`},
 {id:"t5s3",nav:"Yoğunluk",html:`
 <div class="eyebrow">3. Bölüm · Kütle ve hacim ilişkisi (FB.6.5.3 · FB.6.5.4)</div>
 <h2>Bir kilo pamuk mu ağır, bir kilo demir mi?</h2>
@@ -89,14 +96,22 @@ konu:[
 <div class="widget"><div class="wh">Etkileşimli · Yoğunluk kulesi</div><div class="wb" data-w="yogunlukKule"></div></div>
 <div class="rule">Cismin yoğunluğu sıvınınkinden <b>küçükse yüzer</b>, <b>büyükse batar</b>, <b>eşitse askıda</b> kalır.</div>
 <div class="box life"><span class="bt">Günlük hayattan</span><p>Tankerden denize sızan petrol suyun üstünde yayılır, çünkü petrolün yoğunluğu sudan küçüktür. Kurtarma ekipleri yüzeydeki petrolü bariyerlerle toplar. Zeytinyağlı salata sosunu karıştırıp bekletince yağ yine <b>üste</b> çıkar.</p></div>
-<div class="box teach"><span class="bt">Model kur · Kendi kuleni yap</span><p>Şeffaf bir bardağa sırasıyla bal, renkli su ve zeytinyağı dök. Sonra içine bir üzüm, bir plastik boncuk ve bir mantar parçası at. Her cismin nerede durduğunu çiz ve yoğunluklarını sırala.</p></div>`}
+<div class="box teach"><span class="bt">Model kur · Kendi kuleni yap</span><p>Şeffaf bir bardağa sırasıyla bal, renkli su ve zeytinyağı dök. Sonra içine bir üzüm, bir plastik boncuk ve bir mantar parçası at. Her cismin nerede durduğunu çiz ve yoğunluklarını sırala.</p></div>
+<!--PAGE--><h2>Yüzer mi, batar mı, askıda mı kalır?</h2>
+<p>Yoğunluk kulesini okumak kolaydır: her cisim, kendisinden <b>daha yoğun</b> ilk sıvının üstünde durur. Bir bardakta altta bal (1,4), ortada su (1,0), üstte zeytinyağı (0,92) olsun. İçine dört cisim bırakalım.</p>
+<div class="tbl"><table><tr><th>Cisim</th><th>Yoğunluk (g/cm³)</th><th>Nerede durur?</th><th>Neden?</th></tr><tr><td>Mantar</td><td>0,24</td><td>En üstte yüzer</td><td>Üç sıvıdan da az yoğun</td></tr><tr><td>Buz</td><td>0,92 (yağa çok yakın)</td><td>Yağın içinde, suyun üstünde</td><td>Sudan az yoğun</td></tr><tr><td>Plastik boncuk</td><td>1,1</td><td>Su ile bal arasında</td><td>Sudan yoğun, baldan az yoğun</td></tr><tr><td>Demir bilye</td><td>7,9</td><td>En dipte</td><td>Hepsinden yoğun</td></tr></table></div>
+<h3>Aynı madde, farklı davranış: gemi</h3>
+<p>Demir çivi batar ama demirden yapılmış gemi yüzer. Geminin içi <b>hava doludur</b>. Geminin toplam kütlesini kapladığı toplam hacme bölersen sonuç 1 g/cm³’ten küçük çıkar. Gemi su alırsa hava yerine su dolar, ortalama yoğunluk büyür ve gemi batar.</p>
+<div class="box teach"><span class="bt">Deney · Yumurta askıda kalır mı?</span><p>Taze yumurta musluk suyunda batar, çünkü yoğunluğu sudan biraz büyüktür. Suya kaşık kaşık tuz ekle ve karıştır. Tuzlu suyun yoğunluğu artar. Yumurtanın yoğunluğuna eşit olunca yumurta <b>askıda kalır</b>, daha fazla tuzda <b>yüzer</b>.</p></div>
+<div class="box life"><span class="bt">Günlük hayattan</span><p>Denizde havuzdakinden daha kolay yüzeriz. Deniz suyu tuzlu olduğu için yoğunluğu daha büyüktür ve bizi daha çok kaldırır.</p></div>`}
 ],
 q:{
 det:[
 {title:"Açılmayan kavanoz",story:"Mert sıkışan metal kapaklı kavanozu açamadı. Babası kapağı 30 saniye sıcak suya tuttu ve kapak kolayca açıldı.",clues:["Kapak metal, kavanoz cam.","Sıcak su kapağı ısıttı."],q:"Kapağın açılmasının nedeni nedir?",o:["Metal kapak ısınınca genleşti","Cam ısınınca büzüldü","Kapağın kütlesi azaldı","Kapak eridi"],a:0,ex:"Isınan metal kapak genleşip biraz büyür, cama daha az sıkışır."},
 {title:"Patlayan su borusu",story:"Kış tatilinden dönen bir aile bahçedeki su borusunun çatladığını gördü. Geceleri hava −8 °C'ye düşmüştü.",clues:["Boru su doluydu.","Su donunca hacmi artar."],q:"Borunun çatlamasının nedeni nedir?",o:["Su donarken genleşti","Su donarken büzüldü","Boru ısınarak genleşti","Suyun kütlesi arttı"],a:0,ex:"Su donunca hacmi yaklaşık %9 artar ve boruyu çatlatır. Kütle değişmez."},
 {title:"Gizemli sıvı",story:"Laboratuvarda etiketi düşmüş bir sıvı şişesi bulundu. Isıtılan sıvı 78 °C'de kaynamaya başladı ve kaynama bitene kadar sıcaklık 78 °C'de kaldı.",clues:["Kaynama sıcaklığı sabit kaldı.","Su 100 °C'de, etil alkol 78 °C'de kaynar."],q:"Sıvı hangisi olabilir?",o:["Etil alkol","Saf su","Tuzlu su","Zeytinyağı"],a:0,ex:"Kaynama noktası ayırt edicidir. 78 °C'de sabit kaynayan saf sıvı etil alkoldür."},
-{title:"Taç gerçekten altın mı?",story:"Kuyumcu, 386 g kütleli bir süs eşyasını suya batırdı. Taşan su 20 cm³ geldi. Saf altının yoğunluğu 19,3 g/cm³'tür.",clues:["d = m / V","Taşan su hacmi = cismin hacmi"],q:"Süs eşyası hakkında ne söylenebilir?",o:["d = 19,3 g/cm³; saf altın olabilir","d = 10 g/cm³; altın değil","Kütleye bakmak yeterli","Hacim ölçülemez"],a:0,ex:"386 ÷ 20 = 19,3 g/cm³. Yoğunluk saf altınla aynı, altın olabilir."}
+{title:"Taç gerçekten altın mı?",story:"Kuyumcu, 386 g kütleli bir süs eşyasını suya batırdı. Taşan su 20 cm³ geldi. Saf altının yoğunluğu 19,3 g/cm³'tür.",clues:["d = m / V","Taşan su hacmi = cismin hacmi"],q:"Süs eşyası hakkında ne söylenebilir?",o:["d = 19,3 g/cm³; saf altın olabilir","d = 10 g/cm³; altın değil","Kütleye bakmak yeterli","Hacim ölçülemez"],a:0,ex:"386 ÷ 20 = 19,3 g/cm³. Yoğunluk saf altınla aynı, altın olabilir."},
+{title:"Askıdaki yumurta",story:"Deniz bir yumurtayı musluk suyuna koydu, battı. Suya tuz ekledikçe yumurta yükseldi ve ortada durdu.",clues:["Tuz suyun yoğunluğunu artırır","Yumurta değişmedi"],q:"Yumurta ortada dururken ne söylenir?",o:["Yoğunluğu tuzlu suyunkine eşittir","Yoğunluğu tuzlu sudan büyüktür","Kütlesi azalmıştır","Hacmi artmıştır"],a:0,ex:"Yoğunluklar eşitse cisim askıda kalır."}
 ],
 dy:[
 {q:"Isınan maddelerin tanecikleri büyür.",a:1,ex:"Tanecikler büyümez; aralarındaki boşluk artar."},
@@ -108,7 +123,13 @@ dy:[
 {q:"Büyük bir demir parçasının yoğunluğu küçük bir demir parçasınınkinden fazladır.",a:1,ex:"Aynı maddenin yoğunluğu miktara bağlı değildir."},
 {q:"Buzun yoğunluğu sıvı sudan küçüktür.",a:0,ex:"Buz yaklaşık 0,92, su yaklaşık 1 g/cm³; bu yüzden buz yüzer."},
 {q:"Göllerin alttan üste doğru donması canlıları korur.",a:1,ex:"Göller üstten donar; buz alttaki suyu yalıtır."},
-{q:"Birbirine karışmayan sıvılarda en yoğun sıvı en üste çıkar.",a:1,ex:"En yoğun sıvı en alta yerleşir."}
+{q:"Birbirine karışmayan sıvılarda en yoğun sıvı en üste çıkar.",a:1,ex:"En yoğun sıvı en alta yerleşir."},
+{q:"Erime noktası −39 °C olan cıva, −50 °C'de katı hâldedir.",a:0,ex:"−50, erime noktasının altındadır."},
+{q:"Tuzlu suyun kaynarken sıcaklığı saf su gibi sabit kalır.",a:1,ex:"Karışımların belirli kaynama noktası yoktur."},
+{q:"Taze yumurta suya yeterince tuz eklenince yüzebilir.",a:0,ex:"Tuzlu suyun yoğunluğu artar."},
+{q:"Demirden yapılan her cisim suda batar.",a:1,ex:"Gemi içindeki hava sayesinde yüzer."},
+{q:"Sıcaklık, erime ve kaynama noktaları arasındaysa madde sıvıdır.",a:0,ex:"Erimiştir ama henüz gazlaşmamıştır."},
+{q:"Donan suyun kütlesi artar.",a:1,ex:"Kütle aynı kalır, hacim artar."}
 ],
 test:[
 {q:"Demir yolu raylarının arasına boşluk bırakılmasının nedeni nedir?",o:["Yazın genleşen rayların eğrilmemesi","Trenin daha hızlı gitmesi","Rayların paslanmaması","Kışın rayların erimemesi"],a:0,ex:"Raylar sıcakta genleşir; boşluk eğrilmeyi önler."},
@@ -120,11 +141,18 @@ test:[
 {q:"Hangisi maddeler için ayırt edici özellik DEĞİLDİR?",o:["Kütle","Yoğunluk","Erime noktası","Kaynama noktası"],a:0,ex:"Kütle maddenin miktarına bağlıdır; her maddede herhangi bir değerde olabilir."},
 {q:"Buzun suda yüzmesinin nedeni nedir?",o:["Buzun yoğunluğunun sudan küçük olması","Buzun kütlesinin sudan küçük olması","Buzun soğuk olması","Buzun içinde hava olması"],a:0,ex:"Buz yaklaşık 0,92 g/cm³; su yaklaşık 1 g/cm³."},
 {q:"Bal (1,4), su (1), zeytinyağı (0,92) aynı kaba dökülürse en üstte hangisi olur?",o:["Zeytinyağı","Su","Bal","Hepsi karışır"],a:0,ex:"En az yoğun sıvı en üste çıkar."},
-{q:"Yoğunluğu 0,6 g/cm³ olan bir tahta parçası suya bırakılırsa ne olur?",o:["Yüzer","Batar","Askıda kalır","Erir"],a:0,ex:"0,6 < 1 olduğu için yüzer."}
+{q:"Yoğunluğu 0,6 g/cm³ olan bir tahta parçası suya bırakılırsa ne olur?",o:["Yüzer","Batar","Askıda kalır","Erir"],a:0,ex:"0,6 < 1 olduğu için yüzer."},
+{q:"Erime noktası 10 °C, kaynama noktası 90 °C olan madde 50 °C'de hangi hâldedir?",o:["Sıvı","Katı","Gaz","Önce gaz sonra katı"],a:0,ex:"50 °C iki nokta arasındadır."},
+{q:"Oksijen −183 °C'de kaynar. Oda sıcaklığında hangi hâldedir?",o:["Gaz","Sıvı","Katı","Erimekte"],a:0,ex:"25 °C, kaynama noktasının üstündedir."},
+{q:"Yoğunluğu 1,1 g/cm³ olan boncuk su (1) ve bal (1,4) bulunan kapta nerede durur?",o:["Su ile balın arasında","Suyun üstünde","Balın dibinde","Suyun tam ortasında askıda"],a:0,ex:"Sudan yoğun, baldan az yoğundur."},
+{q:"Demir gemi neden yüzer?",o:["İçindeki havayla ortalama yoğunluğu sudan küçüktür","Demirin yoğunluğu sudan küçüktür","Deniz suyu demiri itmez","Gemi durdukça hafifler"],a:0,ex:"Toplam kütle ÷ toplam hacim < 1."},
+{q:"Etiketsiz bir sıvıyı tanımanın güvenli yolu hangisidir?",o:["Kaynama noktasını ölçmek","Tadına bakmak","Derin derin koklamak","Kütlesini tartmak"],a:0,ex:"Kaynama noktası ayırt edicidir; kütle değildir."},
+{q:"Kütlesi 158 g, hacmi 20 cm³ olan metal hangisi olabilir?",o:["Demir (7,9)","Alüminyum (2,7)","Kurşun (11,3)","Altın (19,3)"],a:0,ex:"158 ÷ 20 = 7,9 g/cm³."}
 ],
 match:[
 {title:"Kavram ve tanım",p:[["Genleşme","Isı alan maddenin hacminin artması"],["Büzülme","Isı veren maddenin hacminin azalması"],["Erime noktası","Katının sıvıya dönüştüğü sabit sıcaklık"],["Kaynama noktası","Sıvının her yerinden gaza dönüştüğü sabit sıcaklık"],["Yoğunluk","Birim hacimdeki madde miktarı"]]},
-{title:"Olay ve açıklama",p:[["Köprüdeki dişli derzler","Sıcakta uzayan köprüye yer açar"],["Göllerin üstten donması","Buz sudan az yoğundur"],["Petrolün denizde yüzmesi","Petrol sudan az yoğundur"],["Taşırma yöntemi","Düzensiz cismin hacmini bulur"],["Çatlayan kaya","Çatlaktaki su donup genleşir"]]}
+{title:"Olay ve açıklama",p:[["Köprüdeki dişli derzler","Sıcakta uzayan köprüye yer açar"],["Göllerin üstten donması","Buz sudan az yoğundur"],["Petrolün denizde yüzmesi","Petrol sudan az yoğundur"],["Taşırma yöntemi","Düzensiz cismin hacmini bulur"],["Çatlayan kaya","Çatlaktaki su donup genleşir"]]},
+{title:"Sıcaklığa göre hâl",p:[["Alkol (−114 / 78), 25 °C","sıvı"],["Demir (1538 / 2862), 25 °C","katı"],["Oksijen (−219 / −183), 25 °C","gaz"]]}
 ],
 fill:{items:[
 {t:"Isı alan maddenin hacminin artmasına ___ denir.",a:"genleşme"},
@@ -136,12 +164,15 @@ fill:{items:[
 ],extra:["büzülme","katılar","kaynama","kütleye","artar","yüzer"]},
 sira:[
 {title:"Buzun ısıtılması: sıraya koy.",i:["Buz ısınır, sıcaklığı 0 °C'ye çıkar","0 °C'de buz erir, sıcaklık sabit kalır","Su ısınır, sıcaklık 100 °C'ye çıkar","100 °C'de su kaynar, sıcaklık sabit kalır","Su buharı ısınmaya devam eder"]},
-{title:"Taşırma yöntemiyle yoğunluk bulma.",i:["Cismin kütlesini terazide ölç","Dereceli silindire su koy ve seviyeyi oku","Cismi suya bırak, yeni seviyeyi oku","Seviyeler farkından hacmi bul","Kütleyi hacme bölerek yoğunluğu hesapla"]}
+{title:"Taşırma yöntemiyle yoğunluk bulma.",i:["Cismin kütlesini terazide ölç","Dereceli silindire su koy ve seviyeyi oku","Cismi suya bırak, yeni seviyeyi oku","Seviyeler farkından hacmi bul","Kütleyi hacme bölerek yoğunluğu hesapla"]},
+{title:"En alttan en üste: yoğunluk kulesi",i:["Demir bilye","Bal","Su","Zeytinyağı","Mantar"]}
 ],
 klasik:[
 {q:"Göllerin yüzeyi donduğu hâlde balıkların kış boyunca yaşayabilmesini suyun özelliğiyle açıklayınız.",s:"Buzun yoğunluğu sudan küçük olduğu için buz yüzeyde kalır. Yüzeydeki buz alttaki suyu yalıtır, dipteki su donmaz ve canlılar yaşamaya devam eder.",p:[{t:"Buzun yoğunluğu küçük",k:["yoğunluk","küçük","az"]},{t:"Buz yüzeyde kalır",k:["yüzey","üst","yüzer"]},{t:"Alttaki su donmaz",k:["alt","dip","donmaz","yalıt"]}]},
 {q:"Kütlesi 135 g olan bir metal küpün kenarı 3 cm'dir. Yoğunluğunu hesaplayıp işlem basamaklarını yazınız.",s:"Hacim = 3 × 3 × 3 = 27 cm³. Yoğunluk = 135 ÷ 27 = 5 g/cm³.",p:[{t:"Hacmi bulur",k:["27"]},{t:"Formülü kullanır",k:["135","böl","÷","/"]},{t:"Doğru sonuç ve birim",k:["5","g/cm"]}]},
-{q:"Kaynama noktasının maddenin miktarına bağlı olup olmadığını test eden bir deney tasarlayınız.",s:"Aynı ocakta 100 mL ve 200 mL saf suyu ısıtırım, termometreyle sıcaklığı ölçerim. İkisi de 100 °C'de kaynar ama 200 mL daha geç kaynar. Kaynama noktası miktara bağlı değildir.",p:[{t:"Farklı miktarlar",k:["100","200","miktar","farklı"]},{t:"Sabit tutulan değişken",k:["aynı ocak","aynı","sabit"]},{t:"Sonuç",k:["100 °C","değişmez","bağlı değil","aynı sıcaklık"]}]}
+{q:"Kaynama noktasının maddenin miktarına bağlı olup olmadığını test eden bir deney tasarlayınız.",s:"Aynı ocakta 100 mL ve 200 mL saf suyu ısıtırım, termometreyle sıcaklığı ölçerim. İkisi de 100 °C'de kaynar ama 200 mL daha geç kaynar. Kaynama noktası miktara bağlı değildir.",p:[{t:"Farklı miktarlar",k:["100","200","miktar","farklı"]},{t:"Sabit tutulan değişken",k:["aynı ocak","aynı","sabit"]},{t:"Sonuç",k:["100 °C","değişmez","bağlı değil","aynı sıcaklık"]}]},
+{q:"Erime noktası 80 °C, kaynama noktası 218 °C olan bir maddenin 25 °C, 100 °C ve 250 °C'deki hâlini yazınız.",s:"25 °C: katı (erime noktasının altında). 100 °C: sıvı (iki nokta arasında). 250 °C: gaz (kaynama noktasının üstünde).",p:[{t:"25 °C",k:["katı"]},{t:"100 °C",k:["sıvı"]},{t:"250 °C",k:["gaz"]}]},
+{q:"Demir çivi suda batarken demirden yapılan gemi neden yüzer? Yoğunluk kavramıyla açıklayınız.",s:"Geminin içinde çok hava vardır; toplam kütlesinin toplam hacmine oranı sudan küçüktür. Çivinin içi doludur, yoğunluğu sudan büyüktür.",p:[{t:"Hava",k:["hava"]},{t:"Ortalama yoğunluk",k:["yoğunluk"]},{t:"Karşılaştırma",k:["küçük","büyük"]}]}
 ]
 }
 });

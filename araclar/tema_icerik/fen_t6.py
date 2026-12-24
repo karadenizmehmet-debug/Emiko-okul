@@ -48,3 +48,25 @@ def s2():
 
 
 SAYFALAR = [s1, s2]
+
+
+# --- derinleştirme: çözümlü örnekler ve ek sayfalar ---
+def e1():
+    k1 = kart("Test yorumu", "sar", ul(["Yanan: anahtar, folyo, kalem ucu.", "Grafit <b>metal değil</b> ama iletken.", "Yanmazsa önce uçları birbirine değdir: <b>devre sağlam mı?</b>", "Paratoner: iletken, yıldırımı <b>toprağa</b> taşır."]), "hap")
+    k2 = kart("Pil deneyi", "mav", TBL(["Pil", "Ampul", "Parlaklık"], [["1", "1", "sönük"], ["2", "1", "parlak"], ["3", "1", "çok parlak"]]) + '<div class="kural">Yalnız <b>pil sayısı</b> değişti</div>')
+    k3 = kart("Değişkenleri bul", "pem", TBL(["Soru", "Bağımsız", "Bağımlı", "Kontrol"], [["Ampul sayısı etkiler mi?", "ampul sayısı", "parlaklık", "pil, tel"], ["Tel kalınlığı etkiler mi?", "kalınlık", "parlaklık", "boy, cins, pil, ampul"]]))
+    k5 = sert("DİKKAT", "<b>Hipotez</b> test edilebilen tahmindir. İki şeyi birden değiştirirsen nedeni bilemezsin.")
+    return ("DENEY OKUMA", "FB.6.6.1 · FB.6.6.2 · Çözümlü örnekler", "Metal → iletken<br>iletken → hep metal değil", "Fazla pil<br>ampulü bozar", [satir("k2", k1, k2), satir("k1", k3), satir("k1", k5)])
+
+
+def e2():
+    sek = '<svg viewBox="0 0 360 150" style="width:100%;max-height:46mm"><g stroke="#ffb066" stroke-linecap="round"><path d="M20 25H120" stroke-width="4"/><path d="M20 60H220" stroke-width="4"/><path d="M20 98H120" stroke-width="13"/><path d="M20 135H120" stroke-width="4"/></g><g font-size="16" fill="#f5f2e7"><text x="235" y="30">K kısa ince</text><text x="235" y="65">L uzun ince</text><text x="235" y="103">M kısa kalın</text><text x="235" y="140">N kısa ince</text></g></svg>'
+    k1 = kart("Aynı cins dört tel", "sar", sek, "hap")
+    k2 = kart("Karşılaştır", "mav", TBL(None, [["K - L", "L büyük (uzun)"], ["M - N", "N büyük (ince)"], ["K - N", "eşit"], ["En büyük", "<b>L</b>"]]) + '<div class="kural">Birim: <b>ohm (Ω)</b></div>')
+    k3 = kart("Reosta zinciri", "pem", ul(["Tel kısalır → direnç <b>azalır</b>", "Akım <b>artar</b> → ampul <b>parlaklaşır</b>", "Tel uzarsa hepsi <b>tersine</b> döner."]))
+    k4 = kart("Tuzağa düşme", "tur", tuzak([["L ile M karşılaştırılıp uzunluk incelenir.", "İki şey değişti; K ile L seçilmeli."], ["Reosta ışığı aniden söndürür.", "Yavaş yavaş kısar."]]))
+    k5 = sert("BÖYLE HATIRLA", "Uzun ve ince pipetle ayran içmek zordur: <b>uzun + ince = çok direnç</b>.")
+    return ("DİRENÇ SORULARI", "FB.6.6.3 · Çözümlü örnekler", "Tek fark<br>ara", "Yalıtkanın direnci<br>çok büyük", [satir("k2", k1, k2), satir("k2", k3, k4), satir("k1", k5)])
+
+
+SAYFALAR += [e1, e2]

@@ -415,3 +415,5 @@ html.fs-kilit,html.fs-kilit body{overflow:hidden}
 .arout:empty{display:none}
 .seg button[aria-pressed="true"] .ar-pron,.seg button[aria-pressed="true"] .ab{color:inherit!important}
 .arbina .oda,.arbina .kad{min-width:0;overflow-wrap:anywhere}.arbina .oda .ab{font-size:1.1em}
+/* Telefonda tablolar ekrana sığsın: sütunlar daralır, sözcükler satıra bölünür */
+@media (max-width:560px){.tbl table{min-width:0;font-size:.86rem;hyphens:auto}.tbl th,.tbl td{padding:8px 7px;overflow-wrap:break-word}.modes{box-sizing:border-box;margin-left:0;margin-right:0}}
