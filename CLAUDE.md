@@ -11,7 +11,10 @@
 - Ana sayfa: "Kaldığın yerden devam et" (`store.son`), Sınava hazırlık (`grup:"sinav"`, kısa yazı `kart`), Dersler.
 - Bölüm listesi (`.toc`): geniş ekranda solda; telefonda ve tam ekranda alt çubuğun ortasına dokununca açılır (`tocAc`).
 
-### Tasarım ilkeleri (v1.40)
+- **Görünümler (v1.41):** üst çubuktaki palet düğmesiyle 6 tasarım seçilir: `sade, yan, defter, harita, blok, bugun`. Seçim `emiko-gorunum` anahtarında, `<html data-g>` üzerinde. `css/style.css` = Sade ve ortak temel; `css/gorunum.css` = yalnız farklar; `js/gorunum.js` = seçim penceresi, yan menü, hat haritası ve Bugün ana sayfası. Ortak bileşene dokununca altı görünümü de açık ve koyu modda dene.
+- "Bugün" görünümündeki geri sayım ve günlük plan `dersler/dersler.js` → `SINAVLAR` listesini okur; yeni yazılı tarihi oraya eklenir. Plan günde bir kez ilerlemeden üretilir (`planYap`).
+
+### Tasarım ilkeleri (Sade görünüm, v1.40)
 - Vurgu rengi açık dersin rengidir (`--acc`); ekranda ikinci bir vurgu rengi kullanma. `.wb` (etkileşimli parça içi) kendi rengini korur, çünkü çizimlerde renklerin anlamı var.
 - Gradyan, büyük harfli etiket, kalın renkli kenar ve süs gölgesi yok. Bir ekranda tek dolu renkli düğme öne çıkar.
 - Aynı bilgiyi iki kez yazma: sekme adı ayrıca başlık olmaz, açıklama tek kısa satırdır. Dokunma alanı en az 44 px.

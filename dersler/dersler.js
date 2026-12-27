@@ -7,8 +7,14 @@
      doldur; dersin etkileşimli parçaları varsa parcalar:true yap.
    - Her güncellemede SURUM'u değiştir (tarayıcı önbelleğini temizler).
    ===================================================================== */
-const SURUM = "2026-12-27-v1.40";
-const VERSIYON = "v1.40";   // görünen sürüm: düzeltme +0.0.1, yeni tema/ders +0.1
+const SURUM = "2026-12-27-v1.41";
+const VERSIYON = "v1.41";   // görünen sürüm: düzeltme +0.0.1, yeni tema/ders +0.1
+
+/* Yaklaşan yazılılar: "Bugün" görünümündeki geri sayım ve günlük plan buradan okur (d, t: çalışılacak tema) */
+const SINAVLAR = [
+ {ad:"Matematik",tarih:"2027-01-04",d:"y2",t:"mat"},
+ {ad:"Fen Bilimleri",kisa:"Fen",tarih:"2027-01-07",d:"y2",t:"fen"}
+];
 
 const DERSLER = [
 {id:"y2",ad:"2. Yazılı Hazırlık",kisa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l5 5L9 20H4v-5z"/></svg>',grup:"sinav",kart:"Matematik 4 Ocak, Fen 7 Ocak",renk:"var(--know)",detAd:"Soru Dedektifi",acik:"Yazılı için gereken önemli bilgiler: düzenli konu anlatımı, örnekler ve etkileşimli parçalar. Matematik 4 Ocak, Fen Bilimleri 7 Ocak 2027.",

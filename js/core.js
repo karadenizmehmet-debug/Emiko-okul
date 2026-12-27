@@ -84,6 +84,7 @@ const sN=s=>(s.id==="det"&&curD()&&curD().detAd)||s.name;
 
 /* Üst çubuk: tek geri düğmesi bir üst basamağa döner (istasyon → istasyonlar → temalar → dersler) */
 function ustCiz(d,T){
+  yanCiz(d,T);
   $("#homeBtn").hidden=!d;$("#ust").classList.toggle("ic",!!d);
   const g=!d?"":T&&state.m==="ist"&&state.st?"İstasyonlara dön":T?"Temalara dön":"Derslere dön";
   $("#homeBtn").title=g;$("#homeBtn").setAttribute("aria-label",g);
@@ -96,7 +97,7 @@ function geri(){
   else{state.st=null;if(state.t)state.t=null;else state.d=null}
   render();window.scrollTo({top:0})}
 function render(){
-  stopAnims();fsKapat();
+  stopAnims();fsKapat();yanDers();
   const d=curD();
   store.d=state.d;save();
   if(!d){$("#dersUI").hidden=true;$("#app").dataset.tema="t1";ustCiz();renderHome();return}
@@ -118,6 +119,7 @@ function renderTemaListe(){
   view.innerHTML=`<ol class="rota">${d.temas.map(t=>{const [y,m]=temaYildiz(d,t),s=kalinan(d,t),n=sayfaSay(t);
     const no=/^([\d-]+)\. (?:Tema|Ünite)\s*(.*)$/.exec(t.no),ek=(no?no[2]:t.no).replace(/^\(([^)]*)\)/,"$1").replace(/^ *· */,"");
     return `<li class="${s||y?"basla":""}"><button class="durak" data-t="${t.id}"><span class="dno">${no?no[1]:""}</span><span class="dtx"><span class="n">${t.ad}</span><span class="o">${t.ozet||""}</span><span class="k">${[ek,s?`<b>Sayfa ${s+1} / ${n}</b>`:"",y?`<b>★ ${y} / ${m}</b>`:""].filter(Boolean).map(x=>`<span>${x}</span>`).join("")}</span></span>${t.ic}</button></li>`}).join("")}</ol>`;
+  yanDevam(d);
   $$(".durak",view).forEach(b=>b.onclick=()=>{state.t=b.dataset.t;state.m="konu";state.st=null;render();window.scrollTo({top:0})});
 }
 /* Simülasyonlar için tam ekran */
@@ -327,6 +329,7 @@ $("#homeBtn").onclick=geri;
 $("#anaBtn").onclick=()=>{state.d=null;state.t=null;state.st=null;render();window.scrollTo({top:0})};
 
 function renderHome(){
+  if(gorunum==="harita")return haritaCiz();if(gorunum==="bugun")return bugunCiz(); // js/gorunum.js
   const yildiz=d=>d.temas.reduce((a,t)=>a+temaYildiz(d,t)[0],0);
   const kart=d=>{const y=d.hazir?yildiz(d):0;
     return `<button class="dcard" data-d="${d.id}" style="--dc:${d.renk}" ${d.hazir?"":"disabled"}><span class="dic">${d.kisa}</span><span class="dtx"><span class="n">${d.ad}</span><span class="o">${!d.hazir?"Yakında":d.kart||`${d.temas.length} tema`}${y?`<b>★ ${y}</b>`:""}</span></span></button>`};
