@@ -8,7 +8,7 @@
 - `js/core.js` — motor: ders seçimi, konu sayfalama, 7 istasyon, PDF indirme, yükleyici. Yeni tema eklerken DOKUNMA.
 - Akış: Ders seç → **tema listesi (içindekiler, `renderTemaListe`)** → tema seçilince üstte “← Temalar” + tema adı çubuğu ve sekmeler. `state.t=null` tema listesini gösterir.
 - Her `.widget` başlığına motor otomatik **“⛶ Tam ekran”** düğmesi ekler (`fsDugmeleri`); `.widget.fs` sınıfı + Fullscreen API. Parçalarda ek iş gerekmez.
-- Konu ve istasyonun kendi **“⛶ Tam ekran”** düğmesi sekmelerin yanındadır (`tamAc`, kalıcı kutu `#tamKutu`). Tam ekranda `sigdir()` içeriği kaydırmasız sığdırır: `.sigk` kutu, `.sigi` içerik; sütun sayısı + görsel boyu (`--svgh`) + `zoom` dener. İçerik değişince kendiliğinden yeniden çalışır.
+- Konu ve istasyonun kendi **“⛶ Tam ekran”** düğmesi sekmelerin yanındadır (`tamAc`, kalıcı kutu `#tamKutu`). Tam ekranda `sigdir()` içeriği kaydırmasız sığdırır: `.sigk` kutu, `.sigi` içerik; sütun (`.sut`) + kök yazı boyu + görsel boyu (`--svgh`) dener; konu sayfası okunaklı sığmazsa kalan içerik sonraki ekrana (`.ekr`) geçer, dikey kaydırma yoktur. CSS `zoom`/`column-count` kullanma (iPad Safari bozuyor). İçerik değişince kendiliğinden yeniden çalışır.
 - `manifest.webmanifest` + `ikon/`: ana ekrana kurulunca uygulama tam ekran açılır; o zaman Fullscreen API çağrılmaz (`KURULU`), Chrome'un uzun çıkış uyarısı çıkmaz.
 - Sekmeler: Konu Anlatımı · Pekiştirme İstasyonu · **PDF Notları**. Temanın tüm indirme düğmeleri (ders notu, hap, örnek yazılı, yazılı PDF, Express) yalnızca PDF Notları sekmesinde çıkar; konu sayfalarında PDF çubuğu yok.
 - `dersler/dersler.js` — ders listesi + `SURUM`. Yeni tema eklemenin tek kayıt noktası.

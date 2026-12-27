@@ -118,16 +118,16 @@ let fsAcik=null;
    Ana ekrana kurulu uygulama zaten tam ekran açıldığı için API çağrılmaz. Zaten tam ekrandayken de ikinci kez çağrılmaz. */
 const KURULU=["fullscreen","standalone"].some(m=>window.matchMedia&&matchMedia(`(display-mode: ${m})`).matches)||navigator.standalone===true;
 function gercekTam(el){if(KURULU||document.fullscreenElement||!el.requestFullscreen)return;el.requestFullscreen({navigationUI:"hide"}).catch(()=>{})}
-function fsTemizle(w){w.classList.remove("fs");sigBirak(w);document.documentElement.classList.remove("fs-kilit");const b=w.querySelector(".fsBtn");if(b){b.textContent="⛶ Tam ekran";b.setAttribute("aria-label","Tam ekran")}if(tamAcik)sigdir(true)}
+function fsTemizle(w){w.classList.remove("fs");sigBirak($(".wb",w));document.documentElement.classList.remove("fs-kilit");const b=w.querySelector(".fsBtn");if(b){b.textContent="⛶ Tam ekran";b.setAttribute("aria-label","Tam ekran")}const h=sigHedef();if(h&&h[1]&&h[1]._sig)ekrGoster(h[1]._sig.n);else sigYazi(0)}
 function fsKapat(){if(!fsAcik)return;const w=fsAcik;fsAcik=null;fsTemizle(w);
   if(document.fullscreenElement===w&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}
 function fsAc(w){fsKapat();fsAcik=w;w.classList.add("fs");document.documentElement.classList.add("fs-kilit");const b=w.querySelector(".fsBtn");if(b){b.textContent="✕ Küçült";b.setAttribute("aria-label","Tam ekrandan çık")}
-  gercekTam(w);
+  gercekTam(w);sigBoy=innerWidth+"x"+innerHeight;
   sigdir(true)}
 document.addEventListener("fullscreenchange",()=>{const f=document.fullscreenElement;
   if(fsAcik&&f!==fsAcik&&f!==tamKutu){const w=fsAcik;fsAcik=null;fsTemizle(w)}
   if(!f&&tamAcik)tamKapat();
-  sigdir(true)});
+  sigYeniden()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(fsAcik)fsKapat();else tamKapat()}});
 
 /* Konu anlatımı ve istasyon için tam ekran: #tamKutu kalıcıdır, içindeki #view değişse de tam ekrandan çıkılmaz */
@@ -140,49 +140,154 @@ function tamGuncelle(){const T=curD()&&curD().temas.find(t=>t.id===state.t);tamB
   $(".tam-ad",tamKutu).textContent=T?`${curD().ad} · ${T.ad}`:"";
   $$(".tam-sek button",tamKutu).forEach(b=>b.setAttribute("aria-pressed",b.dataset.tm===state.m))}
 function tamAc(){tamAcik=true;tamKutu.classList.add("tam");document.documentElement.classList.add("tam-kilit");
-  gercekTam(tamKutu);
+  gercekTam(tamKutu);sigBoy=innerWidth+"x"+innerHeight;
   sigdir(true)}
-function tamKapat(){if(!tamAcik)return;tamAcik=false;fsKapat();tamKutu.classList.remove("tam");document.documentElement.classList.remove("tam-kilit");sigBirak(tamKutu);
+function tamKapat(){if(!tamAcik)return;tamAcik=false;fsKapat();tamKutu.classList.remove("tam");document.documentElement.classList.remove("tam-kilit");sigYazi(0);ekrNav(false);sigBirak($(".sigi",view));if(state.m==="konu"&&state.t)renderKonu();
   if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}
 tamBtn.onclick=tamAc;$(".tam-cik",tamKutu).onclick=tamKapat;
 $$(".tam-sek button",tamKutu).forEach(b=>b.onclick=()=>{state.m=b.dataset.tm;state.st=null;render()});
 
-/* Ekrana sığdırma: .sigk (sabit yükseklikli kutu) içindeki .sigi'ye sütun sayısı, görsel boyu ve
-   yakınlaştırma (zoom) denenir; kaydırma gerektirmeyen en okunaklı düzen seçilir. */
-const SIG_MIN=.5,SIG_MAX=1.5;
-let sigSon=null,sigAnahtar="";
+/* Ekrana sığdırma (kaydırma yok): .sigk kutusundaki .sigi içeriği bizim kurduğumuz sütunlara (.sut) dağıtılır,
+   yazı boyu kök font-size ile ayarlanır. Okunaklı boyda sığmayan konu sayfası birden çok ekrana (.ekr) bölünür.
+   CSS zoom ve column-count bilerek kullanılmaz: iPad Safari'de video düğmeleri kayıyor, sütun yüksekliği tutmuyor. */
+const SIG_ARA=12,SIG_AZ=.5;
+const sigYazi=f=>{if(f)document.documentElement.style.fontSize=(16*f).toFixed(2)+"px";else document.documentElement.style.removeProperty("font-size")};
+let ekrSon=false; // geri gidince önceki sayfanın son ekranından başla
 function sigHedef(){
   if(fsAcik)return [fsAcik,$(".wb",fsAcik)];
   if(tamAcik){const k=$(".sigk",view);if(k)return [k,$(".sigi",k)]}
   return null}
-function sigBirak(kok){[kok,...$$(".sigi,.wb",kok)].forEach(e=>{e.style.removeProperty("zoom");e.style.removeProperty("column-count");e.style.removeProperty("--svgh")});if(sigSon&&kok.contains(sigSon))sigSon=null}
 const sigTasma=k=>k.scrollHeight>k.clientHeight+1||k.scrollWidth>k.clientWidth+1;
-function sigUygula(i,a){i.style.columnCount=a.s>1?a.s:"auto";i.style.zoom=a.z;i.style.setProperty("--svgh",Math.round(a.h/a.z)+"px")}
+const sigDuzMu=i=>!i.querySelector(":scope>.ekr");
+function sigDuz(i){$$(":scope>.ekr",i).forEach(e=>{$$(":scope>.sigbas,:scope>.sutlar>.sut",e).forEach(c=>{while(c.firstChild)i.insertBefore(c.firstChild,e)});e.remove()});i._sig=null}
+function sigBirak(i){if(!i)return;sigDuz(i);i.classList.remove("olc");i.style.removeProperty("width");i.style.removeProperty("--svgh")}
+const sigTut=e=>e.matches("h2,h3,h4,.eyebrow"); // başlık, ardından gelen içerikten ayrılmaz
+/* Uzun durağan bloğu ortadan ikiye böler (tablo satırları, liste maddeleri, kutu paragrafları) */
+function sigBol(e){
+  if(e.matches(".widget,.vidkutu,svg,p,h2,h3")||e.querySelector("[data-w],video"))return null;
+  const t=e.matches("table")?e:e.matches(".tbl")?$("table",e):null,y=e.cloneNode(false);
+  y.removeAttribute("id");
+  if(t){const r=[...t.rows],b=r[0]&&r[0].querySelector("th")&&!r[0].querySelector("td")?1:0;if(r.length-b<2)return null;
+    const yt=t.cloneNode(false),tb=document.createElement("tbody");yt.appendChild(tb);if(b)tb.appendChild(r[0].cloneNode(true));
+    r.slice(b+Math.ceil((r.length-b)/2)).forEach(x=>tb.appendChild(x));
+    if(t===e){e.after(yt);return yt}y.appendChild(yt);e.after(y);return y}
+  const c=[...e.children];if(c.length<2||[...e.childNodes].some(n=>n.nodeType===3&&n.data.trim()))return null;
+  const o=Math.ceil(c.length/2);if(e.matches("ol"))y.start=(e.start||1)+o;
+  c.slice(o).forEach(x=>y.appendChild(x));e.after(y);return y}
+/* Blokları verilen yazı/görsel boyu ve sütun genişliğinde ölçer */
+function sigOlc(i,kids,W,s,f,svgh,esnek){
+  sigYazi(f);i.style.setProperty("--svgh",svgh+"px");i.style.width=(W-(s-1)*SIG_ARA*1.6)/s+"px";
+  const g=i.clientWidth;let genis=false;
+  const o=kids.map(e=>{const r=[e.offsetTop,e.offsetTop+e.offsetHeight];if(e.scrollWidth>e.clientWidth+1&&e.clientWidth&&!e.matches("p,h2,h3"))genis=true;if(e.offsetWidth>g+1)genis=true;return r});
+  return genis&&!esnek?null:o}
+/* Sütunlara sırayla doldurur; blok tek başına sığmıyorsa null */
+function sigPaket(kids,o,H,zorla){
+  const sut=[];let b=0;
+  for(let n=0;n<kids.length;){
+    let m=n;while(m<kids.length-1&&sigTut(kids[m]))m++;         // [n..m] birlikte kalır
+    const h=o[m][1]-o[b][0];
+    if(kids[m]._tam){if(n>b)sut.push([b,n]);sut.push([n,m+1]);n=b=m+1;continue}
+    if(h<=H){n=m+1;continue}
+    if(n===b){if(!zorla)return null;n=m+1;if(n<kids.length){sut.push([b,n]);b=n}continue}
+    sut.push([b,n]);b=n}
+  if(b<kids.length)sut.push([b,kids.length]);
+  return sut}
+/* Sütunları ekranlara böler; _tam işaretli uzun parça tek başına, tam genişlikte bir ekran alır */
+function sigEkran(sut,s,kids){const E=[];let y=[];const bit=()=>{if(y.length)E.push(y);y=[]};
+  sut.forEach(c=>{if(kids.slice(c[0],c[1]).some(e=>e._tam)){bit();E.push([c]);return}y.push(c);if(y.length===s)bit()});bit();return E}
+function sigKur(i,bas,kids,sut,s,f){
+  const ekr=[];
+  for(const E of sigEkran(sut,s,kids)){
+    const e=document.createElement("div");e.className="ekr";
+    const L=document.createElement("div");L.className="sutlar";
+    E.forEach(([a,b])=>{const c=document.createElement("div");c.className="sut";kids.slice(a,b).forEach(x=>c.appendChild(x));L.appendChild(c)});
+    e.appendChild(L);i.appendChild(e);ekr.push(e)}
+  i.classList.remove("olc");i.style.removeProperty("width");
+  let ust=null;if(bas.length){ust=document.createElement("div");ust.className="sigbas";bas.forEach(x=>ust.appendChild(x));ekr[0].prepend(ust)}
+  i._sig={ekr,ust,f:ekr.map(()=>f),n:0}}
+function ekrGoster(n){
+  const h=sigHedef();if(!h||!h[1]||!h[1]._sig)return;const [k,i]=h,S=i._sig;
+  S.n=Math.max(0,Math.min(n,S.ekr.length-1));
+  S.ekr.forEach((e,j)=>{e.hidden=j!==S.n;if(e.hidden)$$("video",e).forEach(v=>v.pause())});
+  if(S.ust&&S.ust.parentElement!==S.ekr[S.n])S.ekr[S.n].prepend(S.ust); // soru no ve ilerleme çubuğu açık ekranda durur
+  sigYazi(S.f[S.n]);
+  if(!fsAcik){ekrPager(S);const N=$(".ekrnav",view);if(N){$("span",N).textContent=`${S.n+1} / ${S.ekr.length}`;const [g,d]=$$("button",N);g.disabled=S.n===0;d.disabled=S.n===S.ekr.length-1}}
+  sigKis(k,i);k.scrollTop=0}
+/* İstasyonda soru tek ekrana sığmazsa altta ekranlar arası geçiş çubuğu */
+function ekrNav(ac){let N=$(".ekrnav",view);const P=$(".panel",view);if(!ac||!P){if(N)N.remove();return}if(N)return;
+  N=document.createElement("div");N.className="ekrnav";N.innerHTML='<button type="button" class="btn ghost">← Geri</button><span></span><button type="button" class="btn">Devam →</button>';
+  const [g,d]=$$("button",N);g.onclick=()=>ekrGit(-1);d.onclick=()=>ekrGit(1);P.appendChild(N)}
+/* Etkileşim sırasında içerik uzarsa: blokları oynatmadan yazıyı ve görseli biraz küçült */
+function sigKis(k,i){const S=i._sig,H=k.clientHeight,az=k.clientWidth<620?.68:SIG_AZ;let f=S.f[S.n],g=parseFloat(i.style.getPropertyValue("--svgh"))||H;
+  for(let n=0;n<40&&sigTasma(k);n++){
+    if(g>H*.24&&n%2===0){g*=.9;i.style.setProperty("--svgh",Math.round(g)+"px")}
+    else if(f>az){f-=.03;sigYazi(f)}else if(g>60){g*=.85;i.style.setProperty("--svgh",Math.round(g)+"px")}else break}
+  S.f[S.n]=f;
+  // Telefonda dev parça okunaklı sığmıyorsa içerik kesilmesin: yalnız o ekran kayar
+  k.style.overflowY=sigTasma(k)?"auto":""}
+function ekrPager(S){const p=$("#pPrev"),n=$("#pNext"),m=$("#pSay");if(!p||!m)return;
+  const c=S?S.ekr.length:1,j=S?S.n:0;
+  p.disabled=p.dataset.uc==="1"&&j===0;n.disabled=n.dataset.uc==="1"&&j===c-1;
+  m.textContent=m.dataset.t+(c>1?` · ${j+1}/${c}`:"")}
+/* Tam ekrandaki sonraki/önceki ekran varsa oraya geçer */
+function ekrGit(y){const h=tamAcik&&!fsAcik&&sigHedef(),S=h&&h[1]&&h[1]._sig;if(!S||!S.ekr[S.n+y])return false;ekrGoster(S.n+y);return true}
 function sigdir(tam){
   const h=sigHedef();if(!h||!h[1])return;const [k,i]=h;
-  const qn=$(".qno",i),anahtar=qn?qn.textContent:"";
-  if(sigSon!==i||anahtar!==sigAnahtar)tam=true;
-  if(!tam&&!sigTasma(k))return;
-  sigSon=i;sigAnahtar=anahtar;
-  const W0=k.clientWidth,H=k.clientHeight;if(!W0||!H)return;
-  const sutun=W0>=1000?[1,2,3]:W0>=700?[1,2]:[1];
-  const gorsel=$("svg,video",i)?[.8,.62,.48,.36,.26]:[.6];
-  let en=null;
-  for(const s of sutun)for(const g of gorsel){
-    const a={s,h:g*H,z:SIG_MIN};sigUygula(i,a);if(sigTasma(k))continue;
-    let lo=SIG_MIN,hi=SIG_MAX;
-    for(let n=0;n<6;n++){const m=(lo+hi)/2;a.z=m;sigUygula(i,a);if(sigTasma(k))hi=m;else lo=m}
-    a.z=lo;a.p=Math.min(lo,1.2)+g*.45-(s===3?.06:0);
-    if(!en||a.p>en.p)en=a}
-  // Küçük ekranda okunmaz boya inmek yerine normal boyda kaydırılır
-  const alt=W0<700?.8:SIG_MIN;
-  if(!en||en.z<alt)en={s:1,h:.6*H,z:W0<700?1:.8};
-  sigUygula(i,en);k.scrollTop=0}
+  if(!tam&&!sigDuzMu(i)&&!sigTasma(k))return;
+  if(!k.clientWidth||!k.clientHeight)return;
+  const sayfali=!fsAcik&&k.matches(".sec"),parca=!!fsAcik;
+  // Konu sayfasında ya da parçada kullanıcı etkileşimi sürerken bloklar taşınmaz, yalnız küçültülür
+  if(!tam&&!sigDuzMu(i)&&(sayfali||parca)){sigKis(k,i);return}
+  const odak=i.contains(document.activeElement)?document.activeElement:null;
+  sigDuz(i);i.classList.add("olc");
+  const st=getComputedStyle(k),si=getComputedStyle(i);
+  const W=Math.floor(k.clientWidth-parseFloat(st.paddingLeft)-parseFloat(st.paddingRight)-parseFloat(si.paddingLeft)-parseFloat(si.paddingRight));
+  let kids=[...i.children];kids.forEach(e=>{e._tam=e._bolunmez=0});const bas=sayfali||parca?[]:kids.filter(e=>e.matches(".qno,.prog"));kids=kids.filter(e=>!bas.includes(e));
+  kids=kids.filter(e=>!e.matches(".partnote")&&getComputedStyle(e).display!=="none"); // alt çubuk sayfa bilgisini zaten gösterir
+  if(!kids.length){i.classList.remove("olc");return}
+  const ust=()=>{let y=0;if(fsAcik)y+=$(".wh",fsAcik).offsetHeight;if(bas.length)y+=bas.reduce((t,e)=>t+e.offsetHeight+SIG_ARA,0);return y};
+  if(!sayfali&&!parca)ekrNav(false);
+  const yuk=()=>k.clientHeight-parseFloat(st.paddingTop)-parseFloat(st.paddingBottom)-parseFloat(si.paddingTop)-parseFloat(si.paddingBottom)-4;let Hk=yuk();
+  const yer=()=>Hk-ust();
+  const tek=i.matches(".tekst")||kids.length===1;
+  const SU=tek||W<620?[1]:W<960?[1,2]:[1,2,3],gor=$("svg,video",i)?[.62,.48,.36,.27]:[.6];
+  const enAz=sayfali?.86:parca||tek?.6:.8,ad=[];
+  for(let f=1.4;f>=enAz-.001;f-=.09)for(const g of gor)ad.push([f,g,f+g*.5]);
+  ad.sort((a,b)=>b[2]-a[2]);
+  let sec=null;
+  const dene=(f,g,s,cok,zorla)=>{const o=sigOlc(i,kids,W,s,f,Math.round(g*Hk),zorla);if(!o)return null;const H=yer(),c=sigPaket(kids,o,H,zorla);
+    if(!c||(!cok&&c.length>s))return null;return {o,H,c,s,f,g}};
+  for(const [f,g] of ad){for(const s of SU){sec=dene(f,g,s,false);if(sec)break}if(sec)break}
+  const bolumlu=!sec&&!parca&&(sayfali||kids.length>2&&!$(".bank,.sortz,.mcols",i)&&(!$("textarea",i)||$(".sample",i))); // havuz ile boşluklar aynı ekranda kalmalı
+  if(bolumlu){
+    if(!sayfali){ekrNav(true);Hk=yuk()}
+    // Tek ekrana okunaklı sığmıyor: uzun bloklar bölünür, kalanı sonraki ekrana geçer
+    const s=W<620?1:2,g=gor[0]>.6?.42:.6;
+    for(let n=0;n<60;n++){const o=sigOlc(i,kids,W,s,1,Math.round(g*Hk),true);const H=yer(),x=kids.findIndex((e,j)=>o[j][1]-o[j][0]>H*.8&&!e._bolunmez);if(x<0)break;
+      const y=sayfali?sigBol(kids[x]):null;if(y)kids.splice(x+1,0,y);else{kids[x]._bolunmez=1;if(s>1&&o[x][1]-o[x][0]>H)kids[x]._tam=1}}
+    for(const f of [1.2,1.1,1,.93,.86]){const d=dene(f,g,s,true);if(d&&(!sec||sigEkran(d.c,s,kids).length<sigEkran(sec.c,s,kids).length))sec=d}
+    if(!sec)sec=dene(.9,.36,s,true,true)}
+  if(!sec){const s=SU[SU.length>1?1:0];for(const g of [.27,.2]){sec=dene(enAz,g,s,true,true);if(sec&&sec.c.length<=s)break}
+    if(!sec){const o=(sigYazi(enAz),kids.map(e=>[e.offsetTop,e.offsetTop+e.offsetHeight]));sec={o,H:yer(),c:[[0,kids.length]],s:1,f:enAz,g:.27}}
+    if(!bolumlu&&sec.c.length>sec.s){sec.c=sec.c.slice(0,sec.s);sec.c[sec.s-1][1]=kids.length}}
+  // Sütun yüksekliklerini dengele (ekran sayısı artmadan)
+  sigOlc(i,kids,W,sec.s,sec.f,Math.round(sec.g*Hk));
+  if(sec.s>1){let lo=0,hi=sec.H;const n=sigEkran(sec.c,sec.s,kids).length;for(let t=0;t<7;t++){const m=(lo+hi)/2,c=sigPaket(kids,sec.o,m);if(c&&sigEkran(c,sec.s,kids).length<=n){hi=m;sec.c=c}else lo=m}}
+  sigKur(i,bas,kids,sec.c,sec.s,sec.f);
+  // İstasyonda cevap verilince açıklamanın olduğu ekran açılır
+  const fb=!sayfali&&!parca?$(".fb,.sample",i):null,fe=fb?i._sig.ekr.findIndex(e=>e.contains(fb)):-1;
+  ekrGoster(ekrSon&&sayfali?99:Math.max(0,fe));if(sayfali)ekrSon=false;
+  if(odak&&document.activeElement!==odak)odak.focus({preventScroll:true})}
 let sigSira=0;const sigIste=()=>{if(!fsAcik&&!tamAcik||sigSira)return;sigSira=requestAnimationFrame(()=>{sigSira=0;sigdir(false)})};
 new MutationObserver(sigIste).observe(view,{childList:true,subtree:true,characterData:true});
-// Ekran klavyesi açılınca yazı küçülmesin diye metin yazarken yeniden boyutlandırma yapılmaz
-window.addEventListener("resize",()=>{const a=document.activeElement;if(a&&a.matches("textarea,input:not([type=range])"))return;requestAnimationFrame(()=>sigdir(true))});
-if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener("loadingdone",()=>sigdir(true));
+let sigBoy="";
+function sigYeniden(){const f=document.fullscreenElement;if(!fsAcik&&!tamAcik||f&&f.tagName==="VIDEO")return;
+  const b=innerWidth+"x"+innerHeight;if(b===sigBoy)return;
+  // Ekran klavyesi açılınca yazı küçülmesin
+  const a=document.activeElement;if(a&&a.matches("textarea,input:not([type=range])")&&sigBoy.split("x")[0]===String(innerWidth))return;
+  sigBoy=b;if(fsAcik)sigdir(true);else if(state.m==="konu")renderKonu();else sigdir(true)}
+window.addEventListener("resize",()=>requestAnimationFrame(sigYeniden));
+if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener("loadingdone",sigIste);
 function fsDugmeleri(kok){$$(".widget",kok).forEach(w=>{const h=w.querySelector(".wh");if(!h||h.querySelector(".fsBtn"))return;
   const b=document.createElement("button");b.type="button";b.className="fsBtn";b.textContent="⛶ Tam ekran";b.setAttribute("aria-label","Tam ekran");
   b.onclick=()=>fsAcik===w?fsKapat():fsAc(w);h.appendChild(b)})}
@@ -253,16 +358,16 @@ function renderKonu(){
   <div class="pagecol">
    <section class="sec sigk"><div class="sigi">${p.html}${p.parts>1?`<p class="partnote">${p.nav}: sayfa ${p.part+1} / ${p.parts}</p>`:""}</div></section>
    ${last?`<div class="sec sirasende" style="align-items:flex-start"><div class="eyebrow">Sıra sende</div><h2>Öğrendiklerini pekiştir</h2><p>${sN(STATIONS[0])}, Test, Eşleştirme ve diğer istasyonlarda kendini dene.</p><button class="btn" id="goIst">Pekiştirme istasyonuna git</button></div>`:""}
-   <div class="pager"><button class="btn ghost" id="pPrev" ${i===0?"disabled":""}>← Önceki</button>
-    <div class="pmid"><span>Sayfa ${i+1} / ${P.length}</span><div class="prog"><i style="width:${(i+1)/P.length*100}%"></i></div></div>
-    <button class="btn" id="pNext" ${last?"disabled":""}>Sonraki →</button></div>
+   <div class="pager"><button class="btn ghost" id="pPrev" data-uc="${i===0?1:0}" ${i===0?"disabled":""}>← Önceki</button>
+    <div class="pmid"><span id="pSay" data-t="Sayfa ${i+1} / ${P.length}">Sayfa ${i+1} / ${P.length}</span><div class="prog"><i style="width:${(i+1)/P.length*100}%"></i></div></div>
+    <button class="btn" id="pNext" data-uc="${last?1:0}" ${last?"disabled":""}>Sonraki →</button></div>
   </div></div>`;
   const go=n=>{store.k[pageKey()]=n;save();renderKonu();view.scrollIntoView({behavior:"auto",block:"start"})};
-  $("#pPrev").onclick=()=>i>0&&go(i-1);$("#pNext").onclick=()=>!last&&go(i+1);
+  $("#pPrev").onclick=()=>{if(ekrGit(-1)||i===0)return;ekrSon=tamAcik;go(i-1)};$("#pNext").onclick=()=>{if(!ekrGit(1)&&!last)go(i+1)};
   $$(".tocb").forEach(b=>b.onclick=()=>go(firstOf(+b.dataset.s)));
   const gi=$("#goIst");if(gi)gi.onclick=()=>{state.m="ist";render();window.scrollTo({top:0})};
   $$("[data-w]",view).forEach(el=>W[el.dataset.w]&&W[el.dataset.w](el));
-  fsDugmeleri(view);
+  fsDugmeleri(view);if(tamAcik)sigdir(true);
   const on=$(".tocb.on");if(on&&on.parentElement.scrollWidth>on.parentElement.clientWidth)on.parentElement.scrollLeft=on.offsetLeft-16;
 }
 document.addEventListener("keydown",e=>{

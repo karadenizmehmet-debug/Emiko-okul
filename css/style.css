@@ -482,21 +482,42 @@ html.tam-kilit,html.tam-kilit body{overflow:hidden}
 .tam .sec.sigk{padding:12px 18px}
 .tam .pager{position:static;flex:none;padding:6px 10px;box-shadow:none}
 .tam .sigi{display:block;flex:none;width:100%;margin:auto}
-/* Sütunlu düzen: hem sayfa hem etkileşimli parça */
-.tam .sigi,.widget.fs .wb{column-gap:22px}
+/* Sütunlar ve ekranlar js/core.js → sigKur ile kurulur; .olc yalnız ölçüm sırasında açıktır */
+.tam{font-size:15px}
+.tam .pager,.tam .pager .pmid{font-size:14px}
+.tam .ph h2{font-size:20px}
+.tam-sek button,.tam-cik{font-size:14px}
+.tam .sigk{overflow:hidden}
+.tam .sigi,.widget.fs .wb{font-size:1rem}
+.tam .sigi.olc,.widget.fs .wb.olc{display:flex;flex-direction:column;align-items:stretch;gap:12px;position:relative;margin:0;max-width:none}
+.tam .olc>*,.widget.fs .olc>*,.sut>*{flex:none;min-width:0}
+.widget.fs .wb.olc{box-sizing:content-box}
 .widget.fs .wb{display:block}
-.tam .sigi>*,.widget.fs .wb>*{margin-bottom:12px;break-inside:avoid}
-.tam .sigi>:last-child,.widget.fs .wb>:last-child{margin-bottom:0}
-.tam .sigi>h2,.tam .sigi>h3,.tam .sigi>.eyebrow{break-after:avoid}
-.tam .sigi.tekst>.ist-head,.tam .sigi.tekst>.stations,.tam .sigi.tekst>.score-strip,.tam .sigi>.qno,.tam .sigi>.prog,.tam .sigi>.summary{column-span:all}
+.ekr[hidden]{display:none!important}
+.sigbas{display:flex;flex-direction:column;gap:12px;margin-bottom:12px}
+.sutlar{display:flex;gap:19.2px;align-items:flex-start}
+.sut{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px}
+.tam .partnote{display:none}
+.tam .widget.fs{margin:0}
 .tam .sec p,.tam .sec li,.tam .q{max-width:none}
 .tam table{min-width:0}
-.tam .sigi svg,.tam .sigi video,.widget.fs .wb svg{max-height:var(--svgh,60vh)}
-.widget.fs{overflow:auto}
-.widget.fs .wh{flex:none}
-.widget.fs .wb>.svgbox:first-child{break-after:column}
-@media (max-width:699px){.tam-sek{display:none}}
+.tam .tbl,.widget.fs .tbl{overflow:hidden}
+.tam .tbl td,.tam .tbl th{overflow-wrap:break-word}
+.tam .sigi svg,.widget.fs .wb svg{max-height:var(--svgh,60vh)}
+.tam .vidkutu{margin:0}
+/* Video kutusu tam 16:9: kenarda boşluk kalmaz, düğmeler görüntünün üstüne oturur */
+.tam .vidkutu video{width:min(100%,calc(var(--svgh,60vh)*16/9));height:auto;max-height:none;margin:0 auto}
+.widget.fs{overflow:hidden}
+.widget.fs .wh{flex:none;font-size:13px}
+.widget.fs .fsBtn{font-size:13px}
 .tam .ist-head p{display:none}
 .tam .ist-head,.tam .score-strip{margin-bottom:10px}
 @media (min-width:900px) and (orientation:landscape){.tam .stations{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
-.tam .sigi>.widget.fs{margin:0}
+@media (max-width:699px){.tam-sek{display:none}
+.tam .stations{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tam .scard{padding:10px}.tam .scard p{display:none}.tam .sec.sigk{padding:10px 12px}.tam .panel{padding:8px 10px}}
+.ekrnav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none;font-family:var(--mono);font-size:14px;color:var(--muted)}
+.ekrnav .btn{padding:8px 14px}
+@media (max-width:699px){.tam .score-strip,.tam .ist-head{display:none}.tam .scard{gap:4px}.tam .scard.feat{gap:6px;padding:10px}.tam .scard.feat .ic,.tam .scard .ic{width:36px;height:36px}}
+@media (max-width:699px){.tam .q:has(+.bank){display:none}.tam .fills{gap:6px}.tam .fs{line-height:1.9}.tam .chip{padding:4px 10px}}
+.tam .pmid span{white-space:nowrap}
+@media (max-width:699px){.tam .panel{gap:4px}.tam .fills .blank{min-width:80px}.tam .bank{padding:8px;gap:6px}}
