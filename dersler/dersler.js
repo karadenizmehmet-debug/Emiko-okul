@@ -7,13 +7,13 @@
      doldur; dersin etkileşimli parçaları varsa parcalar:true yap.
    - Her güncellemede SURUM'u değiştir (tarayıcı önbelleğini temizler).
    ===================================================================== */
-const SURUM = "2026-12-27-v1.39";
-const VERSIYON = "v1.39";   // görünen sürüm: düzeltme +0.0.1, yeni tema/ders +0.1
+const SURUM = "2026-12-27-v1.40";
+const VERSIYON = "v1.40";   // görünen sürüm: düzeltme +0.0.1, yeni tema/ders +0.1
 
 const DERSLER = [
-{id:"y2",ad:"2. Yazılı Hazırlık",kisa:"📝",renk:"var(--know)",detAd:"Soru Dedektifi",acik:"Yazılı için gereken önemli bilgiler: düzenli konu anlatımı, örnekler ve etkileşimli parçalar. Matematik 4 Ocak, Fen Bilimleri 7 Ocak 2027.",
+{id:"y2",ad:"2. Yazılı Hazırlık",kisa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l5 5L9 20H4v-5z"/></svg>',grup:"sinav",kart:"Matematik 4 Ocak, Fen 7 Ocak",renk:"var(--know)",detAd:"Soru Dedektifi",acik:"Yazılı için gereken önemli bilgiler: düzenli konu anlatımı, örnekler ve etkileşimli parçalar. Matematik 4 Ocak, Fen Bilimleri 7 Ocak 2027.",
  parcalar:true, temalar:["mat","fen"]},
-{id:"deneme",ad:"Deneme Sınavı",kisa:"⚡",renk:"var(--d-den)",detAd:"Deneme Dedektifi",acik:"Deneme sınavı kazanımları: Fen, Türkçe, Matematik, Sosyal, İngilizce, Din. Hap konu anlatımı, mini deneme ve istasyonlar; her derste Express PDF.",
+{id:"deneme",ad:"Deneme Sınavı",kisa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>',grup:"sinav",kart:"Altı dersten hap konu ve mini deneme",renk:"var(--d-den)",detAd:"Deneme Dedektifi",acik:"Deneme sınavı kazanımları: Fen, Türkçe, Matematik, Sosyal, İngilizce, Din. Hap konu anlatımı, mini deneme ve istasyonlar; her derste Express PDF.",
  parcalar:false, temalar:["fen","tr","mat","sos","ing","din"]},
 {id:"fen",ad:"Fen Bilimleri",kisa:"Fen",renk:"var(--amber)",acik:"Güneş sistemi, tutulmalar, kuvvet ve hareket, canlılarda üreme, sinir ve iç salgı sistemi, ışığın yansıması ve renkler, maddenin ayırt edici özellikleri, elektriğin iletimi ve direnç, sürdürülebilir yaşam.",
  parcalar:true, temalar:["t1","t2","t3","t4","t5","t6","t7"],

@@ -65,15 +65,15 @@ function getBest(t,st){t=state.d+":"+t;return store.sc&&store.sc[t]&&store.sc[t]
 
 /* İstasyon tipleri (tüm dersler ortak) */
 const STATIONS=[
-{id:"det",name:"Bilim Dedektifi",desc:"Vaka dosyasını aç, ipuçlarını topla, doğru sonuca ulaş. Gerçek olaylardan ve günlük hayattan vakalar.",ic:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 21 21"/></svg>'},
-{id:"dy",name:"Doğru mu, Yanlış mı?",desc:"Hızlı karar ver, her sorudan sonra açıklamayı oku.",ic:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l4 4 6-8"/><path d="M15 15l5 5M20 15l-5 5"/></svg>'},
-{id:"test",name:"Test",desc:"Senaryolu, dört seçenekli Maarif tarzı sorular.",ic:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>'},
+{id:"det",name:"Bilim Dedektifi",desc:"İpuçlarını topla, vakayı çöz.",ic:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 21 21"/></svg>'},
+{id:"dy",name:"Doğru mu, Yanlış mı?",desc:"Hızlı karar ver, açıklamayı oku.",ic:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l4 4 6-8"/><path d="M15 15l5 5M20 15l-5 5"/></svg>'},
+{id:"test",name:"Test",desc:"Dört seçenekli, senaryolu sorular.",ic:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>'},
 {id:"match",name:"Eşleştirme",desc:"Kavramı tanımıyla buluştur.",ic:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="5" cy="7" r="2.5"/><circle cx="19" cy="17" r="2.5"/><path d="M7.5 7c6 0 3 10 9 10"/></svg>'},
-{id:"fill",name:"Boşluk Doldurma",desc:"Kelime havuzundan doğru kavramı seç, cümleyi tamamla.",ic:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 17h5M16 17h5"/><rect x="9" y="12" width="6" height="6" rx="1"/></svg>'},
-{id:"sira",name:"Sıralama",desc:"Adımları ve nesneleri doğru sıraya koy.",ic:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h10M4 12h13M4 18h16"/></svg>'},
-{id:"klasik",name:"Klasik Sorular",desc:"Kendi cümlelerinle yaz, örnek cevap ve kontrol listesiyle değerlendir.",ic:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 4l5 5L9 20H4v-5z"/></svg>'},
- {id:"visual",name:"Görsel Eşleştirme",desc:"Kelimeyi oku, üç görsel arasından doğru olanı seç.",ic:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="2"/><path d="m21 15-5-5L5 21"/></svg>'},
-{id:"yazili",name:"Yazılıya Hazırlık",desc:"30 özgün soru. Her soruda cevabı istediğinde aç, açıklamasını oku ve sonraki soruya geç.",ic:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg>'}
+{id:"fill",name:"Boşluk Doldurma",desc:"Havuzdan kelime seç, cümleyi tamamla.",ic:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 17h5M16 17h5"/><rect x="9" y="12" width="6" height="6" rx="1"/></svg>'},
+{id:"sira",name:"Sıralama",desc:"Adımları doğru sıraya koy.",ic:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h10M4 12h13M4 18h16"/></svg>'},
+{id:"klasik",name:"Klasik Sorular",desc:"Kendin yaz, örnek cevapla karşılaştır.",ic:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 4l5 5L9 20H4v-5z"/></svg>'},
+ {id:"visual",name:"Görsel Eşleştirme",desc:"Kelimeyi oku, doğru görseli seç.",ic:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="2"/><path d="m21 15-5-5L5 21"/></svg>'},
+{id:"yazili",name:"Yazılıya Hazırlık",desc:"Cevabı düşün, sonra açıp karşılaştır.",ic:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg>'}
 ];
 
 /* ====================== GÖRÜNÜM ====================== */
@@ -82,35 +82,43 @@ const curD=()=>DERSLER.find(d=>d.id===state.d);
 const stationsFor=(d,t)=>STATIONS.filter(s=>(s.id!=="visual"||!!(d&&d.q&&d.q[t]&&d.q[t].visual))&&(s.id!=="yazili"||!!(d&&d.q&&d.q[t]&&d.q[t].yazili)));
 const sN=s=>(s.id==="det"&&curD()&&curD().detAd)||s.name;
 
+/* Üst çubuk: tek geri düğmesi bir üst basamağa döner (istasyon → istasyonlar → temalar → dersler) */
+function ustCiz(d,T){
+  $("#homeBtn").hidden=!d;$("#ust").classList.toggle("ic",!!d);
+  const g=!d?"":T&&state.m==="ist"&&state.st?"İstasyonlara dön":T?"Temalara dön":"Derslere dön";
+  $("#homeBtn").title=g;$("#homeBtn").setAttribute("aria-label",g);
+  $("#crumb").textContent=T?d.ad:"";
+  $("#yer").hidden=!d;$("#yer").textContent=T?T.ad:d?d.ad:"";
+  if(d)$("#app").style.setProperty("--acc",d.renk);else $("#app").style.removeProperty("--acc");
+}
+function geri(){
+  if(state.t&&state.m==="ist"&&state.st)state.st=null;
+  else{state.st=null;if(state.t)state.t=null;else state.d=null}
+  render();window.scrollTo({top:0})}
 function render(){
   stopAnims();fsKapat();
   const d=curD();
   store.d=state.d;save();
-  $("#homeBtn").hidden=!d;
-  if(!d){$("#dersUI").hidden=true;$("#crumb").textContent="6. Sınıf · Konu Anlatımı ve Pekiştirme İstasyonu";$("#app").dataset.tema="t1";renderHome();return}
+  if(!d){$("#dersUI").hidden=true;$("#app").dataset.tema="t1";ustCiz();renderHome();return}
   if(state.t&&!d.temas.some(t=>t.id===state.t))state.t=null;
   store.t=state.t;save();
-  if(!state.t){$("#dersUI").hidden=true;$("#crumb").textContent=`6. Sınıf ${d.ad}`;$("#app").dataset.tema="t1";renderTemaListe();return}
+  if(!state.t){$("#dersUI").hidden=true;$("#app").dataset.tema="t1";ustCiz(d);renderTemaListe();return}
   const T=d.temas.find(t=>t.id===state.t);
-  $("#dersUI").hidden=false;$("#app").dataset.tema=state.t;
-  $("#crumb").textContent=`${d.ad} · ${T.no.split(" · ")[0]}`;
-  $("#temas").innerHTML=`<button class="btn ghost" id="temaGeri" type="button">← Temalar</button><div class="tbar-ad">${T.ic}<span><span class="k">${T.no}</span><span class="n">${T.ad}</span></span></div>`;
-  $("#temaGeri").onclick=()=>{state.t=null;state.st=null;render();window.scrollTo({top:0})};
+  $("#dersUI").hidden=false;$("#app").dataset.tema=state.t;ustCiz(d,T);
   $$(".modes button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===state.m));
   store.m=state.m;save();tamGuncelle();
   if(state.m==="konu")renderKonu();else if(state.m==="pdf")renderPdfs();else if(state.st)renderStation(state.st);else renderStations();
 }
-/* Tema seçimi: dersin içindekiler sayfası */
+/* Tema seçimi: temalar bir rota çizgisindeki duraklar gibi sıralanır */
 function temaYildiz(d,t){let y=0;stationsFor(d,t.id).forEach(s=>{const b=store.sc&&store.sc[d.id+":"+t.id]&&store.sc[d.id+":"+t.id][s.id];if(b)y+=starsFor(b.s/b.n)});return [y,stationsFor(d,t.id).length*3]}
+const sayfaSay=T=>T.konu.reduce((a,s)=>a+s.html.split("<!--PAGE-->").length,0);
+const kalinan=(d,t)=>(store.k&&store.k[d.id+":"+t.id])||0;
 function renderTemaListe(){
   const d=curD();
-  view.innerHTML=`<div class="home-head"><h2>${d.ad} · İçindekiler</h2><p>Bir tema seç. Sonra o temanın konu anlatımı, pekiştirme istasyonu ve PDF notları açılır.</p></div>
-  <ol class="tliste">${d.temas.map((t,i)=>{const [y,m]=temaYildiz(d,t);const sayfa=(store.k&&store.k[d.id+":"+t.id])||0;
-    return `<li><button class="tl-kart" data-t="${t.id}"><span class="tl-no">${i+1}</span>${t.ic}<span class="tl-ic"><span class="k">${t.no}</span><span class="n">${t.ad}</span><span class="o">${t.ozet||""}</span><span class="tl-alt"><span class="pill">${m?`★ ${y} / ${m}`:"—"}</span>${sayfa?`<span class="pill accp">Kaldığın yer: ${sayfa+1}. sayfa</span>`:""}</span></span><span class="tl-ok" aria-hidden="true">→</span></button>
-    <div class="tl-hizli"><button data-t="${t.id}" data-m="konu">Konu</button><button data-t="${t.id}" data-m="ist">İstasyon</button><button data-t="${t.id}" data-m="pdf">PDF</button></div></li>`}).join("")}</ol>`;
-  const ac=(t,m)=>{state.t=t;state.m=m;state.st=null;render();window.scrollTo({top:0})};
-  $$(".tl-kart",view).forEach(b=>b.onclick=()=>ac(b.dataset.t,"konu"));
-  $$(".tl-hizli button",view).forEach(b=>b.onclick=()=>ac(b.dataset.t,b.dataset.m));
+  view.innerHTML=`<ol class="rota">${d.temas.map(t=>{const [y,m]=temaYildiz(d,t),s=kalinan(d,t),n=sayfaSay(t);
+    const no=/^([\d-]+)\. (?:Tema|Ünite)\s*(.*)$/.exec(t.no),ek=(no?no[2]:t.no).replace(/^\(([^)]*)\)/,"$1").replace(/^ *· */,"");
+    return `<li class="${s||y?"basla":""}"><button class="durak" data-t="${t.id}"><span class="dno">${no?no[1]:""}</span><span class="dtx"><span class="n">${t.ad}</span><span class="o">${t.ozet||""}</span><span class="k">${[ek,s?`<b>Sayfa ${s+1} / ${n}</b>`:"",y?`<b>★ ${y} / ${m}</b>`:""].filter(Boolean).map(x=>`<span>${x}</span>`).join("")}</span></span>${t.ic}</button></li>`}).join("")}</ol>`;
+  $$(".durak",view).forEach(b=>b.onclick=()=>{state.t=b.dataset.t;state.m="konu";state.st=null;render();window.scrollTo({top:0})});
 }
 /* Simülasyonlar için tam ekran */
 let fsAcik=null;
@@ -118,24 +126,24 @@ let fsAcik=null;
    Ana ekrana kurulu uygulama zaten tam ekran açıldığı için API çağrılmaz. Zaten tam ekrandayken de ikinci kez çağrılmaz. */
 const KURULU=["fullscreen","standalone"].some(m=>window.matchMedia&&matchMedia(`(display-mode: ${m})`).matches)||navigator.standalone===true;
 function gercekTam(el){if(KURULU||document.fullscreenElement||!el.requestFullscreen)return;el.requestFullscreen({navigationUI:"hide"}).catch(()=>{})}
-function fsTemizle(w){w.classList.remove("fs");sigBirak($(".wb",w));document.documentElement.classList.remove("fs-kilit");const b=w.querySelector(".fsBtn");if(b){b.textContent="⛶ Tam ekran";b.setAttribute("aria-label","Tam ekran")}const h=sigHedef();if(h&&h[1]&&h[1]._sig)ekrGoster(h[1]._sig.n);else sigYazi(0)}
+function fsTemizle(w){w.classList.remove("fs");sigBirak($(".wb",w));document.documentElement.classList.remove("fs-kilit");const b=w.querySelector(".fsBtn");if(b){b.textContent="Tam ekran";b.setAttribute("aria-label","Tam ekran")}const h=sigHedef();if(h&&h[1]&&h[1]._sig)ekrGoster(h[1]._sig.n);else sigYazi(0)}
 function fsKapat(){if(!fsAcik)return;const w=fsAcik;fsAcik=null;fsTemizle(w);
   if(document.fullscreenElement===w&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}
-function fsAc(w){fsKapat();fsAcik=w;w.classList.add("fs");document.documentElement.classList.add("fs-kilit");const b=w.querySelector(".fsBtn");if(b){b.textContent="✕ Küçült";b.setAttribute("aria-label","Tam ekrandan çık")}
+function fsAc(w){fsKapat();fsAcik=w;w.classList.add("fs");document.documentElement.classList.add("fs-kilit");const b=w.querySelector(".fsBtn");if(b){b.textContent="Küçült";b.setAttribute("aria-label","Tam ekrandan çık")}
   gercekTam(w);sigBoy=innerWidth+"x"+innerHeight;
   sigdir(true)}
 document.addEventListener("fullscreenchange",()=>{const f=document.fullscreenElement;
   if(fsAcik&&f!==fsAcik&&f!==tamKutu){const w=fsAcik;fsAcik=null;fsTemizle(w)}
   if(!f&&tamAcik)tamKapat();
   sigYeniden()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(fsAcik)fsKapat();else tamKapat()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($(".toc.acik"))tocAc(false);else if(fsAcik)fsKapat();else tamKapat()}});
 
 /* Konu anlatımı ve istasyon için tam ekran: #tamKutu kalıcıdır, içindeki #view değişse de tam ekrandan çıkılmaz */
 let tamAcik=false;
 const tamKutu=document.createElement("div");tamKutu.id="tamKutu";
-tamKutu.innerHTML=`<div class="tam-ust"><span class="tam-ad"></span><span class="tam-sek"><button type="button" data-tm="konu">Konu</button><button type="button" data-tm="ist">İstasyon</button></span><button type="button" class="tam-cik" aria-label="Tam ekrandan çık">✕ Küçült</button></div>`;
+tamKutu.innerHTML=`<div class="tam-ust"><span class="tam-ad"></span><span class="tam-sek"><button type="button" data-tm="konu">Konu</button><button type="button" data-tm="ist">İstasyon</button></span><button type="button" class="tam-cik" aria-label="Tam ekrandan çık">Küçült</button></div>`;
 view.before(tamKutu);tamKutu.appendChild(view);
-const tamBtn=document.createElement("button");tamBtn.type="button";tamBtn.className="btn ghost tamBtn";tamBtn.textContent="⛶ Tam ekran";$(".modes").after(tamBtn);
+const tamBtn=document.createElement("button");tamBtn.type="button";tamBtn.className="tbtn tamBtn";tamBtn.title="Tam ekran";tamBtn.setAttribute("aria-label","Tam ekran");tamBtn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Tam ekran</span>';$(".modes").after(tamBtn);
 function tamGuncelle(){const T=curD()&&curD().temas.find(t=>t.id===state.t);tamBtn.hidden=!T||state.m==="pdf";
   $(".tam-ad",tamKutu).textContent=T?`${curD().ad} · ${T.ad}`:"";
   $$(".tam-sek button",tamKutu).forEach(b=>b.setAttribute("aria-pressed",b.dataset.tm===state.m))}
@@ -236,7 +244,7 @@ function gorKoy(k,S){
   if(sigTasma(k))$$(".gor",S.ekr[S.n]).forEach(e=>e.remove())}
 /* İstasyonda soru tek ekrana sığmazsa altta ekranlar arası geçiş çubuğu */
 function ekrNav(ac){let N=$(".ekrnav",view);const P=$(".panel",view);if(!ac||!P){if(N)N.remove();return}if(N)return;
-  N=document.createElement("div");N.className="ekrnav";N.innerHTML='<button type="button" class="btn ghost">← Geri</button><span></span><button type="button" class="btn">Devam →</button>';
+  N=document.createElement("div");N.className="ekrnav";N.innerHTML='<button type="button" class="btn ghost">Geri</button><span></span><button type="button" class="btn">Devam</button>';
   const [g,d]=$$("button",N);g.onclick=()=>ekrGit(-1);d.onclick=()=>ekrGit(1);P.appendChild(N)}
 /* Etkileşim sırasında içerik uzarsa: blokları oynatmadan yazıyı ve görseli biraz küçült */
 function sigKis(k,i){const S=i._sig,H=k.clientHeight,az=k.clientWidth<620?.68:SIG_AZ;let f=S.f[S.n],g=parseFloat(i.style.getPropertyValue("--svgh"))||H;
@@ -312,37 +320,37 @@ function sigYeniden(){const f=document.fullscreenElement;if(!fsAcik&&!tamAcik||f
 window.addEventListener("resize",()=>requestAnimationFrame(sigYeniden));
 if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener("loadingdone",sigIste);
 function fsDugmeleri(kok){$$(".widget",kok).forEach(w=>{const h=w.querySelector(".wh");if(!h||h.querySelector(".fsBtn"))return;
-  const b=document.createElement("button");b.type="button";b.className="fsBtn";b.textContent="⛶ Tam ekran";b.setAttribute("aria-label","Tam ekran");
+  const b=document.createElement("button");b.type="button";b.className="fsBtn";b.textContent="Tam ekran";b.setAttribute("aria-label","Tam ekran");
   b.onclick=()=>fsAcik===w?fsKapat():fsAc(w);h.appendChild(b)})}
 $$(".modes button").forEach(b=>b.onclick=()=>{state.m=b.dataset.m;state.st=null;render()});
-$("#homeBtn").onclick=()=>{state.d=null;state.t=null;state.st=null;render();window.scrollTo({top:0})};
+$("#homeBtn").onclick=geri;
+$("#anaBtn").onclick=()=>{state.d=null;state.t=null;state.st=null;render();window.scrollTo({top:0})};
 
 function renderHome(){
-  view.innerHTML=`<div class="home-head"><h2>Bugün hangi dersi çalışıyoruz?</h2><p>Bir ders seç, ardından temayı seçip konu anlatımına ya da pekiştirme istasyonuna geç.</p></div>
-  <div class="dersler">${DERSLER.map(d=>{
-    let st="Yakında";
-    if(d.hazir){const n=d.temas.length;let y=0;d.temas.forEach(t=>stationsFor(d,t.id).forEach(s=>{const b=store.sc&&store.sc[d.id+":"+t.id]&&store.sc[d.id+":"+t.id][s.id];if(b)y+=starsFor(b.s/b.n)}));const max=d.temas.reduce((a,t)=>a+stationsFor(d,t.id).length,0)*3;st=`${n} tema hazır · ${y} / ${max} yıldız`}
-    return `<button class="dcard ${d.hazir?"live":""}" data-d="${d.id}" style="--dc:${d.renk}" ${d.hazir?"":"disabled"}><span class="dic">${d.kisa}</span><h3>${d.ad}</h3><p>${d.acik}</p><span class="st">${st}</span></button>`}).join("")}</div>`;
-  $$(".dcard.live").forEach(b=>b.onclick=()=>{state.d=b.dataset.d;state.t=null;state.st=null;render();window.scrollTo({top:0})});
+  const yildiz=d=>d.temas.reduce((a,t)=>a+temaYildiz(d,t)[0],0);
+  const kart=d=>{const y=d.hazir?yildiz(d):0;
+    return `<button class="dcard" data-d="${d.id}" style="--dc:${d.renk}" ${d.hazir?"":"disabled"}><span class="dic">${d.kisa}</span><span class="dtx"><span class="n">${d.ad}</span><span class="o">${!d.hazir?"Yakında":d.kart||`${d.temas.length} tema`}${y?`<b>★ ${y}</b>`:""}</span></span></button>`};
+  // En son açılan konuya tek dokunuşla dönüş
+  const o=store.son,sd=o&&DERSLER.find(d=>d.id===o.d&&d.hazir),st=sd&&sd.temas.find(t=>t.id===o.t),sn=st&&sayfaSay(st),sk=st&&Math.min(kalinan(sd,st)+1,sn);
+  view.innerHTML=`${st?`<button class="devam" id="devam" style="--dc:${sd.renk}"><span class="dtx"><span class="o">Kaldığın yerden devam et</span><span class="n">${st.ad}</span><span class="o">${sd.ad}, sayfa ${sk} / ${sn}</span></span><span class="git"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><span class="prog"><i style="width:${sk/sn*100}%"></i></span></button>`:""}
+  <h2 class="gbas">Sınava hazırlık</h2><div class="dersler sinav">${DERSLER.filter(d=>d.grup).map(kart).join("")}</div>
+  <h2 class="gbas">Dersler</h2><div class="dersler">${DERSLER.filter(d=>!d.grup).map(kart).join("")}</div>`;
+  const ac=(d,t)=>{state.d=d;state.t=t;state.m="konu";state.st=null;render();window.scrollTo({top:0})};
+  $$(".dcard",view).forEach(b=>b.onclick=()=>ac(b.dataset.d,null));
+  if(st)$("#devam").onclick=()=>ac(sd.id,st.id);
 }
 
 /* Kara tahta PDF indirme (downloads yeteneği) */
 const dlP=(window.claude&&window.claude.use)?window.claude.use("downloads").catch(()=>null):Promise.resolve(null);
-function pdfBar(T){return `<div class="pdfbar"><svg width="44" height="54" viewBox="0 0 44 54" aria-hidden="true"><rect x="2" y="2" width="40" height="50" rx="3" fill="#1d3a2c" stroke="#8b5a2f" stroke-width="4"/><path d="M10 16h24M10 24h18M10 32h22M10 40h14" stroke="#f5f2e7" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><circle cx="33" cy="40" r="3" fill="#f7d95e"/></svg>
-  <div class="pt"><b>Ders notu · kara tahta</b><span>Bu temanın özeti, ${T.pdfSayfa} sayfa A4 PDF. Yazdırıp sınıfa asabilir ya da deftere yapıştırabilirsin.</span><span class="pmsg" id="pdfMsg"></span></div>
-  <button class="btn" id="pdfBtn">Ders notunu indir</button></div>`}
-function ornekBar(O){return `<div class="pdfbar ornek"><svg width="44" height="54" viewBox="0 0 44 54" aria-hidden="true"><rect x="2" y="2" width="40" height="50" rx="4" fill="#fff" stroke="var(--know)" stroke-width="3"/><circle cx="11" cy="15" r="3.5" fill="var(--know)"/><path d="M18 15h16M18 27h16M18 39h12" stroke="#5a6a86" stroke-width="2.4" stroke-linecap="round"/><circle cx="11" cy="27" r="3.5" fill="var(--know)"/><circle cx="11" cy="39" r="3.5" fill="var(--know)"/></svg>
-  <div class="pt"><b>Örnek yazılı soruları</b><span>Farklı okulların 1. yazılılarından derlenen ${O.soru} soru, tekrarlar çıkarıldı. Sonunda cevap anahtarı var. ${O.sayfa} sayfa A4 PDF.</span><span class="pmsg" id="obMsg"></span></div>
-  <button class="btn" id="obBtn">PDF'i indir</button></div>`}
-function yaziliBar(Y){return `<div class="pdfbar ornek"><svg width="44" height="54" viewBox="0 0 44 54" aria-hidden="true"><rect x="2" y="2" width="40" height="50" rx="4" fill="#fff" stroke="var(--d-ing,#2f6fd6)" stroke-width="3"/><path d="M10 14h24M10 22h18M10 30h24M10 38h14" stroke="#5a6a86" stroke-width="2.4" stroke-linecap="round"/><path d="M27 41l4 4 7-8" fill="none" stroke="#1f8a5a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <div class="pt"><b>Yazılıya hazırlık soruları</b><span>Yazılıya Hazırlık istasyonundaki ${Y.soru} soru, görselli ve cevap yerli. Sonunda cevap anahtarı var. ${Y.sayfa} sayfa A4 PDF.</span><span class="pmsg" id="ypMsg"></span></div>
-  <button class="btn" id="ypBtn">PDF'i indir</button></div>`}
-function hapBar(H){return `<div class="pdfbar hap"><svg width="44" height="54" viewBox="0 0 44 54" aria-hidden="true"><rect x="2" y="2" width="40" height="50" rx="4" fill="#fff6d6" stroke="#b8860b" stroke-width="3"/><path d="M10 14h24M10 22h16" stroke="#8a6200" stroke-width="3" stroke-linecap="round"/><path d="M10 31l4 4 7-8M10 43l4 4 7-8" fill="none" stroke="#1f8a5a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -4)"/><path d="M26 31h9M26 43h9" stroke="#5a6a86" stroke-width="2.4" stroke-linecap="round" transform="translate(0 -4)"/></svg>
-  <div class="pt"><b>Hap notlar ve ipuçları</b><span>Bu dersin bütün temalarının hap notları, ipuçları ve dikkat edilecek tuzakları. Yeni tema eklendikçe güncellenir. A4 PDF.</span><span class="pmsg" id="hapMsg"></span></div>
-  <button class="btn" id="hapBtn">Hap notu indir</button></div>`}
-function expressBar(E){return `<div class="pdfbar express"><svg width="44" height="54" viewBox="0 0 44 54" aria-hidden="true"><rect x="2" y="2" width="40" height="50" rx="6" fill="#e4572e"/><path d="M25 8 11 30h9l-3 16 15-22h-9z" fill="#fff" stroke="#1f2a3a" stroke-width="1.6" stroke-linejoin="round"/></svg>
-  <div class="pt"><b>⚡ ${E.baslik||"Express"}</b><span>${E.acik}</span>${E.kaz?`<span class="kaz">${E.kaz.map(k=>`<i>${k}</i>`).join("")}</span>`:""}<span class="pmsg" id="exMsg"></span></div>
-  <button class="btn" id="exBtn">Express notu indir</button></div>`}
+const PIK={not:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 8.5h8M7 12h5M8 21l2-4M16 21l-2-4"/>',hap:'<path d="M9 6h11M9 12h11M9 18h11M3.5 6l1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/>',soru:'<path d="M6 3h8l4 4v14H6z"/><path d="M10 11a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6 1M12 17v.01"/>',ex:'<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>'};
+function pdfSatir(ik,ad,acik,bid,mid,ek){return `<div class="pdfbar"><span class="ik"><svg viewBox="0 0 24 24" aria-hidden="true">${PIK[ik]}</svg></span>
+  <div class="pt"><b>${ad}</b><span>${acik}</span>${ek||""}<span class="pmsg" id="${mid}" role="status"></span></div>
+  <button class="btn" id="${bid}" aria-label="${ad}, PDF indir">İndir</button></div>`}
+const pdfBar=T=>pdfSatir("not","Ders notu",`Temanın kara tahta özeti, ${T.pdfSayfa} sayfa`,"pdfBtn","pdfMsg");
+const ornekBar=O=>pdfSatir("soru","Örnek yazılı soruları",`Farklı okullardan ${O.soru} soru ve cevap anahtarı, ${O.sayfa} sayfa`,"obBtn","obMsg");
+const yaziliBar=Y=>pdfSatir("soru","Yazılıya hazırlık soruları",`${Y.soru} soru ve cevap anahtarı, ${Y.sayfa} sayfa`,"ypBtn","ypMsg");
+const hapBar=()=>pdfSatir("hap","Hap notlar","Dersin bütün temalarından kısa notlar, ipuçları ve tuzaklar","hapBtn","hapMsg");
+const expressBar=E=>pdfSatir("ex",E.baslik||"Express",E.acik,"exBtn","exMsg",E.kaz?`<details class="kaz"><summary>Kazanımlar</summary><ul>${E.kaz.map(k=>`<li>${k}</li>`).join("")}</ul></details>`:"");
 function exOf(){const d=curD();if(!d)return null;const T=d.temas&&d.temas.find(t=>t.id===state.t);return (T&&T.express)||d.express||null}
 function wireExpress(){const E=exOf();if(E)wireDl(E.pdf+"?v="+SURUM,E.ad,"exBtn","exMsg")}
 function wirePdf(T){wireDl(T.pdf,T.pdfAd,"pdfBtn","pdfMsg");if(T.ornek)wireDl(T.ornek.pdf,T.ornek.ad,"obBtn","obMsg");if(T.yaziliPdf)wireDl(T.yaziliPdf.pdf+"?v="+SURUM,T.yaziliPdf.ad,"ypBtn","ypMsg");const H=curD().hap;if(H)wireDl(H.pdf+"?v="+SURUM,H.ad,"hapBtn","hapMsg");wireExpress()}
@@ -358,8 +366,7 @@ function pdfSay(T){const d=curD();return (T&&T.pdf?1:0)+(d&&d.hap?1:0)+(T&&T.orn
 function renderPdfs(){
   stopAnims();
   const T=curD().temas.find(t=>t.id===state.t),n=pdfSay(T);
-  view.innerHTML=`<div class="ist-head"><h2>PDF Notları</h2><p>${T.ad} · bu temanın indirilebilir notları. Yazdırıp çalışabilir, telefona kaydedebilirsin.</p></div>
-  ${n?`${T.pdf?pdfBar(T):""}${curD().hap?hapBar(curD().hap):""}${T.ornek?ornekBar(T.ornek):""}${T.yaziliPdf?yaziliBar(T.yaziliPdf):""}${exOf()?expressBar(exOf()):""}`:`<p class="partnote" style="padding:16px 0">Bu tema için henüz PDF notu yok.</p>`}`;
+  view.innerHTML=`${n?`<div class="pdfler">${T.pdf?pdfBar(T):""}${curD().hap?hapBar(curD().hap):""}${T.ornek?ornekBar(T.ornek):""}${T.yaziliPdf?yaziliBar(T.yaziliPdf):""}${exOf()?expressBar(exOf()):""}</div>`:`<p class="partnote" style="padding:16px 0">Bu tema için henüz PDF notu yok.</p>`}`;
   wirePdf(T);
 }
 /* Konu anlatımı sayfa sayfa: her bölüm bir sayfa, uzun bölümler <!--PAGE--> ile bölünür */
@@ -369,29 +376,35 @@ function konuPages(){
     parts.forEach((h,k)=>out.push({sec:si,nav:s.nav,part:k,parts:parts.length,html:(k>0?`<div class="eyebrow">${s.nav} · ${k+1}. sayfa</div>`:"")+h}))});
   return out;
 }
+/* Bölüm listesi: geniş ekranda solda durur, telefonda ve tam ekranda alt çubuğun ortasına dokununca açılır */
+function tocAc(a){const t=$(".toc"),b=$("#pIc");if(!t||!b)return;t.classList.toggle("acik",a);
+  if(a){const y=$(".pager").getBoundingClientRect().top;t.style.bottom=innerHeight-y+8+"px";t.style.maxHeight=Math.min(520,y-16)+"px"}else{t.style.bottom="";t.style.maxHeight=""}
+  b.setAttribute("aria-expanded",a);if(a){const o=$(".tocb.on",t);if(o)o.scrollIntoView({block:"nearest"})}}
+document.addEventListener("click",e=>{if(!e.target.closest(".toc"))tocAc(false)});
 function pageKey(){return state.d+":"+state.t}
 function renderKonu(){
   stopAnims();
   const P=konuPages(),secs=curD().konu[state.t];
+  store.son={d:state.d,t:state.t};save();
   store.k=store.k||{};let i=Math.min(Math.max(store.k[pageKey()]||0,0),P.length-1);
   const p=P[i],last=i===P.length-1;
   const firstOf=si=>P.findIndex(x=>x.sec===si);
   const T=curD().temas.find(t=>t.id===state.t);
-  view.innerHTML=`<div class="konu"><nav class="toc" aria-label="İçindekiler"><span class="lbl">İçindekiler</span>${secs.map((s,si)=>`<button class="tocb ${si===p.sec?"on":""} ${si<p.sec?"seen":""}" data-s="${si}"><span class="tn">${si<p.sec?"✓":si+1}</span><span>${s.nav}</span></button>`).join("")}</nav>
+  view.innerHTML=`<div class="konu"><nav class="toc" aria-label="İçindekiler">${secs.map((s,si)=>`<button class="tocb ${si===p.sec?"on":""} ${si<p.sec?"seen":""}" data-s="${si}"><span class="tn">${si<p.sec?"✓":si+1}</span><span>${s.nav}</span></button>`).join("")}</nav>
   <div class="pagecol">
-   <section class="sec sigk"><div class="sigi">${p.html}${p.parts>1?`<p class="partnote">${p.nav}: sayfa ${p.part+1} / ${p.parts}</p>`:""}</div></section>
-   ${last?`<div class="sec sirasende" style="align-items:flex-start"><div class="eyebrow">Sıra sende</div><h2>Öğrendiklerini pekiştir</h2><p>${sN(STATIONS[0])}, Test, Eşleştirme ve diğer istasyonlarda kendini dene.</p><button class="btn" id="goIst">Pekiştirme istasyonuna git</button></div>`:""}
-   <div class="pager"><button class="btn ghost" id="pPrev" data-uc="${i===0?1:0}" ${i===0?"disabled":""}>← Önceki</button>
-    <div class="pmid"><span id="pSay" data-t="Sayfa ${i+1} / ${P.length}">Sayfa ${i+1} / ${P.length}</span><div class="prog"><i style="width:${(i+1)/P.length*100}%"></i></div></div>
-    <button class="btn" id="pNext" data-uc="${last?1:0}" ${last?"disabled":""}>Sonraki →</button></div>
+   <section class="sec sigk"><div class="sigi">${p.html}</div></section>
+   ${last?`<div class="sirasende"><p><b>Konu bitti.</b> Şimdi istasyonlarda kendini dene.</p><button class="btn" id="goIst">İstasyonlara geç</button></div>`:""}
+   <div class="pager"><button class="btn ghost" id="pPrev" data-uc="${i===0?1:0}" ${i===0?"disabled":""}>Önceki</button>
+    <button class="pmid" id="pIc" type="button" aria-expanded="false" title="İçindekiler"><span class="pad">${p.nav}</span><span id="pSay" data-t="${i+1} / ${P.length}">${i+1} / ${P.length}</span><span class="prog"><i style="width:${(i+1)/P.length*100}%"></i></span></button>
+    <button class="btn" id="pNext" data-uc="${last?1:0}" ${last?"disabled":""}>Sonraki</button></div>
   </div></div>`;
   const go=n=>{store.k[pageKey()]=n;save();renderKonu();view.scrollIntoView({behavior:"auto",block:"start"})};
   $("#pPrev").onclick=()=>{if(ekrGit(-1)||i===0)return;ekrSon=tamAcik;go(i-1)};$("#pNext").onclick=()=>{if(!ekrGit(1)&&!last)go(i+1)};
   $$(".tocb").forEach(b=>b.onclick=()=>go(firstOf(+b.dataset.s)));
+  $("#pIc").onclick=e=>{e.stopPropagation();tocAc(!$(".toc").classList.contains("acik"))};
   const gi=$("#goIst");if(gi)gi.onclick=()=>{state.m="ist";render();window.scrollTo({top:0})};
   $$("[data-w]",view).forEach(el=>W[el.dataset.w]&&W[el.dataset.w](el));
   fsDugmeleri(view);if(tamAcik)sigdir(true);
-  const on=$(".tocb.on");if(on&&on.parentElement.scrollWidth>on.parentElement.clientWidth)on.parentElement.scrollLeft=on.offsetLeft-16;
 }
 document.addEventListener("keydown",e=>{
   if(state.m!=="konu"||!state.d||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
@@ -402,17 +415,15 @@ document.addEventListener("keydown",e=>{
 function stationCount(id){const d=curD().q[state.t];if(id==="yazili")return d.yazili.length;if(id==="visual")return d.visual.length;if(id==="match")return d.match.reduce((a,s)=>a+s.p.length,0);if(id==="fill")return d.fill.items.length;if(id==="sira")return d.sira.length;return d[id].length}
 function renderStations(){
   const stations=stationsFor(curD(),state.t);const total=stations.reduce((a,s)=>{const b=getBest(state.t,s.id);return a+(b?starsFor(b.s/b.n):0)},0);
-  view.innerHTML=`<div class="sigk"><div class="sigi tekst"><div class="ist-head"><h2>Pekiştirme İstasyonu</h2><p>${curD().temas.find(t=>t.id===state.t).ozet} üzerine ${stations.length} farklı istasyon. Her istasyonda en iyi sonucun yıldız olarak kaydedilir.</p></div>
-  <div class="score-strip"><span class="pill accp">Toplam yıldız: ${total} / ${stations.length*3}</span></div>
-  <div class="stations">${stations.map((s,i)=>{const b=getBest(state.t,s.id);const n=stationCount(s.id);
-    const meta=`<div class="meta"><span>${n} ${s.id==="match"?"eşleşme":s.id==="sira"?"görev":s.id==="det"?"vaka":s.id==="visual"?"görsel soru":s.id==="yazili"?"soru":"soru"}</span><span class="stars">${starStr(b?starsFor(b.s/b.n):0)}</span></div>`;
-    return i===0?`<button class="scard feat" data-s="${s.id}"><span class="ic">${s.ic}</span><span class="tx"><h3>${sN(s)}</h3><p>${s.desc}</p>${meta}</span></button>`
-    :`<button class="scard" data-s="${s.id}"><span class="ic">${s.ic}</span><h3>${sN(s)}</h3><p>${s.desc}</p>${meta}</button>`}).join("")}</div></div></div>`;
+  const birim={match:"eşleşme",sira:"görev",det:"vaka"};
+  view.innerHTML=`<div class="sigk"><div class="sigi tekst"><p class="score-strip"><span>${stations.length} istasyon</span><b>★ ${total} / ${stations.length*3}</b></p>
+  <div class="stations">${stations.map(s=>{const b=getBest(state.t,s.id),y=b?starsFor(b.s/b.n):0;
+    return `<button class="scard" data-s="${s.id}"><span class="ic">${s.ic}</span><span class="dtx"><span class="n">${sN(s)}</span><span class="o">${s.desc}</span></span><span class="meta"><span class="stars" aria-label="${y} yıldız">${starStr(y)}</span><span>${stationCount(s.id)} ${birim[s.id]||"soru"}</span></span></button>`}).join("")}</div></div></div>`;
   $$(".scard").forEach(c=>c.onclick=()=>{state.st=c.dataset.s;render();window.scrollTo({top:0})});
 }
 function renderStation(id){
   const s=STATIONS.find(x=>x.id===id);
-  view.innerHTML=`<div class="panel"><div class="ph"><h2>${sN(s)}</h2><button class="btn ghost" id="back">← İstasyonlar</button></div><div class="sigk"><div class="sigi" id="sbody"></div></div></div>`;
+  view.innerHTML=`<div class="panel"><div class="ph"><h2>${sN(s)}</h2><button class="btn ghost" id="back">İstasyonlar</button></div><div class="sigk"><div class="sigi" id="sbody"></div></div></div>`;
   $("#back").onclick=()=>{state.st=null;render()};
   const el=$("#sbody"),d=curD().q[state.t];
   if(id==="dy")quiz(el,d.dy.map(x=>({...x,o:["Doğru","Yanlış"]})),"dy");

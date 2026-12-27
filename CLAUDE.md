@@ -4,11 +4,19 @@
 
 ## Yapı
 - `index.html` — kabuk. Dokunmaya gerek yok.
-- `css/style.css` — tüm tasarım (kareli defter zemini, açık/koyu tema).
+- `css/style.css` — tüm tasarım (açık/koyu tema). Tasarım ilkeleri aşağıda.
 - `js/core.js` — motor: ders seçimi, konu sayfalama, 7 istasyon, PDF indirme, yükleyici. Yeni tema eklerken DOKUNMA.
-- Akış: Ders seç → **tema listesi (içindekiler, `renderTemaListe`)** → tema seçilince üstte “← Temalar” + tema adı çubuğu ve sekmeler. `state.t=null` tema listesini gösterir.
-- Her `.widget` başlığına motor otomatik **“⛶ Tam ekran”** düğmesi ekler (`fsDugmeleri`); `.widget.fs` sınıfı + Fullscreen API. Parçalarda ek iş gerekmez.
-- Konu ve istasyonun kendi **“⛶ Tam ekran”** düğmesi sekmelerin yanındadır (`tamAc`, kalıcı kutu `#tamKutu`). Tam ekranda `sigdir()` içeriği kaydırmasız sığdırır: `.sigk` kutu, `.sigi` içerik; sütun (`.sut`) + kök yazı boyu + görsel boyu (`--svgh`) dener; konu sayfası okunaklı sığmazsa kalan içerik sonraki ekrana (`.ekr`) geçer, dikey kaydırma yoktur. CSS `zoom`/`column-count` kullanma (iPad Safari bozuyor). İçerik değişince kendiliğinden yeniden çalışır.
+- Akış: Ders seç → **tema listesi (rota çizgisi, `renderTemaListe`)** → tema → Konu / İstasyon / PDF sekmeleri. `state.t=null` tema listesini gösterir.
+- Üst çubuk (`ustCiz`): tek geri düğmesi (`geri`) bir üst basamağa döner; uygulama adına dokununca ana sayfa açılır. Sürüm, paylaş ve gece/gündüz her ekranda üst çubuktadır.
+- Ana sayfa: "Kaldığın yerden devam et" (`store.son`), Sınava hazırlık (`grup:"sinav"`, kısa yazı `kart`), Dersler.
+- Bölüm listesi (`.toc`): geniş ekranda solda; telefonda ve tam ekranda alt çubuğun ortasına dokununca açılır (`tocAc`).
+
+### Tasarım ilkeleri (v1.40)
+- Vurgu rengi açık dersin rengidir (`--acc`); ekranda ikinci bir vurgu rengi kullanma. `.wb` (etkileşimli parça içi) kendi rengini korur, çünkü çizimlerde renklerin anlamı var.
+- Gradyan, büyük harfli etiket, kalın renkli kenar ve süs gölgesi yok. Bir ekranda tek dolu renkli düğme öne çıkar.
+- Aynı bilgiyi iki kez yazma: sekme adı ayrıca başlık olmaz, açıklama tek kısa satırdır. Dokunma alanı en az 44 px.
+- Her `.widget` başlığına motor otomatik **“Tam ekran”** düğmesi ekler (`fsDugmeleri`); `.widget.fs` sınıfı + Fullscreen API. Parçalarda ek iş gerekmez.
+- Konu ve istasyonun kendi **“Tam ekran”** düğmesi sekmelerin yanındadır (`tamAc`, kalıcı kutu `#tamKutu`). Tam ekranda `sigdir()` içeriği kaydırmasız sığdırır: `.sigk` kutu, `.sigi` içerik; sütun (`.sut`) + kök yazı boyu + görsel boyu (`--svgh`) dener; konu sayfası okunaklı sığmazsa kalan içerik sonraki ekrana (`.ekr`) geçer, dikey kaydırma yoktur. CSS `zoom`/`column-count` kullanma (iPad Safari bozuyor). İçerik değişince kendiliğinden yeniden çalışır.
 - `js/gorseller.js`: tam ekranda konu sayfasının boş kalan yerine konan SVG çizimler (`GOR` kitaplığı, `GOR_ESLE` başlık → çizim eşlemesi, `*tN` temanın genel çizimleri). **Yeni tema eklerken** `GOR_ESLE` içine o temanın kalıplarını ekle. Bilgin çizimleri temsilîdir; din ve ph sayfalarında insan çizimi kullanılmaz.
 - `manifest.webmanifest` + `ikon/`: ana ekrana kurulunca uygulama tam ekran açılır; o zaman Fullscreen API çağrılmaz (`KURULU`), Chrome'un uzun çıkış uyarısı çıkmaz.
 - Sekmeler: Konu Anlatımı · Pekiştirme İstasyonu · **PDF Notları**. Temanın tüm indirme düğmeleri (ders notu, hap, örnek yazılı, yazılı PDF, Express) yalnızca PDF Notları sekmesinde çıkar; konu sayfalarında PDF çubuğu yok.
