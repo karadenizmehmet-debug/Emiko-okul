@@ -97,7 +97,7 @@ function render(){
   $("#temas").innerHTML=`<button class="btn ghost" id="temaGeri" type="button">← Temalar</button><div class="tbar-ad">${T.ic}<span><span class="k">${T.no}</span><span class="n">${T.ad}</span></span></div>`;
   $("#temaGeri").onclick=()=>{state.t=null;state.st=null;render();window.scrollTo({top:0})};
   $$(".modes button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===state.m));
-  store.m=state.m;save();
+  store.m=state.m;save();tamGuncelle();
   if(state.m==="konu")renderKonu();else if(state.m==="pdf")renderPdfs();else if(state.st)renderStation(state.st);else renderStations();
 }
 /* Tema seçimi: dersin içindekiler sayfası */
@@ -114,12 +114,71 @@ function renderTemaListe(){
 }
 /* Simülasyonlar için tam ekran */
 let fsAcik=null;
-function fsKapat(){if(!fsAcik)return;const w=fsAcik;fsAcik=null;w.classList.remove("fs");document.documentElement.classList.remove("fs-kilit");const b=w.querySelector(".fsBtn");if(b){b.textContent="⛶ Tam ekran";b.setAttribute("aria-label","Tam ekran")}
-  if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}
+function fsTemizle(w){w.classList.remove("fs");sigBirak(w);document.documentElement.classList.remove("fs-kilit");const b=w.querySelector(".fsBtn");if(b){b.textContent="⛶ Tam ekran";b.setAttribute("aria-label","Tam ekran")}if(tamAcik)sigdir(true)}
+function fsKapat(){if(!fsAcik)return;const w=fsAcik;fsAcik=null;fsTemizle(w);
+  if(document.fullscreenElement===w&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}
 function fsAc(w){fsKapat();fsAcik=w;w.classList.add("fs");document.documentElement.classList.add("fs-kilit");const b=w.querySelector(".fsBtn");if(b){b.textContent="✕ Küçült";b.setAttribute("aria-label","Tam ekrandan çık")}
-  if(w.requestFullscreen)w.requestFullscreen({navigationUI:"hide"}).catch(()=>{})}
-document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&fsAcik){const w=fsAcik;fsAcik=null;w.classList.remove("fs");document.documentElement.classList.remove("fs-kilit");const b=w.querySelector(".fsBtn");if(b)b.textContent="⛶ Tam ekran"}});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")fsKapat()});
+  if(w.requestFullscreen)w.requestFullscreen({navigationUI:"hide"}).catch(()=>{});
+  sigdir(true)}
+document.addEventListener("fullscreenchange",()=>{const f=document.fullscreenElement;
+  if(fsAcik&&f!==fsAcik){const w=fsAcik;fsAcik=null;fsTemizle(w)}
+  if(!f&&tamAcik)tamKapat();
+  sigdir(true)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(fsAcik)fsKapat();else tamKapat()}});
+
+/* Konu anlatımı ve istasyon için tam ekran: #tamKutu kalıcıdır, içindeki #view değişse de tam ekrandan çıkılmaz */
+let tamAcik=false;
+const tamKutu=document.createElement("div");tamKutu.id="tamKutu";
+tamKutu.innerHTML=`<div class="tam-ust"><span class="tam-ad"></span><span class="tam-sek"><button type="button" data-tm="konu">Konu</button><button type="button" data-tm="ist">İstasyon</button></span><button type="button" class="tam-cik" aria-label="Tam ekrandan çık">✕ Küçült</button></div>`;
+view.before(tamKutu);tamKutu.appendChild(view);
+const tamBtn=document.createElement("button");tamBtn.type="button";tamBtn.className="btn ghost tamBtn";tamBtn.textContent="⛶ Tam ekran";$(".modes").after(tamBtn);
+function tamGuncelle(){const T=curD()&&curD().temas.find(t=>t.id===state.t);tamBtn.hidden=!T||state.m==="pdf";
+  $(".tam-ad",tamKutu).textContent=T?`${curD().ad} · ${T.ad}`:"";
+  $$(".tam-sek button",tamKutu).forEach(b=>b.setAttribute("aria-pressed",b.dataset.tm===state.m))}
+function tamAc(){tamAcik=true;tamKutu.classList.add("tam");document.documentElement.classList.add("tam-kilit");
+  if(tamKutu.requestFullscreen)tamKutu.requestFullscreen({navigationUI:"hide"}).catch(()=>{});
+  sigdir(true)}
+function tamKapat(){if(!tamAcik)return;tamAcik=false;fsKapat();tamKutu.classList.remove("tam");document.documentElement.classList.remove("tam-kilit");sigBirak(tamKutu);
+  if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}
+tamBtn.onclick=tamAc;$(".tam-cik",tamKutu).onclick=tamKapat;
+$$(".tam-sek button",tamKutu).forEach(b=>b.onclick=()=>{state.m=b.dataset.tm;state.st=null;render()});
+
+/* Ekrana sığdırma: .sigk (sabit yükseklikli kutu) içindeki .sigi'ye sütun sayısı, görsel boyu ve
+   yakınlaştırma (zoom) denenir; kaydırma gerektirmeyen en okunaklı düzen seçilir. */
+const SIG_MIN=.5,SIG_MAX=1.5;
+let sigSon=null,sigAnahtar="";
+function sigHedef(){
+  if(fsAcik)return [fsAcik,$(".wb",fsAcik)];
+  if(tamAcik){const k=$(".sigk",view);if(k)return [k,$(".sigi",k)]}
+  return null}
+function sigBirak(kok){[kok,...$$(".sigi,.wb",kok)].forEach(e=>{e.style.removeProperty("zoom");e.style.removeProperty("column-count");e.style.removeProperty("--svgh")});if(sigSon&&kok.contains(sigSon))sigSon=null}
+const sigTasma=k=>k.scrollHeight>k.clientHeight+1||k.scrollWidth>k.clientWidth+1;
+function sigUygula(i,a){i.style.columnCount=a.s>1?a.s:"auto";i.style.zoom=a.z;i.style.setProperty("--svgh",Math.round(a.h/a.z)+"px")}
+function sigdir(tam){
+  const h=sigHedef();if(!h||!h[1])return;const [k,i]=h;
+  const qn=$(".qno",i),anahtar=qn?qn.textContent:"";
+  if(sigSon!==i||anahtar!==sigAnahtar)tam=true;
+  if(!tam&&!sigTasma(k))return;
+  sigSon=i;sigAnahtar=anahtar;
+  const W0=k.clientWidth,H=k.clientHeight;if(!W0||!H)return;
+  const sutun=W0>=1000?[1,2,3]:W0>=700?[1,2]:[1];
+  const gorsel=$("svg,video",i)?[.8,.62,.48,.36,.26]:[.6];
+  let en=null;
+  for(const s of sutun)for(const g of gorsel){
+    const a={s,h:g*H,z:SIG_MIN};sigUygula(i,a);if(sigTasma(k))continue;
+    let lo=SIG_MIN,hi=SIG_MAX;
+    for(let n=0;n<6;n++){const m=(lo+hi)/2;a.z=m;sigUygula(i,a);if(sigTasma(k))hi=m;else lo=m}
+    a.z=lo;a.p=Math.min(lo,1.2)+g*.45-(s===3?.06:0);
+    if(!en||a.p>en.p)en=a}
+  // Küçük ekranda okunmaz boya inmek yerine normal boyda kaydırılır
+  const alt=W0<700?.8:SIG_MIN;
+  if(!en||en.z<alt)en={s:1,h:.6*H,z:W0<700?1:.8};
+  sigUygula(i,en);k.scrollTop=0}
+let sigSira=0;const sigIste=()=>{if(!fsAcik&&!tamAcik||sigSira)return;sigSira=requestAnimationFrame(()=>{sigSira=0;sigdir(false)})};
+new MutationObserver(sigIste).observe(view,{childList:true,subtree:true,characterData:true});
+// Ekran klavyesi açılınca yazı küçülmesin diye metin yazarken yeniden boyutlandırma yapılmaz
+window.addEventListener("resize",()=>{const a=document.activeElement;if(a&&a.matches("textarea,input:not([type=range])"))return;requestAnimationFrame(()=>sigdir(true))});
+if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener("loadingdone",()=>sigdir(true));
 function fsDugmeleri(kok){$$(".widget",kok).forEach(w=>{const h=w.querySelector(".wh");if(!h||h.querySelector(".fsBtn"))return;
   const b=document.createElement("button");b.type="button";b.className="fsBtn";b.textContent="⛶ Tam ekran";b.setAttribute("aria-label","Tam ekran");
   b.onclick=()=>fsAcik===w?fsKapat():fsAc(w);h.appendChild(b)})}
@@ -188,8 +247,8 @@ function renderKonu(){
   const T=curD().temas.find(t=>t.id===state.t);
   view.innerHTML=`<div class="konu"><nav class="toc" aria-label="İçindekiler"><span class="lbl">İçindekiler</span>${secs.map((s,si)=>`<button class="tocb ${si===p.sec?"on":""} ${si<p.sec?"seen":""}" data-s="${si}"><span class="tn">${si<p.sec?"✓":si+1}</span><span>${s.nav}</span></button>`).join("")}</nav>
   <div class="pagecol">
-   <section class="sec">${p.html}${p.parts>1?`<p class="partnote">${p.nav}: sayfa ${p.part+1} / ${p.parts}</p>`:""}</section>
-   ${last?`<div class="sec" style="align-items:flex-start"><div class="eyebrow">Sıra sende</div><h2>Öğrendiklerini pekiştir</h2><p>${sN(STATIONS[0])}, Test, Eşleştirme ve diğer istasyonlarda kendini dene.</p><button class="btn" id="goIst">Pekiştirme istasyonuna git</button></div>`:""}
+   <section class="sec sigk"><div class="sigi">${p.html}${p.parts>1?`<p class="partnote">${p.nav}: sayfa ${p.part+1} / ${p.parts}</p>`:""}</div></section>
+   ${last?`<div class="sec sirasende" style="align-items:flex-start"><div class="eyebrow">Sıra sende</div><h2>Öğrendiklerini pekiştir</h2><p>${sN(STATIONS[0])}, Test, Eşleştirme ve diğer istasyonlarda kendini dene.</p><button class="btn" id="goIst">Pekiştirme istasyonuna git</button></div>`:""}
    <div class="pager"><button class="btn ghost" id="pPrev" ${i===0?"disabled":""}>← Önceki</button>
     <div class="pmid"><span>Sayfa ${i+1} / ${P.length}</span><div class="prog"><i style="width:${(i+1)/P.length*100}%"></i></div></div>
     <button class="btn" id="pNext" ${last?"disabled":""}>Sonraki →</button></div>
@@ -211,17 +270,17 @@ document.addEventListener("keydown",e=>{
 function stationCount(id){const d=curD().q[state.t];if(id==="yazili")return d.yazili.length;if(id==="visual")return d.visual.length;if(id==="match")return d.match.reduce((a,s)=>a+s.p.length,0);if(id==="fill")return d.fill.items.length;if(id==="sira")return d.sira.length;return d[id].length}
 function renderStations(){
   const stations=stationsFor(curD(),state.t);const total=stations.reduce((a,s)=>{const b=getBest(state.t,s.id);return a+(b?starsFor(b.s/b.n):0)},0);
-  view.innerHTML=`<div class="ist-head"><h2>Pekiştirme İstasyonu</h2><p>${curD().temas.find(t=>t.id===state.t).ozet} üzerine ${stations.length} farklı istasyon. Her istasyonda en iyi sonucun yıldız olarak kaydedilir.</p></div>
+  view.innerHTML=`<div class="sigk"><div class="sigi tekst"><div class="ist-head"><h2>Pekiştirme İstasyonu</h2><p>${curD().temas.find(t=>t.id===state.t).ozet} üzerine ${stations.length} farklı istasyon. Her istasyonda en iyi sonucun yıldız olarak kaydedilir.</p></div>
   <div class="score-strip"><span class="pill accp">Toplam yıldız: ${total} / ${stations.length*3}</span></div>
   <div class="stations">${stations.map((s,i)=>{const b=getBest(state.t,s.id);const n=stationCount(s.id);
     const meta=`<div class="meta"><span>${n} ${s.id==="match"?"eşleşme":s.id==="sira"?"görev":s.id==="det"?"vaka":s.id==="visual"?"görsel soru":s.id==="yazili"?"soru":"soru"}</span><span class="stars">${starStr(b?starsFor(b.s/b.n):0)}</span></div>`;
     return i===0?`<button class="scard feat" data-s="${s.id}"><span class="ic">${s.ic}</span><span class="tx"><h3>${sN(s)}</h3><p>${s.desc}</p>${meta}</span></button>`
-    :`<button class="scard" data-s="${s.id}"><span class="ic">${s.ic}</span><h3>${sN(s)}</h3><p>${s.desc}</p>${meta}</button>`}).join("")}</div>`;
+    :`<button class="scard" data-s="${s.id}"><span class="ic">${s.ic}</span><h3>${sN(s)}</h3><p>${s.desc}</p>${meta}</button>`}).join("")}</div></div></div>`;
   $$(".scard").forEach(c=>c.onclick=()=>{state.st=c.dataset.s;render();window.scrollTo({top:0})});
 }
 function renderStation(id){
   const s=STATIONS.find(x=>x.id===id);
-  view.innerHTML=`<div class="panel"><div class="ph"><h2>${sN(s)}</h2><button class="btn ghost" id="back">← İstasyonlar</button></div><div id="sbody"></div></div>`;
+  view.innerHTML=`<div class="panel"><div class="ph"><h2>${sN(s)}</h2><button class="btn ghost" id="back">← İstasyonlar</button></div><div class="sigk"><div class="sigi" id="sbody"></div></div></div>`;
   $("#back").onclick=()=>{state.st=null;render()};
   const el=$("#sbody"),d=curD().q[state.t];
   if(id==="dy")quiz(el,d.dy.map(x=>({...x,o:["Doğru","Yanlış"]})),"dy");
@@ -232,7 +291,7 @@ function renderStation(id){
   else if(id==="sira")siraSt(el,d.sira);
   else if(id==="klasik")klasikSt(el,d.klasik);
    else if(id==="visual")visualSt(el,d.visual);
-  else if(id==="yazili"){const T=curD().temas.find(t=>t.id===state.t);if(T&&T.yaziliPdf){el.insertAdjacentHTML("beforebegin",yaziliBar(T.yaziliPdf));wireDl(T.yaziliPdf.pdf+"?v="+SURUM,T.yaziliPdf.ad,"ypBtn","ypMsg")}yaziliSt(el,d.yazili)}
+  else if(id==="yazili"){const T=curD().temas.find(t=>t.id===state.t);if(T&&T.yaziliPdf){el.parentElement.insertAdjacentHTML("beforebegin",yaziliBar(T.yaziliPdf));wireDl(T.yaziliPdf.pdf+"?v="+SURUM,T.yaziliPdf.ad,"ypBtn","ypMsg")}yaziliSt(el,d.yazili)}
 }
 function summary(el,s,n,id,again,label){
   setBest(state.t,id,s,n);
