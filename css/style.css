@@ -521,3 +521,11 @@ html.tam-kilit,html.tam-kilit body{overflow:hidden}
 @media (max-width:699px){.tam .q:has(+.bank){display:none}.tam .fills{gap:6px}.tam .fs{line-height:1.9}.tam .chip{padding:4px 10px}}
 .tam .pmid span{white-space:nowrap}
 @media (max-width:699px){.tam .panel{gap:4px}.tam .fills .blank{min-width:80px}.tam .bank{padding:8px;gap:6px}}
+/* Boş alan çizimleri */
+.gor{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface2);display:flex;flex-direction:column;align-items:center}
+.tam .sigi .gor svg{display:block;max-height:none;max-width:100%}
+.gor figcaption{align-self:stretch;padding:7px 12px;display:flex;flex-direction:column;font-size:13.5px;line-height:1.35;text-align:center}
+.gor figcaption span{color:var(--muted)}
+.gor.yan{flex-direction:row}
+.gor.yan svg{flex:none}
+.gor.yan figcaption{flex:1;min-width:0;align-self:center;text-align:left;padding:8px 16px;font-size:15px}

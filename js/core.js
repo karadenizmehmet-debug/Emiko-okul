@@ -159,7 +159,7 @@ function sigHedef(){
   return null}
 const sigTasma=k=>k.scrollHeight>k.clientHeight+1||k.scrollWidth>k.clientWidth+1;
 const sigDuzMu=i=>!i.querySelector(":scope>.ekr");
-function sigDuz(i){$$(":scope>.ekr",i).forEach(e=>{$$(":scope>.sigbas,:scope>.sutlar>.sut",e).forEach(c=>{while(c.firstChild)i.insertBefore(c.firstChild,e)});e.remove()});i._sig=null}
+function sigDuz(i){$$(".gor",i).forEach(e=>e.remove());$$(":scope>.ekr",i).forEach(e=>{$$(":scope>.sigbas,:scope>.sutlar>.sut",e).forEach(c=>{while(c.firstChild)i.insertBefore(c.firstChild,e)});e.remove()});i._sig=null}
 function sigBirak(i){if(!i)return;sigDuz(i);i.classList.remove("olc");i.style.removeProperty("width");i.style.removeProperty("--svgh")}
 const sigTut=e=>e.matches("h2,h3,h4,.eyebrow"); // başlık, ardından gelen içerikten ayrılmaz
 /* Uzun durağan bloğu ortadan ikiye böler (tablo satırları, liste maddeleri, kutu paragrafları) */
@@ -212,13 +212,36 @@ function ekrGoster(n){
   if(S.ust&&S.ust.parentElement!==S.ekr[S.n])S.ekr[S.n].prepend(S.ust); // soru no ve ilerleme çubuğu açık ekranda durur
   sigYazi(S.f[S.n]);
   if(!fsAcik){ekrPager(S);const N=$(".ekrnav",view);if(N){$("span",N).textContent=`${S.n+1} / ${S.ekr.length}`;const [g,d]=$$("button",N);g.disabled=S.n===0;d.disabled=S.n===S.ekr.length-1}}
-  sigKis(k,i);k.scrollTop=0}
+  sigKis(k,i);gorKoy(k,S);k.scrollTop=0}
+/* Konu ekranında sütunların altında kalan boşluğa sayfaya uygun çizim koyar (js/gorseller.js) */
+function gorKoy(k,S){
+  if(fsAcik||!k.matches(".sec")||typeof gorSec!=="function")return;
+  S.gorOk=S.gorOk||{};if(S.gorOk[S.n]||sigTasma(k))return;S.gorOk[S.n]=1;
+  if(!S.gor){const no=(store.k&&store.k[pageKey()])||0,P=konuPages(),
+      ad=p=>{const h=p.html.match(/<h2[^>]*>([\s\S]*?)<\/h2>/);return (h?h[1]:p.nav).replace(/<[^>]+>/g,"")},b=ad(P[no]);
+    S.gor=gorSec(state.d,state.t,b,no,P.slice(0,no).filter(p=>ad(p)===b).length)}
+  const st=getComputedStyle(k),H=k.clientHeight-parseFloat(st.paddingTop)-parseFloat(st.paddingBottom)-4;
+  const sut=$$(".sut",S.ekr[S.n]);
+  for(let tur=0;tur<4&&S.gor.length;tur++){
+    const c=sut.filter(x=>!x._dolu).sort((a,b)=>a.offsetHeight-b.offsetHeight)[0];if(!c)break;
+    const yer=H-c.offsetHeight-SIG_ARA;if(yer<140){c._dolu=1;continue}
+    const [ciz,b,a]=GOR[S.gor[0]],f=document.createElement("figure");f.className="gor";
+    f.innerHTML=`<svg viewBox="0 0 320 200" role="img" aria-label="${b}" style="height:1px;width:1px">${ciz}</svg><figcaption><b>${b}</b><span>${a}</span></figcaption>`;
+    c.appendChild(f);
+    // Sütun geniş, boşluk kısaysa açıklama çizimin yanına geçer; çizim büyük kalır
+    const v=$("svg",f),G=f.clientWidth,yan=yer*1.6<G*.62;if(yan)f.classList.add("yan");
+    const h=Math.floor(Math.min(yan?yer-4:yer-(f.offsetHeight-1)-2,G*(yan?.4:.625),H*.62));
+    if(h<84){f.remove();c._dolu=1;continue}
+    v.style.height=h+"px";v.style.width=h*1.6+"px";S.gor.shift()}
+  if(sigTasma(k))$$(".gor",S.ekr[S.n]).forEach(e=>e.remove())}
 /* İstasyonda soru tek ekrana sığmazsa altta ekranlar arası geçiş çubuğu */
 function ekrNav(ac){let N=$(".ekrnav",view);const P=$(".panel",view);if(!ac||!P){if(N)N.remove();return}if(N)return;
   N=document.createElement("div");N.className="ekrnav";N.innerHTML='<button type="button" class="btn ghost">← Geri</button><span></span><button type="button" class="btn">Devam →</button>';
   const [g,d]=$$("button",N);g.onclick=()=>ekrGit(-1);d.onclick=()=>ekrGit(1);P.appendChild(N)}
 /* Etkileşim sırasında içerik uzarsa: blokları oynatmadan yazıyı ve görseli biraz küçült */
 function sigKis(k,i){const S=i._sig,H=k.clientHeight,az=k.clientWidth<620?.68:SIG_AZ;let f=S.f[S.n],g=parseFloat(i.style.getPropertyValue("--svgh"))||H;
+  // Yer daralınca önce süs çizimleri küçülür ya da kalkar
+  for(const g of $$(".gor",S.ekr[S.n]).reverse()){const t=k.scrollHeight-k.clientHeight;if(t<=1)break;const v=$("svg",g),h=v.clientHeight-t-4;if(h<80)g.remove();else{v.style.height=h+"px";v.style.width=h*1.6+"px"}}
   for(let n=0;n<40&&sigTasma(k);n++){
     if(g>H*.24&&n%2===0){g*=.9;i.style.setProperty("--svgh",Math.round(g)+"px")}
     else if(f>az){f-=.03;sigYazi(f)}else if(g>60){g*=.85;i.style.setProperty("--svgh",Math.round(g)+"px")}else break}
@@ -615,6 +638,7 @@ function yukle(src){return new Promise((ok,no)=>{const s=document.createElement(
 async function baslat(){
   view.innerHTML='<p class="partnote" style="padding:24px 0">Dersler yükleniyor…</p>';
   // Önce etkileşimli parçalar, sonra tema dosyaları
+  yukle("js/gorseller.js").catch(()=>{}); // yalnız tam ekranda kullanılır
   await Promise.allSettled(DERSLER.filter(d=>d.parcalar).map(d=>yukle(`dersler/${d.id}/parcalar.js`)));
   const sonuc=await Promise.allSettled(DERSLER.flatMap(d=>d.temalar.map(t=>yukle(`dersler/${d.id}/${t}.js`))));
   sonuc.filter(r=>r.status==="rejected").forEach(r=>console.warn(r.reason));
