@@ -7,8 +7,8 @@
      doldur; dersin etkileşimli parçaları varsa parcalar:true yap.
    - Her güncellemede SURUM'u değiştir (tarayıcı önbelleğini temizler).
    ===================================================================== */
-const SURUM = "2026-12-27-v1.41";
-const VERSIYON = "v1.41";   // görünen sürüm: düzeltme +0.0.1, yeni tema/ders +0.1
+const SURUM = "2026-12-27-v1.41.1";
+const VERSIYON = "v1.41.1";   // görünen sürüm: düzeltme +0.0.1, yeni tema/ders +0.1
 
 /* Yaklaşan yazılılar: "Bugün" görünümündeki geri sayım ve günlük plan buradan okur (d, t: çalışılacak tema) */
 const SINAVLAR = [

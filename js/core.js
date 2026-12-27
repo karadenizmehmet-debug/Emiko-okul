@@ -447,7 +447,7 @@ function summary(el,s,n,id,again,label){
   $("#again",el).onclick=again;$("#toK",el).onclick=()=>{state.m="konu";state.st=null;render();window.scrollTo({top:0})};
 }
 
-/* --- Yazılıya hazırlık: 30 soruluk cevap açma istasyonu --- */
+/* --- Yazılıya hazırlık: 20-30 soruluk cevap açma istasyonu --- */
 function yaziliSt(el,items){
   let i=0,shown=new Set();
   function draw(){
@@ -472,7 +472,7 @@ function yaziliSt(el,items){
     $("#next",el).onclick=()=>{
       if(i<items.length-1){i++;draw();el.scrollIntoView({behavior:"smooth",block:"start"})}
       else{
-        el.innerHTML=`<div class="summary"><div class="stars">✓</div><div class="big">30 / 30</div><p>Yazılıya hazırlık sorularını tamamladın.</p><p>${shown.size} sorunun örnek cevabını açıp inceledin. Açmadığın sorulara geri dönerek tekrar çalışabilirsin.</p><div class="row" style="justify-content:center"><button class="btn" id="restart">Baştan başla</button><button class="btn ghost" id="backStations">İstasyonlara dön</button></div></div>`;
+        el.innerHTML=`<div class="summary"><div class="stars">✓</div><div class="big">${items.length} / ${items.length}</div><p>Yazılıya hazırlık sorularını tamamladın.</p><p>${shown.size} sorunun örnek cevabını açıp inceledin. Açmadığın sorulara geri dönerek tekrar çalışabilirsin.</p><div class="row" style="justify-content:center"><button class="btn" id="restart">Baştan başla</button><button class="btn ghost" id="backStations">İstasyonlara dön</button></div></div>`;
         $("#restart",el).onclick=()=>{i=0;shown.clear();draw()};
         $("#backStations",el).onclick=()=>{state.st=null;render()};
       }
@@ -481,6 +481,12 @@ function yaziliSt(el,items){
   draw();
 }
 /* --- Soru akışı (D/Y, Test, Dedektif) --- */
+/* Şıkları karıştırır: doğru cevap hep aynı harfe düşmesin. "Hiçbiri", "Hepsi", "İkisi de" en sonda kalır. */
+const SONSIK=/^(hiçbir|hepsi|ikisi de)/;
+function sikSira(o){
+  const k=shuffle(o.map((_,n)=>n)),son=n=>SONSIK.test(lower(o[n]).trim());
+  return [...k.filter(n=>!son(n)),...k.filter(son).sort((a,b)=>a-b)];
+}
 function quiz(el,items,id){
   let i=0,score=0;
   const L="ABCD";
@@ -488,7 +494,7 @@ function quiz(el,items,id){
     const it=items[i];
     let head=`<div class="qno">${id==="det"?"Vaka":"Soru"} ${i+1} / ${items.length}</div><div class="prog"><i style="width:${i/items.length*100}%"></i></div>`;
     if(id==="det")head+=`<div class="case"><span class="tag">Vaka dosyası #${i+1}</span><h3>${it.title}</h3><p>${it.story}</p></div><div class="clues">${it.clues.map((c,k)=>`<div class="clue"><b>İ${k+1}</b><span>${c}</span></div>`).join("")}</div>`;
-    el.innerHTML=head+`<p class="q">${it.q}</p><div class="opts ${id==="dy"?"dy":""}">${it.o.map((o,k)=>`<button class="opt" data-k="${k}">${id==="dy"?"":`<span class="L">${L[k]})</span>`}<span>${o}</span></button>`).join("")}</div><div id="fb"></div>`;
+    el.innerHTML=head+`<p class="q">${it.q}</p><div class="opts ${id==="dy"?"dy":""}">${(id==="dy"?it.o.map((_,n)=>n):sikSira(it.o)).map((k,n)=>`<button class="opt" data-k="${k}">${id==="dy"?"":`<span class="L">${L[n]})</span>`}<span>${it.o[k]}</span></button>`).join("")}</div><div id="fb"></div>`;
     $$(".opt",el).forEach(b=>b.onclick=()=>{
       const k=+b.dataset.k,ok=k===it.a;if(ok)score++;
       $$(".opt",el).forEach(x=>{x.disabled=true;if(+x.dataset.k===it.a)x.classList.add("right")});
@@ -513,7 +519,9 @@ function matchSt(el,sets){
     $$(".mi.r",el).forEach(b=>b.onclick=()=>{
       if(b.classList.contains("done"))return;
       if(sel===null){$("#mfb",el).innerHTML=`<div class="fb no">Önce soldan bir kavram seç.</div>`;return}
-      if(+b.dataset.k===sel){
+      /* Setteki herhangi bir doğru çift kabul edilir: aynı metin iki kez geçebilir (ör. "1 m²") */
+      const sol=set.p[sel][0],sag=set.p[+b.dataset.k][1];
+      if(set.p.some(p=>p[0]===sol&&p[1]===sag)){
         b.classList.add("done");const l=$(`.mi.l[data-k="${sel}"]`,el);l.classList.remove("sel");l.classList.add("done");b.disabled=l.disabled=true;sel=null;done++;$("#mfb",el).innerHTML="";
         if(done===set.p.length){$("#mfb",el).innerHTML=`<div class="fb ok"><b>Set tamamlandı!</b>Toplam hata sayın: ${miss}</div><div class="row" style="margin-top:12px"><button class="btn" id="nx">${si<sets.length-1?"Sonraki set":"Sonucu gör"}</button></div>`;
           $("#nx",el).onclick=()=>{si++;if(si<sets.length)show();else summary(el,Math.max(0,total-miss),total,"match",()=>matchSt(el,sets),"puan (her hata 1 puan düşürür)")}}
