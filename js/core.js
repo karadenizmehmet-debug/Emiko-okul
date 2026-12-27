@@ -114,14 +114,18 @@ function renderTemaListe(){
 }
 /* Simülasyonlar için tam ekran */
 let fsAcik=null;
+/* Chrome, Fullscreen API her çağrıldığında uzun bir "çıkmak için kaydırın" uyarısı gösterir; süresi siteden değiştirilemez.
+   Ana ekrana kurulu uygulama zaten tam ekran açıldığı için API çağrılmaz. Zaten tam ekrandayken de ikinci kez çağrılmaz. */
+const KURULU=["fullscreen","standalone"].some(m=>window.matchMedia&&matchMedia(`(display-mode: ${m})`).matches)||navigator.standalone===true;
+function gercekTam(el){if(KURULU||document.fullscreenElement||!el.requestFullscreen)return;el.requestFullscreen({navigationUI:"hide"}).catch(()=>{})}
 function fsTemizle(w){w.classList.remove("fs");sigBirak(w);document.documentElement.classList.remove("fs-kilit");const b=w.querySelector(".fsBtn");if(b){b.textContent="⛶ Tam ekran";b.setAttribute("aria-label","Tam ekran")}if(tamAcik)sigdir(true)}
 function fsKapat(){if(!fsAcik)return;const w=fsAcik;fsAcik=null;fsTemizle(w);
   if(document.fullscreenElement===w&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}
 function fsAc(w){fsKapat();fsAcik=w;w.classList.add("fs");document.documentElement.classList.add("fs-kilit");const b=w.querySelector(".fsBtn");if(b){b.textContent="✕ Küçült";b.setAttribute("aria-label","Tam ekrandan çık")}
-  if(w.requestFullscreen)w.requestFullscreen({navigationUI:"hide"}).catch(()=>{});
+  gercekTam(w);
   sigdir(true)}
 document.addEventListener("fullscreenchange",()=>{const f=document.fullscreenElement;
-  if(fsAcik&&f!==fsAcik){const w=fsAcik;fsAcik=null;fsTemizle(w)}
+  if(fsAcik&&f!==fsAcik&&f!==tamKutu){const w=fsAcik;fsAcik=null;fsTemizle(w)}
   if(!f&&tamAcik)tamKapat();
   sigdir(true)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(fsAcik)fsKapat();else tamKapat()}});
@@ -136,7 +140,7 @@ function tamGuncelle(){const T=curD()&&curD().temas.find(t=>t.id===state.t);tamB
   $(".tam-ad",tamKutu).textContent=T?`${curD().ad} · ${T.ad}`:"";
   $$(".tam-sek button",tamKutu).forEach(b=>b.setAttribute("aria-pressed",b.dataset.tm===state.m))}
 function tamAc(){tamAcik=true;tamKutu.classList.add("tam");document.documentElement.classList.add("tam-kilit");
-  if(tamKutu.requestFullscreen)tamKutu.requestFullscreen({navigationUI:"hide"}).catch(()=>{});
+  gercekTam(tamKutu);
   sigdir(true)}
 function tamKapat(){if(!tamAcik)return;tamAcik=false;fsKapat();tamKutu.classList.remove("tam");document.documentElement.classList.remove("tam-kilit");sigBirak(tamKutu);
   if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}

@@ -499,3 +499,4 @@ html.tam-kilit,html.tam-kilit body{overflow:hidden}
 .tam .ist-head p{display:none}
 .tam .ist-head,.tam .score-strip{margin-bottom:10px}
 @media (min-width:900px) and (orientation:landscape){.tam .stations{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
+.tam .sigi>.widget.fs{margin:0}
